@@ -332,7 +332,7 @@ return r;
 <button id="limBtn" class="ac-white on">limiter on</button>
 <button id="resetBtn" class="ac-blue">reset</button>
 <button id="randBtn" class="ac-magenta">random</button>
-<button id="shareBtn" class="ac-teal">share</button>
+<button id="freezeBtn" class="ac-cyan">freeze</button>
 <button id="jsonBtn" class="ac-violet">manifest</button>
 <button id="mdBtn" class="ac-cyan">readme</button>
 <button id="loopBtn" class="ac-amber" title="loop the current 30 s composer block">loop</button>
@@ -588,6 +588,8 @@ const buses={A:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpe
 B:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpecs:[],patIdx:-1,bedPattern:.5,bedOverride:undefined,bedAuto:false,rmsOscs:null}};
 let activeBus="A",currentPatIdx=-1,currentPatIdxTarget=-1,switchTimer=null,state="empty",muted=false,loopBlock=false,loopAnchor=-1;
 let objURL=null,srcName="",srcDur=0,seed=20261117,wakeLock=null,recorder=null,recChunks=[],recURL=null;
+let freezeTimer=null,freezeSpec=null;
+const FB={nodes:[],srcs:[]};
 let mix={vol:.85,mix:1,tone:18000,drive:1,space:0,width:1,rate:1,lim:true};
 try{const s=localStorage.getItem("reductions.mix");if(s)Object.assign(mix,JSON.parse(s));
 const q=localStorage.getItem("reductions.qual");if(q){qualMode=q;$("mQual").value=q;}
@@ -651,6 +653,8 @@ limiter=ctx.createDynamicsCompressor();
 post=ctx.createGain();
 analyser=ctx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.82;
 REVSEND=ctx.createGain();REVSEND.gain.value=mix.space;
+FB.wet=ctx.createGain();FB.wet.gain.value=0;
+FB.wet.connect(busIn);
 const revIn=ctx.createGain(),revGain=ctx.createGain();revGain.gain.value=.8;
 [.041,.059,.079,.107].forEach((dt,i)=>{
 const d=ctx.createDelay(1);d.delayTime.value=dt;
@@ -1453,6 +1457,30 @@ map.forEach(([id,key,lab,f])=>{$(id).value=mix[key];$(lab).textContent=f(mix[key
 applyMix();saveMix();});
 }
 bindMixer();
+function freezeOn(){
+if(!srcDur||!ensureCtx()||!RING.L)return;
+const sr=RING.sr,W=Math.min(RING.fill,Math.floor(.35*sr));
+if(W<sr*.03){setChip("nothing to freeze yet","warn");return;}
+const L=new Float32Array(W),Rr=new Float32Array(W);
+for(let i=0;i<W;i++){const idx=(RING.pos-W+i+RING.cap)%RING.cap;L[i]=RING.L[idx];Rr[i]=RING.R[idx];}
+freezeSpec={mode:"frozen",fbuf:L,fbufR:Rr,d:30,s:.12,jit:.03,spread:.3,g:.7,out:FB.wet,frp:0};
+FB.wet.gain.setTargetAtTime(.8,ctx.currentTime,.05);
+let acc=ctx.currentTime;
+freezeTimer=setInterval(()=>{if(!ctx)return;const now=ctx.currentTime;let guard=0;
+while(acc<=now&&guard++<6){spawnGrain(FB,freezeSpec,acc);acc+=1/30;}
+if(acc<now-1)acc=now;},25);
+$("freezeBtn").classList.add("on");
+}
+function freezeOff(){
+if(freezeTimer){clearInterval(freezeTimer);freezeTimer=null;}
+freezeSpec=null;
+if(ctx&&FB.wet)FB.wet.gain.setTargetAtTime(0,ctx.currentTime,.08);
+setTimeout(()=>{FB.srcs.forEach(s=>{try{s.stop();}catch(e){}});
+FB.nodes.forEach(n=>{try{n.disconnect();}catch(e){}});
+FB.nodes.length=0;FB.srcs.length=0;},1200);
+$("freezeBtn").classList.remove("on");
+}
+$("freezeBtn").addEventListener("click",()=>{freezeTimer?freezeOff():freezeOn();});
 function toggleRec(){
 if(!srcDur||!ensureCtx())return;
 if(recorder&&recorder.state==="recording"){recorder.stop();return;}
@@ -1467,12 +1495,25 @@ catch(e){logErr("REC: "+e.message);setChip("recording unavailable","err");return
 recorder.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data);};
 recorder.onstop=()=>{
 $("recBtn").classList.remove("rec");$("recBtn").textContent="rec";
-const blob=new Blob(recChunks,{type:recorder.mimeType||"audio/webm"});
+const mime=recorder.mimeType||"audio/webm";
+const blob=new Blob(recChunks,{type:mime});
+const name="reductions-"+Date.now()+"."+(mime.includes("mp4")?"m4a":"webm");
+if(window.Android&&window.Android.saveRecording){
+const r=new FileReader();
+r.onload=()=>{
+try{
+window.Android.saveRecording(String(r.result).split(",")[1],mime,name);
+setChip("recording saved to Downloads","ok");
+}catch(e){logErr("save: "+e.message);}
+};
+r.readAsDataURL(blob);
+}else{
 if(recURL)URL.revokeObjectURL(recURL);
 recURL=URL.createObjectURL(blob);
 const dl=$("dl");dl.href=recURL;dl.style.display="inline-flex";
-dl.download="reductions."+((recorder.mimeType||"").includes("mp4")?"m4a":"webm");
+dl.download=name;
 dl.textContent="recording ("+(blob.size/1048576).toFixed(1)+" MB)";
+}
 };
 recorder.start(1000);
 $("recBtn").classList.add("rec");$("recBtn").textContent="stop";
@@ -1603,10 +1644,6 @@ setSource(URL.createObjectURL(f),f.name+" · "+(f.size/1048576).toFixed(1)+" MB"
 }e.target.value="";});
 $("jsonBtn").addEventListener("click",()=>download("reductions-manifest.json",manifest(),"application/json"));
 $("mdBtn").addEventListener("click",()=>download("README.md",readme(),"text/markdown;charset=utf-8"));
-$("shareBtn").addEventListener("click",async()=>{
-const u=new URL(location.href);u.searchParams.set("t",Math.floor(audio.currentTime||0));
-try{await navigator.clipboard.writeText(u.toString());setChip("link with timestamp "+fmt(audio.currentTime||0)+" copied","ok");}
-catch(e){try{window.prompt("link with timestamp — copy:",u.toString());}catch(_){}setChip("link shown — copy manually","warn");}});
 $("testBtn").addEventListener("click",selfTest);
 $("clearErr").addEventListener("click",()=>{errLog.length=0;renderErr();renderDiag();});
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{
