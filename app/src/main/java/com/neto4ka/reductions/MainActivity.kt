@@ -68,38 +68,63 @@ class MainActivity : Activity() {
             )
         }
 
-        val webView = WebView(this).apply {
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.allowFileAccess = true
-            settings.allowContentAccess = true
-            settings.mediaPlaybackRequiresUserGesture = false
-            webViewClient = WebViewClient()
-            webChromeClient = object : WebChromeClient() {
-                override fun onShowFileChooser(
-                    webView: WebView,
-                    callback: ValueCallback<Array<Uri>>,
-                    params: FileChooserParams
-                ): Boolean {
-                    filePathCallback?.onReceiveValue(null)
-                    filePathCallback = callback
-                    val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
-                        addCategory(Intent.CATEGORY_OPENABLE)
-                        type = "audio/*"
+        val webView = try {
+            WebView(this).apply {
+                settings.javaScriptEnabled = true
+                settings.domStorageEnabled = true
+                settings.allowFileAccess = true
+                settings.allowContentAccess = true
+                settings.mediaPlaybackRequiresUserGesture = false
+
+                webViewClient = object : WebViewClient() {
+                    override fun onRenderProcessGone(
+                        view: WebView,
+                        detail: android.webkit.RenderProcessGoneDetail
+                    ): Boolean {
+                        return true
                     }
-                    try {
-                        startActivityForResult(intent, 1001)
-                    } catch (e: Exception) {
-                        filePathCallback = null
-                        return false
-                    }
-                    return true
                 }
+
+                webChromeClient = object : WebChromeClient() {
+                    override fun onShowFileChooser(
+                        webView: WebView,
+                        callback: ValueCallback<Array<Uri>>,
+                        params: FileChooserParams
+                    ): Boolean {
+                        filePathCallback?.onReceiveValue(null)
+                        filePathCallback = callback
+                        val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                            addCategory(Intent.CATEGORY_OPENABLE)
+                            type = "audio/*"
+                        }
+                        try {
+                            startActivityForResult(intent, 1001)
+                        } catch (e: Exception) {
+                            filePathCallback = null
+                            return false
+                        }
+                        return true
+                    }
+                }
+
+                addJavascriptInterface(JsBridge(this@MainActivity), "Android")
             }
-            addJavascriptInterface(JsBridge(this@MainActivity), "Android")
+        } catch (e: Throwable) {
+            null
         }
+
+        if (webView == null) {
+            android.widget.Toast.makeText(
+                this,
+                "WebView недоступен на этом устройстве",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+            finish()
+            return
+        }
+
         setContentView(webView)
-        webView.loadUrl("file:///android_asset/reductions.html")
+        webView.loadUrl("about:blank")
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
