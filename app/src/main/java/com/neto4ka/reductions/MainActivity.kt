@@ -24,7 +24,7 @@ class JsBridge(private val activity: Activity) {
         try {
             val bytes = Base64.decode(base64, Base64.DEFAULT)
             val ext = if (mime.contains("mp4")) "m4a" else "webm"
-            val fileName = if (name.endsWith(".$ext")) name else "reductions-$${System.currentTimeMillis()}.$ext"
+            val fileName = if (name.endsWith(".$ext")) name else "reductions-${System.currentTimeMillis()}.$ext"
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 val values = ContentValues().apply {
@@ -45,7 +45,7 @@ class JsBridge(private val activity: Activity) {
                 val file = File(dir, fileName)
                 FileOutputStream(file).use { it.write(bytes) }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
         }
     }
 }
@@ -56,6 +56,18 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor("#08090b")))
+        window.navigationBarColor = android.graphics.Color.TRANSPARENT
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.insetsController?.setSystemBarsAppearance(
+                0, android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            )
+        }
+
         val webView = WebView(this).apply {
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
