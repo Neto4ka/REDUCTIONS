@@ -57,17 +57,6 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor("#08090b")))
-        window.navigationBarColor = android.graphics.Color.TRANSPARENT
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.isNavigationBarContrastEnforced = false
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            window.insetsController?.setSystemBarsAppearance(
-                0, android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            )
-        }
-
         val webView = try {
             WebView(this).apply {
                 settings.javaScriptEnabled = true
@@ -124,7 +113,18 @@ class MainActivity : Activity() {
         }
 
         setContentView(webView)
-        webView.loadUrl("about:blank")
+
+        try {
+            window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor("#08090b")))
+            window.navigationBarColor = android.graphics.Color.TRANSPARENT
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                window.isNavigationBarContrastEnforced = false
+            }
+            androidx.core.view.WindowInsetsControllerCompat(window, webView).isAppearanceLightNavigationBars = false
+        } catch (e: Throwable) {
+        }
+
+        webView.loadUrl("file:///android_asset/reductions.html")
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
