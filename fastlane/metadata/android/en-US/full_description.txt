@@ -1,0 +1,22 @@
+Your pocket lightweight generative audio processor.
+
+REDUCTIONS plays one audio source continuously and layers a fixed sequence of 300 live effect patterns — 100 composers × 3 techniques × 10 seconds — on top of the stream. One full pass takes 50 minutes.
+
+That allows you to:
+- Hear your own sound.wav (or any audio file) rewritten in real time by the techniques of 100 avant-garde composers.
+- Switch patterns every 10 seconds with seamless 0.9 s crossfades — no clicks, no rebuilds.
+- Scrub the timeline and jump to any composer block instantly.
+- Shape the result live: volume, source↔effect balance, tone, drive, space, stereo width, tape speed.
+- Record the master output straight to your Downloads folder.
+- Inspect everything: journal, searchable manifest of 100 composers, live diagnostics.
+
+Concept:
+The transformation vocabulary follows Trevor Wishart's Audible Design (1994); the composer list is drawn from tENTATIVELY, a cONVENIENCE's Top 200 Favourite Composers. Each 10-second slot declares how much untouched source may remain, so the piece breathes between dry stream and deep processing. A seed from the file name makes every run deterministic: the same file always produces the same journey.
+
+Private by design:
+No ads, no tracking, no account. Works offline; the network is used only if you optionally stream from a URL. Your audio never leaves the device.
+
+Note:
+REDUCTIONS processes your own audio. Load a file with the FILE button, or press DEMO for a built-in 90-second synthesis. The 50-minute sound.wav is not bundled.
+
+Free software, CC0.
