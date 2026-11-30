@@ -266,7 +266,7 @@ return r;
 <span id="srcChip" class="chip warn">no source selected</span>
 <span class="hgrow"></span>
 <div class="htools">
-<button id="muteBtn" class="ac-teal" aria-pressed="false">snd</button>
+<button id="muteBtn" class="ac-teal" aria-pressed="false">sound</button>
 <button id="recBtn" class="ac-red" title="record master output">rec</button>
 <a id="dl" class="dl" download="reductions.webm">download</a>
 </div>
@@ -1627,7 +1627,7 @@ saveMix();
 $("muteBtn").addEventListener("click",()=>{
 muted=!muted;$("muteBtn").classList.toggle("muted",muted);
 $("muteBtn").setAttribute("aria-pressed",String(muted));
-$("muteBtn").textContent=muted?"mute":"snd";
+$("muteBtn").textContent=muted?"mute":"sоund";
 if(master)master.gain.setTargetAtTime(muted?0:mix.vol,ctx.currentTime,.03);});
 $("jumpBtn").addEventListener("click",()=>{
   if(!srcDur)return;
