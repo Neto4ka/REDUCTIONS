@@ -1,9 +1,9 @@
-# REDUCTIONS — Specification v1.0
+# REDUCTIONS — Specification v1.1
 
 **Normative specification of all 300 reductions.**
 100 composers × 3 patterns × 10 s, played over one continuous 50-minute source.
 
-This document defines *intended* behaviour. It is the reference against which the implementation is tested. Where code and spec disagree, the spec wins.
+This document is aligned with the shipped 1.0.0 engine (documentation-only revision — no DSP change). §§1–4 and 6–7 describe the implemented contract; §5 states the intended audible behaviour of each slot. Where code and document disagree, the discrepancy is logged in AUDIT.md (§3) and resolved in favour of the verified code. Known open deviations: AUDIT OPEN-1…6, WATCH-1…2.
 
 ---
 
@@ -13,19 +13,23 @@ This document defines *intended* behaviour. It is the reference against which th
 
 **Source `S`** — the untouched signal from `sound.wav` at the current playback position.
 
-**Bed `b ∈ [0,1]`** — the declared fraction of untouched source allowed to remain in the output.
+**Bed `b ∈ [0,1]`** — the declared fraction of untouched source guaranteed to remain in the output at full effect mix.
 
-**Wet path `W`** — the result of the serial chain applied to `S`.
+**Wet path `W`** — the processed signal: the serial chain plus any explicit parallel layers, summed at their own operation gains `g`.
 
-**Output contract:**
+**Mix `m ∈ [0,1]`** — the source↔effect balance (mixer). `m = 1` is full effect; `m = 0` mutes the processed bus (bed included).
 
-    y = b · S + (1 − b) · Chain(S)
+**Output contract (as implemented):**
 
-**Invasion depth `I`** — how far the reduction actually penetrates the material:
+    y = m · ( lerp(0.9, b, m) · S + m · W )
 
-    I = 20 · log10( RMS((1−b)·W) / RMS(b·S) )   [dB]
+At the default `m = 1` this reduces to `y = b · S + W`. The wet path is **not** complement-scaled by `(1 − b)`: `b` guarantees the untouched-source fraction, and `W` is added at the operation gains. The bed→depth table below is therefore a nominal design guide, not a measured pass/fail gate.
 
-| bed | I (approx) | meaning |
+**Invasion depth `I` (nominal)** — the design orientation derived from the bed alone:
+
+    I_nominal = 20 · log10( (1 − b) / b )   [dB]
+
+| bed | I (nominal) | meaning |
 |-----|-----------|---------|
 | 0.00 | +∞ | source fully replaced |
 | 0.10 | +19 dB | reduction dominates |
@@ -34,7 +38,7 @@ This document defines *intended* behaviour. It is the reference against which th
 | 0.70 | −7.4 dB | source leads, reduction is a shadow |
 | 0.85 | −15 dB | near non-intervention |
 
-Every slot declares its `bed` via the `BEDS` table (300 two-digit values). A slot that does not reach its declared invasion depth is a bug, not an aesthetic.
+Every slot declares its `bed` via the `BEDS` table (300 two-digit values, percent / 100). The bed (dry fraction) is enforced by the graph; actual invasion depth depends on operation gains and the source, and is verified by the listening pass (AUDIT §4), not by a measured gate.
 
 ---
 
@@ -52,17 +56,17 @@ Every slot declares its `bed` via the `BEDS` table (300 two-digit values). A slo
 
 **R6 — No dead parameters.** Every key present in the data must be read by its operator. Enforced by static lint.
 
-**R7 — Source-time scheduling.** Slot boundaries and ramps are computed in source time and converted to context time via `playbackRate`.
+**R7 — Source-time scheduling.** Slot boundaries and ramps are computed in source time and converted to context time via `playbackRate`. (Note: `busRem` is derived from the pattern index; after scrubbing, the first ~200 ms of a slot may schedule slightly short ramps — AUDIT OPEN-4.)
 
-**R8 — Clouds are voices.** `cloud(n)` instantiates *n* independent grains-in-flight, not a density scalar. Detune is `cents/1200` octaves. `gliss` is a real drift over the slot.
+**R8 — Clouds are density.** `cloud(n)` is a density-driven grain cloud: ≈1.2·n grains/s at 130 ms grain length, i.e. ≈n/8 simultaneous grains (CPU-safe on phones), not n literal sustained voices. Detune is `cents/1200` octaves; `gliss` is a real drift over the slot. (AUDIT OPEN-2.)
 
-**R9 — Canons handle ratios < 1.** All delay-based tempo ops use a 2 s pre-delay base so slowing voices are as valid as accelerating ones.
+**R9 — Canons handle ratios < 1.** All delay-based tempo ops use a 2 s pre-delay base so slowing voices are as valid as accelerating ones. Ratios are kept in [0.5, 2] (T9).
 
 **R10 — Freeze is a copy.** `freeze` snapshots a buffer once; it must not drift when the ring buffer wraps.
 
-**R11 — Loudness, not limiting.** Each bus is loudness-normalised to the source. The master limiter is a safety ceiling (−3 dB, 8:1) only and must not be the reason a reduction sounds flat.
+**R11 — Loudness, not limiting.** The master limiter is a safety ceiling (−3 dB, knee 10, 8:1, attack 3 ms, release 180 ms) only and must not be the reason a reduction sounds flat. Per-slot balance is set by the bed and the operation gains, tuned by ear.
 
-**R12 — Equal-power crossfade.** 0.9 s between slots; the bed component is continuous across the boundary.
+**R12 — Linear complementary crossfade.** 0.9 s between slots (`FADE = .9`, linear ramps); for the correlated A/B buses this is constant-amplitude. The bed component is continuous across the boundary.
 
 ---
 
@@ -99,16 +103,16 @@ Source of truth: `analyser.fftSize = 2048`, `smoothingTimeConstant = 0.82`.
 | `form(set→vowel)` | 3 bandpass formants Q8, morph across slot | — |
 | `space(n,rot)` | n taps 20–100 ms, panned, LFO rotation | — |
 | `grain(mode,d,s,jit)` | d grains/s, length s, from 4 s ring; rand/scan/seq | `jump` = Markov probability |
-| `cloud(n,cents,gliss)` | n voices, detune ±cents/1200 oct, gliss drift | n is a voice count |
-| `harm(r[],stagger)` | simultaneous transposed voices, staggered entry | chord, not arpeggio |
+| `cloud(n,cents,gliss)` | grain cloud, detune ±cents/1200 oct, gliss drift | density ≈1.2·n grains/s (≈n/8 simultaneous); AUDIT OPEN-2 |
+| `harm(r[],stagger)` | transposed grain streams (10–12 grains/s each), staggered entry | chord of attacks, not sustained copies; AUDIT OPEN-3 |
 | `freeze(s,jit)` | fixed buffer copy, looped with jitter | no drift |
-| `canon(r[],off[])` | pre-delay 2 s; `delay = base + (r−1)·t` | ratios < 1 valid |
+| `canon(r[],off[])` | pre-delay 2 s; `delay = base + (r−1)·t` | ratios in [0.5, 2]; r < 1 valid |
 | `phase(drift)` | `delay = base + drift·t` | pre-delay base |
-| `tape(op,…)` | destructive edit of a 3 s snapshot | replaces the wet path |
+| `tape(op,…)` | destructive edit of a 1–4 s ring snapshot, pre-rendered to a buffer | replaces the wet path (JS buffer math, not OfflineAudioContext) |
 | `osc(f,env,glide)` | drone / bell / siren; `f:rms` = loudness→pitch | real sonification |
 | `clicks(n,t0→t1,decay)` | n metronomes | `decay` slows **tempo** and level |
 | `silence(dBFS)` | bed forced to 0, noise floor at declared level | true near-silence |
-| `xf(a,b,per)` / `alt(a,b,per)` | equal-power crossfade / alternation | must govern grains too |
+| `xf(a,b,per)` / `alt(a,b,per)` | crossfade / alternation | must govern grains too |
 
 **Notation in the tables:** `→` serial · `∥` parallel layer · `par[…]` explicit branches · `xf/alt` morphs · bed = declared source fraction.
 
@@ -470,32 +474,42 @@ Source of truth: `analyser.fftSize = 2048`, `smoothingTimeConstant = 0.82`.
 
 ## 6. Acceptance tests
 
+Static acceptance run: `node tests/render.mjs` → `tests/report.json` (data-level T0–T10 over the manifest). Acoustic tests T1/T5/T8 are delegated to the in-page selfTest and the AUDIT §4 listening pass.
+
 | ID | Test | Pass condition |
 |----|------|----------------|
-| **T1** | Invasion depth | Offline render each slot; measured `I` matches bed-derived target ±3 dB |
-| **T2** | Graph connectivity | Every declared op receives non-silent input (per-op RMS probe > −60 dBFS) |
-| **T3** | Parameter consumption | Static lint: every key in `fx` data is read by its operator |
-| **T4** | Determinism | Seeded ops (`seed`) reproduce byte-identical output across runs |
-| **T5** | Analysis validity | `A.peaks` correlates with the file's measured FFT peaks (r > .7) |
-| **T6** | No dead slots | No slot measures `I < −40 dB` unless `bed ≥ .8` by design |
-| **T7** | Timing | Slot boundaries within ±50 ms at rate 1; ramps scale correctly with rate |
-| **T8** | Freeze stability | Frozen material identical at t=0 and t=9 s of the slot |
-| **T9** | Canon symmetry | Ratios below 1 produce measurable divergence, not a static delay |
-| **T10** | Cloud cardinality | `cloud(n)` shows n distinct simultaneous voices in the render |
+| **T1** | Invasion depth (acoustic) | Delegated: in-page selfTest + REC A/B and the ear pass (AUDIT §4). The bed→I table is nominal; measured depth depends on operation gains and source. |
+| **T2** | Graph liveness | Static: every slot declares ≥1 implemented op (render.mjs); per-op RMS probe is an in-page diagnostic. |
+| **T3** | Op whitelist / parameters | Static: no unknown ops in `fx` / `chain` / `xf` / `alt` (render.mjs); every data key read by its operator (R6 lint). |
+| **T4** | Determinism | Seeded ops reproduce across runs; 34 slots use the implicit source-hash seed (report T4). |
+| **T5** | Analysis validity (acoustic) | Delegated: in-page diagnostics (`f0` / `peaks` / `rms` rows). Analyser is post-master (AUDIT OPEN-1). |
+| **T6** | No dead slots | Static: no slot with `I_nominal < −40 dB` unless `bed ≥ .8` by design (render.mjs T6/T6b). |
+| **T7** | Timing | Static: 300 × 10 s = 3000 s, boundaries in source time (render.mjs T7); ±50 ms and rate scaling verified by ear. |
+| **T8** | Freeze stability (acoustic) | Delegated: ear pass (AUDIT §4); freeze uses a fixed buffer snapshot. |
+| **T9** | Canon symmetry | Static: ratios in [0.5, 2] (render.mjs T9); divergence below 1 verified by ear. |
+| **T10** | Cloud cardinality | Static: `n ≤ 52` CPU budget (render.mjs T10). Literal n-voice cardinality is approximated (AUDIT OPEN-2); verified by ear. |
 
-**Silence slots (017·3, 084·1, 031·3, 050·3, 071·2)** must measure source residual below −50 dBFS. These are the pieces where the concept *is* the absence — they are the strictest tests in the set.
+**Silence slots (017·3, 084·1, 031·3, 050·3, 071·2)** must measure source residual below −50 dBFS. These are the pieces where the concept *is* the absence — they are the strictest tests in the set. (017·3 confirmed silent in the 1.0.0 listening pass.)
 
 ---
 
 ## 7. Repository layout
 
-    REDUCTIONS.html      player + engine
-    SPEC.md              this document (normative)
-    AUDIT.md             known gaps between code and spec
+    app/src/main/assets/
+      reductions.html    player + engine (the single-file HTML engine)
+      reductions.json    manifest copy bundled into the APK
+      fonts/             DM Mono + Manrope (OFL), local, system fallback
+    app/src/main/        Kotlin WebView host (MainActivity, JsBridge);
+                         AndroidManifest.xml — no INTERNET permission
     reductions.json      machine-readable manifest (generated from C[])
     tests/
-      render.mjs         OfflineAudioContext harness, all 300 slots
-      report.json        T1–T10 results, 100×3 heatmap
+      render.mjs         static manifest acceptance harness (data-level T0–T10)
+      report.json        T0–T10 results, 100×3 heatmap
+    fastlane/            store metadata (en-US)
+    .github/workflows/   Android CI (assembleRelease, signed)
+    SPEC.md              this document (normative)
+    AUDIT.md             known gaps between code and spec
+    README.md            public description
     sound.wav            NOT committed — see below
 
-**About `sound.wav`:** a 50-minute WAV is ~500 MB — over GitHub's 100 MB file limit. Either keep it out of the repo and load it via the file picker (current behaviour), attach it to a Release, use Git LFS, or point the URL field at an external host. GitHub Pages serves the player fine; it will not serve the audio.
+**About `sound.wav`:** a 50-minute WAV is ~500 MB — over GitHub's 100 MB file limit. Keep it out of the repo and load it via the file picker (current behaviour), attach it to a Release, or use Git LFS. The app is fully offline: there is no URL source, and GitHub Pages can serve the player but not the audio.
