@@ -1960,8 +1960,39 @@ footer .fbox,
   font-family:ui-monospace,"Roboto Mono","Droid Sans Mono",monospace!important
 }
   </style>
-</body>
-<script>
+  <script>
+(function(){
+var au=document.getElementById("srcAudio");
+var chip=document.getElementById("srcChip");
+if(au&&chip){
+au.addEventListener("loadedmetadata",function(){
+chip.textContent=chip.textContent.replace(/\s*·\s*\d{1,3}:\d{2}(?::\d{2})?(?=\s*·\s*streaming from disk)/,"");
+});
+}
+var oldReset=document.getElementById("resetBtn");
+if(!oldReset)return;
+var reset=oldReset.cloneNode(true);
+oldReset.parentNode.replaceChild(reset,oldReset);
+var DEF={vol:.85,mix:1,tone:18000,drive:1,space:0,width:1,rate:1};
+var F=[["mVol","vol","vVol",function(v){return Math.round(v*100)+"%";}],
+["mMix","mix","vMix",function(v){return Math.round(v*100)+"%";}],
+["mTone","tone","vTone",function(v){return Math.round(v);}],
+["mDrive","drive","vDrive",function(v){return v.toFixed(1);}],
+["mSpace","space","vSpace",function(v){return Math.round(v*100)+"%";}],
+["mWidth","width","vWidth",function(v){return v.toFixed(2);}],
+["mRate","rate","vRate",function(v){return v.toFixed(2)+"×";}]];
+reset.addEventListener("click",function(){
+var db=document.getElementById("demoBtn");
+if(db&&db.classList.contains("demo-on"))db.click();
+for(var k in DEF)mix[k]=DEF[k];
+F.forEach(function(r){
+var el=document.getElementById(r[0]);if(el)el.value=mix[r[1]];
+var lb=document.getElementById(r[2]);if(lb)lb.textContent=r[3](mix[r[1]]);
+});
+applyMix();saveMix();
+});
+})();
+</script><script>
 (function(){
 var wrap=document.querySelector(".tlwrap");
 if(!wrap)return;
@@ -1984,3 +2015,4 @@ wrap.insertBefore(row,lbl||null);
 }
 </style>
 </html>
+</body>
