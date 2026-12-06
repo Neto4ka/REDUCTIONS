@@ -228,6 +228,17 @@ footer .fbox{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!im
 #recBtn{background:transparent;box-shadow:none}
 #freezeBtn,#loopBtn{background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
 #freezeBtn.on,#loopBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
+
+
+#demoBtn.demo-on{
+  background:var(--acbg2);
+  border-color:var(--ac);
+  color:#fff;
+  box-shadow:
+    0 0 18px var(--acgl),
+    inset 0 0 22px var(--acgl);
+
+}
 </style>
 <script>
 (function(){
@@ -380,7 +391,7 @@ return r;
 The ring buffer (the last ~4 s of live signal) serves the granulator, clouds, reverses, and loops. The effects live in two parallel buses that crossfade at every pattern boundary — there are no seams physically.
 </div>
 <div class="fbox">
-<b>Method.</b>Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
+<b>Method.</b> Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
 Blocks 015 (Brody) and 054 (Kamin) share an echo motif: friends who died in the same car crash in 2010. If the file is longer than 50:00, the composer list loops.
 </div>
 <div class="hotkeys">space play · arrows seek · m snd · r rec · l loop · drag bars and ring · <a href="https://neto4ka.github.io" target="_blank" rel="noopener">neto4ka.github.io</a></div>
@@ -1228,6 +1239,8 @@ reg(bs,g);regSrc(bs,src);
 function setSource(url,name){
 if(objURL){try{URL.revokeObjectURL(objURL);}catch(e){}}
 objURL=url;srcName=name;
+demoActive=false;demoReady=false;
+$("demoBtn").classList.remove("demo-on");
 if(ctx){disposeBus(buses.A);disposeBus(buses.B);}
 activeBus="A";currentPatIdx=-1;state="empty";
 $("playBtn").textContent="play";
@@ -1645,7 +1658,54 @@ seekTo(ci*30+si*10);
 if(state!=="playing")play();
 });
 $("recBtn").addEventListener("click",toggleRec);
-$("demoBtn").addEventListener("click",makeDemo);
+let demoActive=false,demoReady=false;  $("demoBtn").addEventListener("click",async()=>{   if(demoActive){     stopDemo();     return;   }    if(!demoReady){     makeDemo();     demoReady=true;   }    await startDemo(); });  
+  
+  async function startDemo(){
+  if(!srcDur)return;
+
+  if(!ensureCtx())return;
+
+  try{
+    await ctx.resume();
+  }catch(e){}
+
+  try{
+    await audio.play();
+  }catch(e){
+    logErr("demo play: "+e.message);
+    setChip("demo play blocked — try again","err");
+    return;
+  }
+
+  demoActive=true;
+  $("demoBtn").classList.add("demo-on");
+
+  state="playing";
+  requestWake();
+  patternTick();
+}
+  
+  function stopDemo(){
+  demoActive=false;
+  $("demoBtn").classList.remove("demo-on");
+
+  if(audio&&!audio.paused){
+    audio.pause();
+  }
+
+  state="paused";
+  currentPatIdx=-1;
+
+  if(ctx){
+    disposeBus(buses.A);
+    disposeBus(buses.B);
+  }
+
+  releaseWake();
+  updateUI();
+  renderDiag();
+}
+     
 $("fileBtn").addEventListener("click",()=>$("fileInput").click());
 $("fileInput").addEventListener("change",e=>{if(e.target.files&&e.target.files[0]){
 const f=e.target.files[0];
@@ -1851,6 +1911,55 @@ if(loop)loop.title="loop the current 30 s composer block";
 if(panel&&file){var row=document.createElement("div");row.className="filerow";row.appendChild(file);panel.appendChild(row);}
 })();
 </script>
+<style>
+.hwrap{flex-direction:column;align-items:flex-start;gap:8px}
+.hgrow{display:none}
+#demoBtn.demo-on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 22px var(--acgl)}
+</style>
+<script>
+(function(){
+var oldBtn=document.getElementById("demoBtn");
+if(!oldBtn)return;
+var btn=oldBtn.cloneNode(true);
+oldBtn.parentNode.replaceChild(btn,oldBtn);
+var demoOn=false,demoPending=false;
+function demoLight(v){btn.classList.toggle("demo-on",v);}
+function demoStop(){
+try{audio.pause();}catch(e){}
+try{audio.currentTime=0;}catch(e){}
+if(state==="playing")state="ready";
+demoOn=false;demoPending=false;demoLight(false);
+try{releaseWake();}catch(e){}
+}
+async function demoStart(){
+if(!ensureCtx())return;
+try{await ctx.resume();}catch(e){}
+try{await audio.play();}catch(e){demoPending=false;demoLight(false);return;}
+demoOn=true;state="playing";demoLight(true);
+try{requestWake();}catch(e){}
+patternTick();
+}
+btn.addEventListener("click",function(){
+if(demoOn){demoStop();return;}
+if(demoPending)return;
+demoPending=true;
+makeDemo();
+});
+audio.addEventListener("loadedmetadata",function(){
+if(demoPending){demoPending=false;demoStart();}
+else{demoOn=false;demoLight(false);}
+});
+audio.addEventListener("ended",function(){demoOn=false;demoPending=false;demoLight(false);});
+})();
+</script>
+  <style>
+.chip,
+.hint,
+footer .fbox,
+#limBtn,#resetBtn,#randBtn,#freezeBtn,#jsonBtn,#mdBtn,#playBtn,#prevBtn,#nextBtn,#recBtn,#muteBtn,#jumpBtn,#demoBtn,#loopBtn,#fileBtn{
+  font-family:ui-monospace,"Roboto Mono","Droid Sans Mono",monospace!important
+}
+  </style>
 </body>
 <script>
 (function(){
