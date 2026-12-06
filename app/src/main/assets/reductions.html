@@ -8,37 +8,33 @@
 <title>REDUCTIONS</title>
 <style>
 @font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("fonts/DMMono-Light.woff2") format("woff2");
+font-family: "DM Mono";
+font-style: normal;
+font-weight: 300;
+font-display: swap;
+src: url("fonts/DMMono-Light.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("fonts/DMMono-Regular.woff2") format("woff2");
+font-family: "DM Mono";
+font-style: normal;
+font-weight: 400;
+font-display: swap;
+src: url("fonts/DMMono-Regular.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "DM Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("fonts/DMMono-Medium.woff2") format("woff2");
+font-family: "DM Mono";
+font-style: normal;
+font-weight: 500;
+font-display: swap;
+src: url("fonts/DMMono-Medium.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("fonts/Manrope-VariableFont_wght.woff2") format("woff2");
+font-family: "Manrope";
+font-style: normal;
+font-weight: 400 800;
+font-display: swap;
+src: url("fonts/Manrope-VariableFont_wght.woff2") format("woff2");
 }
-  
 :root {
 --bg:#08090b;--s1:#0d0f12;--s2:#111419;--s3:#191d23;--s4:#1b2027;--line:#242830;--line2:#343a44;
 --ink:#f1f4f6;--mut:#747c88;--dim:#5f6873;
@@ -71,7 +67,9 @@ body::before{display:none}
 .ac-teal{--ac:#2ee6a8;--acbg:rgba(46,230,168,.10);--acbg2:rgba(46,230,168,.22);--acbd:rgba(46,230,168,.55);--acgl:rgba(46,230,168,.20)}
 button,select,input{font:inherit;color:inherit}
 button{appearance:none;background:var(--acbg,rgba(57,230,239,.10));border:1px solid var(--acbd,rgba(57,230,239,.55));border-radius:8px;cursor:pointer;padding:0 13px;min-height:36px;color:var(--ac,#39e6ef);font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 12px var(--acgl,rgba(57,230,239,.2)),0 1px 0 rgba(255,255,255,.04) inset;transition:color .16s,border-color .16s,transform .12s,background .16s,box-shadow .16s}
+@media (hover:hover){
 button:hover:not(:disabled){color:#fff;border-color:var(--ac,#39e6ef);box-shadow:0 0 18px var(--acgl,rgba(57,230,239,.2)),0 1px 0 rgba(255,255,255,.06) inset;filter:brightness(1.12)}
+}
 button:active:not(:disabled){transform:translateY(1px);background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 22px var(--acgl),inset 0 0 24px var(--acgl),0 1px 0 rgba(255,255,255,.06) inset}
 button:disabled{opacity:.38;cursor:not-allowed}
 #playBtn:disabled,#prevBtn:disabled,#nextBtn:disabled,#restartBtn:disabled,#loopBtn:disabled{opacity:1;cursor:not-allowed;filter:none}
@@ -140,7 +138,6 @@ main{max-width:1340px;margin:0 auto;padding:4px 14px 14px;display:grid;grid-temp
 @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #spec{width:100%;height:62px;display:block;margin:12px 0 2px;border-radius:8px;background:radial-gradient(120% 140% at 50% 100%,#111419,#0a0c0f)}
 .transport{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}
-#playBtn.playing{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:inset 0 0 22px var(--acgl)}
 .time{font:400 10px var(--mono);color:var(--mut)}
 .time b{color:var(--ink);font:500 20px var(--mono);letter-spacing:-.05em}
 .tlwrap{margin-top:4px}
@@ -211,12 +208,26 @@ a.dl{--ac:#b9f56a;--acbg:rgba(185,245,106,.1);--acbd:rgba(185,245,106,.55);--acg
 .srcbar,.htools{display:none}
 .filerow{margin-top:12px}
 .filerow #fileBtn,.filerow #playBtn{width:100%;min-height:46px;font:700 12px var(--mono);letter-spacing:.12em;background:rgba(255,184,77,.16);border-color:rgba(255,184,77,.6);color:var(--amber);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+@media (hover:hover){
 .filerow #fileBtn:hover:not(:disabled),.filerow #playBtn:hover:not(:disabled){color:#fff;border-color:var(--amber)}
-.filerow #playBtn{background:rgba(185,245,106,.16);border-color:rgba(185,245,106,.6);color:var(--green)}
 .filerow #playBtn:hover:not(:disabled){border-color:var(--green)}
+}
+.filerow #playBtn{background:rgba(185,245,106,.16);border-color:rgba(185,245,106,.6);color:var(--green)}
 .filerow #playBtn.playing{background:rgba(185,245,106,.28);border-color:var(--green);color:#fff;box-shadow:inset 0 0 22px rgba(185,245,106,.4)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .panel:not(.p-magenta):not(.p-violet){--pc:57,230,239}
+.chip{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+.hint{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+footer .fbox{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+#limBtn,#resetBtn,#randBtn,#freezeBtn,#jsonBtn,#mdBtn,#playBtn,#prevBtn,#nextBtn,#recBtn,#muteBtn,#jumpBtn,#demoBtn,#loopBtn,#fileBtn{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+#limBtn{background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
+#limBtn.on{background:transparent;border-color:var(--ac);color:var(--ac);box-shadow:0 0 12px var(--acgl)}
+#playBtn{background:transparent;box-shadow:none}
+#playBtn.engaged{border-color:var(--ac);color:var(--ac);box-shadow:0 0 14px var(--acgl)}
+#playBtn.playing{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 22px var(--acgl)}
+#recBtn{background:transparent;box-shadow:none}
+#freezeBtn,#loopBtn{background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
+#freezeBtn.on,#loopBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
 </style>
 <script>
 (function(){
@@ -314,7 +325,7 @@ return r;
 <div class="tllabels mono"><span id="tlA">start</span><span id="tlB">…</span><span id="tlC">…</span><span id="tlD">…</span><span id="tlE">end</span></div>
 </div>
 <div class="legend" id="legend"></div>
-<div class="hint">tap or drag the timeline — scrubbing without rebuilds · space play/pause · ←/→ blocks · M sound · R record · tape speed changes both tempo and pitch — this is a tape recorder</div>
+<div class="hint">· choose your 50-minute sound.wav with the button below · tap or drag the timeline to scrubbing without rebuilds · tape speed changes both tempo and pitch</div>
 </section>
 <section class="panel mixer p-magenta">
 <h3>mixer · live parameters over the stream</h3>
@@ -369,13 +380,10 @@ return r;
 The ring buffer (the last ~4 s of live signal) serves the granulator, clouds, reverses, and loops. The effects live in two parallel buses that crossfade at every pattern boundary — there are no seams physically.
 </div>
 <div class="fbox">
-<b>Method.</b> Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
+<b>Method.</b>Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
 Blocks 015 (Brody) and 054 (Kamin) share an echo motif: friends who died in the same car crash in 2010. If the file is longer than 50:00, the composer list loops.
 </div>
-
 <div class="hotkeys">space play · arrows seek · m snd · r rec · l loop · drag bars and ring · <a href="https://neto4ka.github.io" target="_blank" rel="noopener">neto4ka.github.io</a></div>
-
-  
 </footer>
 <div id="drop">drop the file — it becomes the continuous source</div>
 <audio id="srcAudio" preload="auto" playsinline></audio>
@@ -557,7 +565,7 @@ const C=[
 {n:"Stefan Wolpe",y:"1902–1972",fam:"cn",ps:[{t:"Montage of contrasts",k:"r",d:"Sharp splices of opposing characters — dialectical montage.",h:"Wolpe: montage of contrasts, Brecht and Eisler in New York.",fx:[["tape",{op:"shuffle",n:14}],["gate",{pat:[.2,.8,.2,.8],floor:.1}]]},{t:"Battle Piece",k:"r",d:"Saturation and gate — a piano battle.",h:"«Battle Piece» (1943–47): fury of form, a political gesture.",fx:[["shaper",{kind:"fuzz",k:10,g:.55}],["gate",{pat:[.15,.15,.3,.15,.45],floor:.1}]]},{t:"Form IV: broken sequences",k:"i",d:"Grains tear the sequence apart — broken sequences.",h:"«Form IV: Broken Sequences» (1978): late, free form.",fx:[["grain",{mode:"seq",d:20,s:.06,jump:.4,g:.65}]]}]},
 {n:"Charles Wuorinen",y:"1938–2020",fam:"pt",ps:[{t:"Time's Encomium",k:"d",d:"Serial oscillator and ring modulation — the RCA Mark II.",h:"«Time's Encomium» (1969), Pulitzer: the RCA Mark II synthesizer, time as material.",fx:[["osc",{type:"square",f:220,glide:2,g:.12,env:"drone"}],["ring",{f:880,depth:.6}],["grain",{mode:"seq",d:14,s:.07,g:.4}]]},{t:"Fractal slicing",k:"r",d:"Self-similar splice: fragments of fragments — fractal form.",h:"Wuorinen: fractals and self-similarity in musical structure.",fx:[["tape",{op:"shuffle",n:32}],["tape",{op:"shuffle",n:8,g:.5}]]},{t:"12-tone grid + phase",k:"r",d:"12-tone grid resonators and phase drift.",h:"His serialism: 12 tones, strict organization of time.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.45}],["phase",{drift:.015,spread:.6,g:.5}]]}]}
 ];
-  const BEDS="202520151015302520152515354020101570151015402525101530301520251530252510053515202525152530401520052000202510302030251540302020101520152025051530402535102570201520203025452010352535101005252030101015154030152025853080903030153045304055152020302025153020102030052010101520552540403525101520202510250510202550204535202025252030302025100525051010051020050515503570102535251520152025301515303060202525100510253020354530151520300515252525004500301555051010504520202520002035152020102055057020101020252020003020153025152015102025502030151515151015202525251545101515200035353050252545000000453040151010201025";
+const BEDS="202520151015302520152515354020101570151015402525101530301520251530252510053515202525152530401520052000202510302030251540302020101520152025051530402535102570201520203025452010352535101005252030101015154030152025853080903030153045304055152020302025153020102030052010101520552540403525101520202510250510202550204535202025252030302025100525051010051020050515503570102535251520152025301515303060202525100510253020354530151520300515252525004500301555051010504520202520002035152020102055057020101020252020003020153025152015102025502030151515151015202525251545101515200035353050252545000000453040151010201025";
 function bedOf(patIdx){const i=((patIdx%300)+300)%300;return parseInt(BEDS.substr(i*2,2),10)/100;}
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -579,7 +587,7 @@ const cores=navigator.hardwareConcurrency||4;
 let qualMode="auto",Q=1;
 function calcQ(){Q=qualMode==="auto"?((isMobile||cores<=4)?0.55:1):parseFloat(qualMode);}
 calcQ();
-$("envChip").textContent=isFile?"file:// · object-stream":(isWebView?"WebView · ":"")+location.host+" · streaming";
+$("envChip").textContent=isFile?"file:// · object-stream":(isWebView?"WebView · "+location.host:location.host+" · streaming");
 $("envChip").className="chip info";
 const audio=$("srcAudio");
 let ctx=null,srcNode=null,tap=null;
@@ -1223,13 +1231,13 @@ objURL=url;srcName=name;
 if(ctx){disposeBus(buses.A);disposeBus(buses.B);}
 activeBus="A";currentPatIdx=-1;state="empty";
 $("playBtn").textContent="play";
-$("playBtn").classList.remove("playing");
+$("playBtn").classList.remove("playing","engaged");
 audio.src=url;audio.load();
 setChip(name+" · metadata…","warn");
 }
 audio.addEventListener("loadedmetadata",()=>{
 srcDur=isFinite(audio.duration)?audio.duration:0;
-setChip(srcName+" · "+fmt(srcDur)+" · streaming from disk","ok");
+setChip(srcName.includes("demo")?srcName:srcName+" · "+fmt(srcDur)+" · streaming from disk","ok");
 $("streamTag").style.display="";
 $("tTotal").textContent=fmt(srcDur);
 $("timeline").setAttribute("aria-valuemax",Math.floor(srcDur));
@@ -1246,7 +1254,7 @@ if(!isNaN(t)&&t>0)seekTo(t);
 audio.addEventListener("error",()=>{setChip("could not open source — try another format","err");logErr("audio error");});
 audio.addEventListener("ended",()=>{
 state="done";$("playBtn").textContent="play";
-$("playBtn").classList.remove("playing");
+$("playBtn").classList.remove("playing","engaged");
 addJournal(fmt(audio.currentTime),"END","The stream played in full: "+fmt(srcDur)+".","All 30-second blocks passed non-stop over the continuous sound.",FAMS.pt.c);
 if(recorder&&recorder.state==="recording")recorder.stop();
 releaseWake();updateUI();
@@ -1256,15 +1264,15 @@ if(state==="empty"||!srcDur)return;
 if(!ensureCtx())return;
 try{await ctx.resume();}catch(e){}
 try{await audio.play();}catch(e){logErr("play: "+e.message);setChip("play blocked — try again","err");return;}
-state="playing";$("playBtn").textContent="pause";
-$("playBtn").classList.add("playing");
+state="playing";$("playBtn").textContent="play";
+$("playBtn").classList.add("playing");$("playBtn").classList.remove("engaged");
 requestWake();patternTick();
 }
 function pause(){
 if(state!=="playing")return;
 audio.pause();state="paused";
-$("playBtn").textContent="play";
-$("playBtn").classList.remove("playing");
+$("playBtn").textContent="pause";
+$("playBtn").classList.remove("playing");$("playBtn").classList.add("engaged");
 releaseWake();
 }
 function seekTo(t){
@@ -1444,10 +1452,11 @@ $("limBtn").addEventListener("click",()=>{mix.lim=!mix.lim;
 $("limBtn").classList.toggle("on",mix.lim);$("limBtn").textContent=mix.lim?"limiter on":"limiter off";
 applyLim();saveMix();});
 $("resetBtn").addEventListener("click",()=>{
-Object.assign(mix,{vol:.85,mix:1,tone:18000,drive:1,space:0,width:1,rate:1,lim:true});
-map.forEach(([id,key,lab,f])=>{$(id).value=mix[key];$(lab).textContent=f(mix[key]);});
-$("limBtn").classList.add("on");$("limBtn").textContent="limiter on";
-applyMix();applyLim();saveMix();});
+loopBlock=false;loopAnchor=-1;
+$("loopBtn").classList.remove("on");
+saveMix();
+if(freezeTimer)freezeOff();
+});
 $("randBtn").addEventListener("click",()=>{
 const r=Math.random;
 mix.tone=Math.round(600+r()*15000);mix.drive=+(1+r()*9).toFixed(1);
@@ -1630,10 +1639,10 @@ $("muteBtn").setAttribute("aria-pressed",String(muted));
 $("muteBtn").textContent=muted?"mute":"sоund";
 if(master)master.gain.setTargetAtTime(muted?0:mix.vol,ctx.currentTime,.03);});
 $("jumpBtn").addEventListener("click",()=>{
-  if(!srcDur)return;
-  const ci=Math.floor(Math.random()*C.length),si=Math.floor(Math.random()*3);
-  seekTo(ci*30+si*10);
-  if(state!=="playing")play();
+if(!srcDur)return;
+const ci=Math.floor(Math.random()*C.length),si=Math.floor(Math.random()*3);
+seekTo(ci*30+si*10);
+if(state!=="playing")play();
 });
 $("recBtn").addEventListener("click",toggleRec);
 $("demoBtn").addEventListener("click",makeDemo);
@@ -1843,7 +1852,7 @@ if(panel&&file){var row=document.createElement("div");row.className="filerow";ro
 })();
 </script>
 </body>
-  <script>
+<script>
 (function(){
 var wrap=document.querySelector(".tlwrap");
 if(!wrap)return;
