@@ -47,3 +47,8 @@ A fully offline, dependency-free audio processor. A single-file HTML engine — 
 ## Requirements
 
 Android 7.0+ (API 24) with the system WebView, or a modern browser with Web Audio API. `MediaRecorder` (recording) and Screen Wake Lock are optional and degrade gracefully. The only Android permission is legacy `WRITE_EXTERNAL_STORAGE` (Android 9 and below) for saving recordings to Downloads; on Android 10+ recordings are saved via MediaStore without any permission.
+
+---
+
+> [!CAUTION]
+> Free and Open-Source Android is under threat. Google will turn Android into a locked-down platform, restricting your essential freedom to install apps of your choice. Make your voice heard – [keepandroidopen.org](https://keepandroidopen.org/).
