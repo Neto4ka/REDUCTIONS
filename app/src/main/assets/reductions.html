@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#08090b">
-<meta name="description" content="REDUCTIONS · continuous stream — a 50-minute sound.wav plays entirely, effects of 100 composers switch over it every 10 seconds.">
+<meta name="description" content="REDUCTIONS · continuous stream — a 50-minute sound.wav plays entirely, effects of 100 composers switch over it every 10 seconds. VOICE: a synthetic choir sings along non-stop, cast by the score.">
 <title>REDUCTIONS</title>
 <style>
 @font-face {
@@ -39,7 +39,7 @@ src: url("fonts/Manrope-VariableFont_wght.woff2") format("woff2");
 --bg:#08090b;--s1:#0d0f12;--s2:#111419;--s3:#191d23;--s4:#1b2027;--line:#242830;--line2:#343a44;
 --ink:#f1f4f6;--mut:#747c88;--dim:#5f6873;
 --amber:#ffb84d;--amber2:#ffd08a;--cyan:#39e6ef;--green:#b9f56a;--blue:#597cff;
---magenta:#ff4d79;--red:#ff7052;--violet:#b58aff;--bone:#e8eef4;
+--magenta:#ff4d79;--red:#ff7052;--violet:#b58aff;--bone:#e8eef4;--breath:#ff8c5a;
 --ok:#b9f56a;--warn:#ffb84d;--danger:#ff4d79;--info:#597cff;
 --sp:#39e6ef;--tm:#b9f56a;--pt:#ffb84d;--sc:#597cff;--ch:#ff4d79;--cn:#ff7052;--vc:#b58aff;--qt:#e8eef4;
 --r:14px;--disp:"Manrope",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -53,10 +53,10 @@ body::before{display:none}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:#090b0d;border-radius:6px}
 ::-webkit-scrollbar-thumb{background:linear-gradient(var(--s4),var(--line2));border-radius:6px;border:2px solid #090b0d}
-::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--amber),var(--magenta))}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--breath),var(--magenta))}
 *{scrollbar-width:thin;scrollbar-color:var(--line2) #090b0d}
 .ac-cyan{--ac:#39e6ef;--acbg:rgba(57,230,239,.10);--acbg2:rgba(57,230,239,.22);--acbd:rgba(57,230,239,.55);--acgl:rgba(57,230,239,.20)}
-.ac-lime{--ac:#b9f56a;--acbg:rgba(185,245,106,.10);--acbg2:rgba(185,245,106,.22);--acbd:rgba(185,245,106,.55);--acgl:rgba(185,245,106,.20)}
+.ac-lime{--ac #ffee00;--acbg:rgba(185,245,106,.10);--acbg2:rgba(185,245,106,.22);--acbd:rgba(185,245,106,.55);--acgl:rgba(185,245,106,.20)}
 .ac-amber{--ac:#ffb84d;--acbg:rgba(255,184,77,.10);--acbg2:rgba(255,184,77,.22);--acbd:rgba(255,184,77,.55);--acgl:rgba(255,184,77,.20)}
 .ac-blue{--ac:#597cff;--acbg:rgba(89,124,255,.12);--acbg2:rgba(89,124,255,.24);--acbd:rgba(89,124,255,.60);--acgl:rgba(89,124,255,.22)}
 .ac-pink{--ac:#ff4d79;--acbg:rgba(255,77,121,.10);--acbg2:rgba(255,77,121,.22);--acbd:rgba(255,77,121,.55);--acgl:rgba(255,77,121,.20)}
@@ -65,6 +65,7 @@ body::before{display:none}
 .ac-white{--ac:#f1f4f6;--acbg:rgba(241,244,246,.08);--acbg2:rgba(241,244,246,.18);--acbd:rgba(241,244,246,.50);--acgl:rgba(241,244,246,.14)}
 .ac-magenta{--ac:#ff4fd8;--acbg:rgba(255,79,216,.10);--acbg2:rgba(255,79,216,.22);--acbd:rgba(255,79,216,.55);--acgl:rgba(255,79,216,.20)}
 .ac-teal{--ac:#2ee6a8;--acbg:rgba(46,230,168,.10);--acbg2:rgba(46,230,168,.22);--acbd:rgba(46,230,168,.55);--acgl:rgba(46,230,168,.20)}
+.ac-breath{--ac:#ff8c5a;--acbg:rgba(255,140,90,.10);--acbg2:rgba(255,140,90,.22);--acbd:rgba(255,140,90,.55);--acgl:rgba(255,140,90,.22)}
 button,select,input{font:inherit;color:inherit}
 button{appearance:none;background:var(--acbg,rgba(57,230,239,.10));border:1px solid var(--acbd,rgba(57,230,239,.55));border-radius:8px;cursor:pointer;padding:0 13px;min-height:36px;color:var(--ac,#39e6ef);font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 0 12px var(--acgl,rgba(57,230,239,.2)),0 1px 0 rgba(255,255,255,.04) inset;transition:color .16s,border-color .16s,transform .12s,background .16s,box-shadow .16s}
 @media (hover:hover){
@@ -73,7 +74,6 @@ button:hover:not(:disabled){color:#fff;border-color:var(--ac,#39e6ef);box-shadow
 button:active:not(:disabled){transform:translateY(1px);background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 22px var(--acgl),inset 0 0 24px var(--acgl),0 1px 0 rgba(255,255,255,.06) inset}
 button:disabled{opacity:.38;cursor:not-allowed}
 #playBtn:disabled,#prevBtn:disabled,#nextBtn:disabled,#restartBtn:disabled,#loopBtn:disabled{opacity:1;cursor:not-allowed;filter:none}
-#playBtn:disabled,#prevBtn:disabled,#nextBtn:disabled,#loopBtn:disabled{opacity:1;cursor:not-allowed;filter:none}
 button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ac,var(--cyan));outline-offset:2px}
 select,input[type=text],input[type=search]{background:#0a0c0f;border:1px solid var(--acbd,var(--line));border-radius:8px;padding:8px 11px;min-height:36px;width:100%;color:var(--ac,var(--ink));font:400 11px var(--mono)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer}
@@ -140,18 +140,90 @@ main{max-width:1340px;margin:0 auto;padding:4px 14px 14px;display:grid;grid-temp
 .transport{display:flex;align-items:center;gap:6px;margin:10px 0;flex-wrap:wrap}
 .time{font:400 10px var(--mono);color:var(--mut)}
 .time b{color:var(--ink);font:500 20px var(--mono);letter-spacing:-.05em}
-.tlwrap{margin-top:4px}
-#timeline{position:relative;height:40px;display:flex;gap:1px;border-radius:8px;overflow:hidden;cursor:pointer;background:#07080a;border:0px solid rgba(57,230,239,.85);touch-action:none;box-shadow:none}
-#timeline .seg{flex:1;opacity:.68;border-radius:2px;transition:opacity .12s,transform .12s,box-shadow .12s}
-#timeline .seg:hover{opacity:.92;transform:scaleY(1.22)}
-#timeline .seg.cur{opacity:1;box-shadow:0 0 10px rgba(255,184,77,.55),inset 0 0 8px rgba(255,255,255,.12)}
-#playhead{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--amber);box-shadow:0 0 10px rgba(255,184,77,.6);pointer-events:none;z-index:3}
-#playhead::after{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
-#ghost{position:absolute;top:0;bottom:0;width:1px;background:var(--cyan);opacity:0;pointer-events:none;z-index:2}
-#ghostTip{position:absolute;top:-26px;transform:translateX(-50%);background:#0a1113;border:1px solid #3f8e94;color:var(--cyan);font:400 9px var(--mono);padding:3px 7px;border-radius:4px;opacity:0;pointer-events:none;white-space:nowrap;z-index:4}
-.tllabels{display:flex;justify-content:space-between;font:400 9px var(--mono);color:var(--ink);margin-top:7px;gap:8px}
-.tllabels span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(orientation:portrait){.tllabels{display:none}}
+.tlwrap{margin-top:8px}
+.cyberband{position:relative;border-radius:14px;overflow:hidden;isolation:isolate;
+background:
+radial-gradient(120% 220% at 8% -40%,rgba(255,79,216,.16),transparent 55%),
+radial-gradient(120% 220% at 92% 140%,rgba(57,230,239,.14),transparent 55%),
+linear-gradient(160deg,#101319 0%,#07080b 60%,#0b0d12 100%);
+border:1px solid rgba(255,140,90,.26);
+box-shadow:0 18px 44px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(0,0,0,.6);
+transition:border-color .35s,box-shadow .35s}
+.cyberband.live{border-color:rgba(255,140,90,.72);
+box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 34px rgba(255,140,90,.20),inset 0 0 40px rgba(255,140,90,.07),inset 0 1px 0 rgba(255,255,255,.07)}
+.cb-grid{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+background-image:
+repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 34px),
+repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);
+-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%);
+mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 78%)}
+.cb-sweep{position:absolute;top:0;bottom:0;width:38%;z-index:0;pointer-events:none;
+background:linear-gradient(90deg,transparent,rgba(255,140,90,.10) 35%,rgba(57,230,239,.13) 60%,transparent);
+filter:blur(2px);animation:cbSweep 7.5s linear infinite}
+.cyberband.live .cb-sweep{animation-duration:4.2s;background:linear-gradient(90deg,transparent,rgba(255,140,90,.20) 35%,rgba(255,79,216,.20) 62%,transparent)}
+@keyframes cbSweep{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+.cb-brackets{position:absolute;inset:7px;pointer-events:none;z-index:3;opacity:.75;
+background:
+linear-gradient(var(--breath),var(--breath)) 0 0/16px 2px no-repeat,
+linear-gradient(var(--breath),var(--breath)) 0 0/2px 16px no-repeat,
+linear-gradient(var(--cyan),var(--cyan)) 100% 0/16px 2px no-repeat,
+linear-gradient(var(--cyan),var(--cyan)) 100% 0/2px 16px no-repeat,
+linear-gradient(var(--cyan),var(--cyan)) 0 100%/16px 2px no-repeat,
+linear-gradient(var(--cyan),var(--cyan)) 0 100%/2px 16px no-repeat,
+linear-gradient(var(--breath),var(--breath)) 100% 100%/16px 2px no-repeat,
+linear-gradient(var(--breath),var(--breath)) 100% 100%/2px 16px no-repeat}
+.cb-main{position:relative;z-index:2;display:flex;align-items:center;gap:14px;padding:18px 20px 20px}
+.cb-badge{flex:none;display:flex;align-items:center;gap:9px;padding:8px 14px 8px 11px;border-radius:99px;
+border:1px solid rgba(255,140,90,.35);background:rgba(255,140,90,.07);
+font:800 12px var(--disp);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);white-space:nowrap;
+transition:color .3s,border-color .3s,background .3s,box-shadow .3s}
+.cyberband.live .cb-badge{color:#fff;border-color:var(--breath);background:rgba(255,140,90,.20);box-shadow:0 0 22px rgba(255,140,90,.35),inset 0 0 18px rgba(255,140,90,.25)}
+.cb-dot{width:9px;height:9px;border-radius:50%;background:var(--line2);flex:none;transition:background .3s,box-shadow .3s}
+.cyberband.live .cb-dot{background:var(--breath);box-shadow:0 0 14px var(--breath),0 0 26px rgba(255,140,90,.6);animation:cbPulse 1.25s ease-in-out infinite}
+@keyframes cbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.45}}
+.cb-view{flex:1;min-width:0;position:relative;height:30px;overflow:hidden;
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);
+mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.cb-track{position:absolute;left:0;top:0;display:flex;white-space:nowrap;will-change:transform}
+.cb-run{display:inline-flex;align-items:center;flex:none;padding-right:52px}
+.cb-item{display:inline-flex;align-items:center;gap:9px;font:800 16px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.cb-item .mk{font:400 15px var(--mono);line-height:1;transform:translateY(-1px)}
+.cb-item .vl{text-shadow:0 0 18px currentColor,0 0 42px rgba(255,255,255,.12)}
+.cb-sep{display:inline-flex;align-items:center;padding:0 20px;color:rgba(255,140,90,.75);font-size:11px;
+text-shadow:0 0 12px rgba(255,140,90,.9)}
+.cyberband.live .cb-sep{animation:cbSep 2.4s ease-in-out infinite}
+@keyframes cbSep{0%,100%{opacity:.55}50%{opacity:1}}
+.cb-glitch{animation:cbGlitch .26s steps(2,end) 1}
+@keyframes cbGlitch{0%{transform:translate3d(0,0,0);filter:none}
+25%{transform:translate3d(-3px,1px,0);filter:hue-rotate(35deg)}
+50%{transform:translate3d(2px,-1px,0);filter:hue-rotate(-25deg)}
+75%{transform:translate3d(-1px,0,0)}
+100%{transform:translate3d(0,0,0);filter:none}}
+.cb-rail{position:relative;height:20px;cursor:pointer;touch-action:none;z-index:4}
+.cb-rail-bg{position:absolute;left:20px;right:20px;top:8px;height:4px;border-radius:99px;background:#08090c;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);overflow:hidden}
+.cb-rail-bg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 5%)}
+.cb-rail-fill{position:absolute;left:20px;top:8px;height:4px;width:0;border-radius:99px;pointer-events:none;
+background:linear-gradient(90deg,var(--cyan),var(--breath) 70%,var(--magenta));
+box-shadow:0 0 14px rgba(255,140,90,.75),0 0 26px rgba(57,230,239,.35)}
+#playhead{position:absolute;top:3px;bottom:3px;width:2px;margin-left:20px;background:#fff;
+box-shadow:0 0 12px var(--amber),0 0 24px rgba(255,184,77,.7);pointer-events:none;z-index:5}
+#playhead::after{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;
+background:var(--amber);box-shadow:0 0 14px var(--amber)}
+#ghost{position:absolute;top:4px;bottom:4px;width:1px;margin-left:20px;background:var(--cyan);
+box-shadow:0 0 12px var(--cyan);opacity:0;pointer-events:none;z-index:5}
+#ghostTip{position:absolute;top:-30px;transform:translateX(-50%);background:#08131a;border:1px solid var(--cyan);
+color:var(--cyan);font:500 10px var(--mono);letter-spacing:.06em;padding:4px 9px;border-radius:6px;opacity:0;
+pointer-events:none;white-space:nowrap;z-index:7;box-shadow:0 0 20px rgba(57,230,239,.4)}
+@media(max-width:560px){
+.cb-main{gap:10px;padding:14px 14px 16px}
+.cb-badge{font-size:10px;letter-spacing:.14em;padding:7px 11px 7px 9px}
+.cb-item{font-size:14px;letter-spacing:.08em}
+.cb-sep{padding:0 14px}
+.cb-rail-bg,.cb-rail-fill{left:14px;right:14px}
+.cb-rail-fill{right:auto}
+#playhead,#ghost{margin-left:14px}
+}
 .legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:12px;font:500 8px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#6e7681}
 .legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:0}
 .hint{font:400 9px var(--mono);color:var(--ink);margin-top:9px;letter-spacing:.03em}
@@ -162,6 +234,14 @@ main{max-width:1340px;margin:0 auto;padding:4px 14px 14px;display:grid;grid-temp
 .ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font:500 9px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin-bottom:5px}
 .ctl label b{color:var(--ac,#39e6ef);font:500 9px var(--mono)}
 .ctl select{min-height:30px;padding:4px 8px;font-size:10px}
+.castline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:8px 11px;border-radius:8px;border:1px dashed rgba(255,140,90,.32);background:linear-gradient(90deg,rgba(255,140,90,.06),transparent 70%);font:400 9px var(--mono);letter-spacing:.04em;min-width:0}
+.castline .cl-lab{font:500 8px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);flex:none}
+.castline .cl-dot{width:7px;height:7px;border-radius:50%;background:var(--line2);flex:none;box-shadow:0 0 8px currentColor}
+.castline .cl-fam{color:var(--ink);font-weight:500;flex:none}
+.castline .cl-arrow{color:var(--breath);flex:none}
+.castline .cl-dia{color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.castline .cl-pers{flex:none;font:500 8px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid var(--line2);color:var(--mut)}
+.castline.live .cl-pers{border-color:rgba(255,140,90,.6);color:var(--breath);background:rgba(255,140,90,.10)}
 .mrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .mrow button{font-size:9px;padding:0 10px;min-height:34px;border-width:2px;box-shadow:inset 0 0 10px rgba(255,255,255,.03)}
 .tabs{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
@@ -197,6 +277,7 @@ footer{max-width:1340px;margin:0 auto;padding:0 14px 26px;color:var(--ink);font:
 footer b{color:#fff}
 footer .fbox{background:#0d0f12;border:1px solid rgba(89,124,255,.28);border-radius:var(--r);padding:12px;margin-top:10px;box-shadow:0 0 18px rgba(89,124,255,.06)}
 footer .fbox+.fbox{border-color:rgba(46,230,168,.28);box-shadow:0 0 18px rgba(46,230,168,.06)}
+footer .fbox.f-breath{border-color:rgba(255,140,90,.30);box-shadow:0 0 18px rgba(255,140,90,.07)}
 footer code{background:#191d23;padding:1px 6px;border-radius:4px;color:var(--amber);font-size:9px}
 footer .hotkeys{margin-top:14px;font:400 10px/1.6 var(--mono);letter-spacing:.04em;color:var(--mut);text-align:center}
 footer .hotkeys a{color:var(--amber);text-decoration:none;border-bottom:1px dashed rgba(255,184,77,.4)}
@@ -219,7 +300,7 @@ a.dl{--ac:#b9f56a;--acbg:rgba(185,245,106,.1);--acbd:rgba(185,245,106,.55);--acg
 .chip{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
 .hint{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
 footer .fbox{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
-#limBtn,#resetBtn,#randBtn,#freezeBtn,#jsonBtn,#mdBtn,#playBtn,#prevBtn,#nextBtn,#recBtn,#muteBtn,#jumpBtn,#demoBtn,#loopBtn,#fileBtn{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
+#limBtn,#resetBtn,#randBtn,#freezeBtn,#jsonBtn,#mdBtn,#playBtn,#prevBtn,#nextBtn,#recBtn,#muteBtn,#jumpBtn,#demoBtn,#loopBtn,#fileBtn,#acapBtn{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important}
 #limBtn{background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
 #limBtn.on{background:transparent;border-color:var(--ac);color:var(--ac);box-shadow:0 0 12px var(--acgl)}
 #playBtn{background:transparent;box-shadow:none}
@@ -228,16 +309,17 @@ footer .fbox{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!im
 #recBtn{background:transparent;box-shadow:none}
 #freezeBtn,#loopBtn{background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
 #freezeBtn.on,#loopBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
-
-
+#acapBtn{background:transparent;border-color:rgba(255,140,90,.55);color:var(--breath);box-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#acapBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
+#acapBtn.latched{animation:acpulse 1.6s ease-in-out infinite}
+@keyframes acpulse{50%{box-shadow:0 0 32px var(--acgl),inset 0 0 30px var(--acgl)}}
 #demoBtn.demo-on{
-  background:var(--acbg2);
-  border-color:var(--ac);
-  color:#fff;
-  box-shadow:
-    0 0 18px var(--acgl),
-    inset 0 0 22px var(--acgl);
-
+background:var(--acbg2);
+border-color:var(--ac);
+color:#fff;
+box-shadow:
+0 0 18px var(--acgl),
+inset 0 0 22px var(--acgl);
 }
 </style>
 <script>
@@ -275,6 +357,7 @@ return r;
 .ri-desc{color:var(--ink);font-size:.95em}
 .ri-hist{color:var(--ink);font-size:.85em;font-style:italic;border-top:1px solid var(--line2);padding-top:.45em}
 .ri-time{font-family:var(--mono);color:var(--dim);font-size:.78em}
+.ri-ac{font-family:var(--mono);font-size:.72em;letter-spacing:.08em;color:#ff8c5a;display:none;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -330,13 +413,25 @@ return r;
 <span class="time mono"><b id="tCur">00:00</b> / <span id="tTotal">—</span></span>
 </div>
 <div class="tlwrap">
-<div id="timeline" role="slider" tabindex="0" aria-label="timeline, continuous stream" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="0">
+<div class="cyberband" id="vticker">
+<div class="cb-grid"></div>
+<div class="cb-sweep"></div>
+<div class="cb-brackets"></div>
+<div class="cb-main">
+<div class="cb-badge"><i class="cb-dot"></i><span id="vtState">standby</span></div>
+<div class="cb-view">
+<div class="cb-track" id="vtTrack"><span class="cb-run" id="vtRunA"></span><span class="cb-run" id="vtRunB"></span></div>
+</div>
+</div>
+<div id="timeline" class="cb-rail" role="slider" tabindex="0" aria-label="timeline, continuous stream" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="0">
+<div class="cb-rail-bg"></div>
+<div class="cb-rail-fill" id="railFill"></div>
 <div id="ghost"></div><div id="ghostTip" class="mono">00:00</div><div id="playhead" style="left:0"></div>
 </div>
-<div class="tllabels mono"><span id="tlA">start</span><span id="tlB">…</span><span id="tlC">…</span><span id="tlD">…</span><span id="tlE">end</span></div>
+</div>
 </div>
 <div class="legend" id="legend"></div>
-<div class="hint">· choose your 50-minute sound.wav with the button below · tap or drag the timeline to scrubbing without rebuilds · tape speed changes both tempo and pitch</div>
+<div class="hint">· choose your 50-minute sound.wav with the button below · drag the ring or the neon rail to scrub without rebuilds · tape speed changes both tempo and pitch · press VOICE once and the choir sings non-stop along with the stream — press again to release it</div>
 </section>
 <section class="panel mixer p-magenta">
 <h3>mixer · live parameters over the stream</h3>
@@ -349,12 +444,25 @@ return r;
 <div class="ctl ac-violet"><label>stereo width <b id="vWidth">1.0</b></label><input type="range" id="mWidth" min="0" max="2" step="0.02" value="1"></div>
 <div class="ctl ac-teal"><label>tape speed <b id="vRate">1.00×</b></label><input type="range" id="mRate" min="0.5" max="1.5" step="0.01" value="1"></div>
 <div class="ctl ac-amber"><label>density / quality</label><select id="mQual"><option value="auto">auto</option><option value="1">full</option><option value="0.6">medium</option><option value="0.35">economical</option></select></div>
+<div class="ctl ac-white"><label>voices <b id="vAcV">2</b></label><select id="mAcV"><option value="1">1 · solo</option><option value="2" selected>2 · duo</option><option value="3">3 · trio</option><option value="4">4 · choir</option></select></div>
+<div class="ctl ac-pink"><label>duck electronics <b id="vAcD">65%</b></label><input type="range" id="mAcD" min="0" max="1" step="0.01" value="0.65"></div>
+<div class="ctl ac-blue"><label>casting</label><select id="mAcP"><option value="auto">auto · score</option><option value="berberian">Berberian</option><option value="cage">Cage / baby</option><option value="galas">Galás</option><option value="bjork">Björk</option><option value="hiller">Hiller robot</option></select></div>
+<div class="ctl ac-breath"><label>breath <b id="vAcB">50%</b></label><input type="range" id="mAcB" min="0" max="1" step="0.01" value="0.5"></div>
+</div>
+<div class="castline" id="castLine">
+<span class="cl-lab">voice cast</span>
+<i class="cl-dot" id="clDot"></i>
+<span class="cl-fam" id="clFam">awaiting score</span>
+<span class="cl-arrow">→</span>
+<span class="cl-dia" id="clDia">the dialect is chosen by the composer family of each block</span>
+<span class="cl-pers" id="clPers">standby</span>
 </div>
 <div class="mrow">
 <button id="limBtn" class="ac-white on">limiter on</button>
 <button id="resetBtn" class="ac-blue">reset</button>
 <button id="randBtn" class="ac-magenta">random</button>
 <button id="freezeBtn" class="ac-cyan">freeze</button>
+<button id="acapBtn" class="ac-breath" aria-pressed="false" title="press once — the choir sings non-stop with the stream, cast by the score · press again to release · key A">VOICE</button>
 <button id="jsonBtn" class="ac-violet">manifest</button>
 <button id="mdBtn" class="ac-cyan">readme</button>
 <button id="loopBtn" class="ac-amber" title="loop the current 30 s composer block">loop</button>
@@ -390,11 +498,15 @@ return r;
 <b>Continuous stream architecture.</b> The file is connected via <code>&lt;audio&gt;</code> + <code>URL.createObjectURL</code> → <code>createMediaElementSource()</code>: the browser itself streams all 50 minutes from disk in chunks, and the entire file never resides in RAM on a phone.
 The ring buffer (the last ~4 s of live signal) serves the granulator, clouds, reverses, and loops. The effects live in two parallel buses that crossfade at every pattern boundary — there are no seams physically.
 </div>
+<div class="fbox f-breath">
+<b>Voice · reduction to voice.</b> A third bus carries a synthetic choir: glottal source → formant tract → breath, in the lineage of Berio/Berberian, Cage's <i>Aria</i> (color = style, black squares = mechanical voice), Galás, Björk's <i>Medúlla</i> and Hiller's computer speech.
+Press VOICE once — the choir runs non-stop for the whole score. One button, one casting select, three sliders: the persona is chosen by the <b>family</b> of the current block, so the voice becomes a commentary on the reduction rather than an overlay. The neon band under the ring is a live signal strip: persona, gesture, phonemes, dialect — nothing else.
+</div>
 <div class="fbox">
 <b>Method.</b> Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
 Blocks 015 (Brody) and 054 (Kamin) share an echo motif: friends who died in the same car crash in 2010. If the file is longer than 50:00, the composer list loops.
 </div>
-<div class="hotkeys">space play · arrows seek · m snd · r rec · l loop · drag bars and ring · <a href="https://neto4ka.github.io" target="_blank" rel="noopener">neto4ka.github.io</a></div>
+<div class="hotkeys">space play · arrows seek · m snd · r rec · l loop · a voice on/off · drag ring and rail · <a href="https://neto4ka.github.io" target="_blank" rel="noopener">neto4ka.github.io</a></div>
 </footer>
 <div id="drop">drop the file — it becomes the continuous source</div>
 <audio id="srcAudio" preload="auto" playsinline></audio>
@@ -502,7 +614,7 @@ const C=[
 {n:"Mario Davidovsky",y:"1934–2019",fam:"sc",ps:[{t:"Synchronisms: instrument and tape",k:"d",d:"Dry voice and granular shadow synchronize on attacks.",h:"The «Synchronisms» cycle (from 1962): live instrument and tape as one hybrid.",fx:[["dry",{g:.6}],["grain",{mode:"seq",d:20,s:.07,g:.5}]]},{t:"Synchronization point",k:"r",d:"Micro-stutters on attacks and a ping oscillator — tape answers the instrument.",h:"«Synchronisms No. 6» (1970), Pulitzer: piano and tape.",fx:[["tape",{op:"stutter",a:.15,b:.06}],["osc",{type:"sine",f:440,g:.15,env:"bell",dec:1}]]},{t:"Divergence",k:"i",d:"Two copies begin in sync and drift apart in phase.",h:"The dramaturgy of the cycle: union of live and electronic, their fusion and rupture.",fx:[["phase",{drift:.012,spread:.8,g:.7}]]}]},
 {n:"Peter Maxwell Davies",y:"1934–2016",fam:"vc",ps:[{t:"Eight Songs for a Mad King",k:"r",d:"Extreme formants and stutters — voice on the edge of madness.",h:"«Eight Songs for a Mad King» (1969): King George III sings across four octaves.",fx:[["formant",{set:"voice",morph:"i",g:.7}],["tape",{op:"stutter",a:.2,b:.07,g:.5}]]},{t:"Foxtrot inside the symphony",k:"r",d:"A buried dance gate is deformed by a filter.",h:"«St. Thomas Wake» (1969): a foxtrot distorted into a symphonic shadow.",fx:[["gate",{pat:[.3,.3,.6],floor:.25}],["filt",{type:"bandpass",f0:500,f1:2000,q:1.5}]]},{t:"Farewell to Stromness",k:"r",d:"Nearly dry sound and soft harmonization — farewell simplicity.",h:"«Farewell to Stromness» (1980) — his most famous, tender piece.",fx:[["dry",{g:.7}],["harm",{r:[1,1.5],g:.3}]]}]},
 {n:"Dubravko Detoni",y:"b. 1937",fam:"cn",ps:[{t:"ACEZANTEZ",k:"r",d:"Theatrical collage and click-gestures — a stage without words.",h:"ACEZANTEZ (Zagreb, 1971): Detoni's musical theater ensemble.",fx:[["tape",{op:"shuffle",n:16}],["clicks",{n:4,t0:.4,t1:.8,f:1600,g:.3}]]},{t:"Phonomorphia",k:"i",d:"Granular morph through the material — sound metamorphoses.",h:"His phonomorphias — a theater of sonic metamorphoses.",fx:[["grain",{mode:"scan",d:22,s:.09,g:.7}],["filt",{type:"lowpass",f0:3000,f1:500}]]},{t:"Stage without words",k:"i",d:"Formant characters and rhythmic gestures.",h:"Detoni: composer, pianist and writer, musical theater as method.",fx:[["formant",{set:"voice",morph:"e",g:.6}],["gate",{pat:[.4,.2,.8],floor:.15}]]}]},
-{n:"Dr. John the Night Tripper",y:"1941–2019",fam:"vc",ps:[{t:"Gris-Gris",k:"r",d:"Second-line gate and swamp echo — New Orleans voodoo psychedelia.",h:"«Gris-Gris» (1968): voodoo ritual as psychedelic album.",fx:[["gate",{pat:[.25,.15,.25,.15,.4],floor:.2}],["echo",{dt:.33,fb:.5,mix:.45}]]},{t:"Voodoo chant",k:"i",d:"Fifth doubling and tremolo — incantation in layers.",h:"His chants trace back to New Orleans rituals and Mardi Gras Indians.",fx:[["harm",{r:[1,1.5],g:.5}],["trem",{f:6,depth:.35}]]},{t:"Night Tripper",k:"i",d:"Slow panorama and saturation — a night tripper in space.",h:"The Night Tripper stage persona: feathers, skulls, swamp groove.",fx:[["pan",{f:.2,depth:.9}],["shaper",{kind:"soft",k:4,g:.6}]]}]},
+{n:"Dr. John the Night Tripper",y:"1941–2019",fam:"vc",ps:[{t:"Gris-Gris",k:"r",d:"Second-line gate and swamp echo — New Orleans voodoo psychedelia.",h:"«Gris-Gris» (1968) — voodoo ritual as psychedelic album.",fx:[["gate",{pat:[.25,.15,.25,.15,.4],floor:.2}],["echo",{dt:.33,fb:.5,mix:.45}]]},{t:"Voodoo chant",k:"i",d:"Fifth doubling and tremolo — incantation in layers.",h:"His chants trace back to New Orleans rituals and Mardi Gras Indians.",fx:[["harm",{r:[1,1.5],g:.5}],["trem",{f:6,depth:.35}]]},{t:"Night Tripper",k:"i",d:"Slow panorama and saturation — a night tripper in space.",h:"The Night Tripper stage persona: feathers, skulls, swamp groove.",fx:[["pan",{f:.2,depth:.9}],["shaper",{kind:"soft",k:4,g:.6}]]}]},
 {n:"Charles Dodge",y:"b. 1942",fam:"vc",ps:[{t:"Any Resemblance…",k:"d",d:"A recognizable motif stays dry, alien synthesis around it.",h:"«Any Resemblance Is Purely Coincidental» (1980): Caruso sings inside computer music.",fx:[["dry",{g:.65}],["osc",{type:"sawtooth",f:220,glide:2,g:.15,env:"drone"}],["grain",{mode:"rand",d:10,s:.05,g:.3}]]},{t:"The Earth Is My Mother",k:"r",d:"Formant singer and harmonic layers — a synthesized voice.",h:"«The Earth Is My Mother» — the computer voice as a solo instrument.",fx:[["formant",{set:"voice",morph:"a",g:.7}],["harm",{r:[1,2],g:.3}]]},{t:"Bell Labs",k:"i",d:"Ring modulation and early computer grains — 1960s aesthetics.",h:"Dodge worked at Bell Labs — the cradle of computer music.",fx:[["ring",{f:660,depth:.6}],["grain",{mode:"seq",d:16,s:.06,g:.5}]]}]},
 {n:"Jacob Druckman",y:"1928–1996",fam:"vc",ps:[{t:"Animus: duel",k:"r",d:"Aggressive tape-antagonist against a dry protagonist.",h:"«Animus I» (1966): trombone and tape as opponents in a drama.",fx:[["dry",{g:.5}],["shaper",{kind:"fuzz",k:10,g:.45}],["ring",{f:880,depth:.4,g:.4}]]},{t:"Prism: quotes",k:"r",d:"Collage of debris and a cloud — refraction of other people's music.",h:"«Prism» (1969): quotes from Berio, Bach, Mahler in an orchestral prism.",fx:[["tape",{op:"shuffle",n:20}],["cloud",{n:6,cents:18,g:.35}]]},{t:"Windows",k:"i",d:"Spatial orchestral waves — windows into a sound field.",h:"«Windows» (1972), Pulitzer: orchestral windows of memory.",fx:[["space",{n:5,rot:.08}],["dyn",{curve:"swell"}]]}]},
 {n:"Iancu Dumitrescu",y:"b. 1944",fam:"sp",ps:[{t:"Inside sound",k:"r",d:"Freeze and resonators on peaks — microscopic listening.",h:"Romanian spectralism: Dumitrescu and Avram, music inside sound.",fx:[["freeze",{s:.16,jit:.015,g:.7}],["res",{f:"peaks",q:80,g:.5,ramp:1}]]},{t:"Glissando textures",k:"r",d:"A slowly diverging cloud — his long mass glissandi.",h:"His orchestral textures glide continuously like living matter.",fx:[["cloud",{n:16,cents:40,gliss:120,g:.6}]]},{t:"Aphonic: spectral silence",k:"i",d:"Near silence and rare grains — sound on the threshold of hearing.",h:"Spectral asceticism: extreme concentration on the small.",fx:[["silence",{g:.08}],["grain",{mode:"rand",d:6,s:.08,g:.3}]]}]},
@@ -514,7 +626,7 @@ const C=[
 {n:"Lukas Foss",y:"1922–2009",fam:"cn",ps:[{t:"Baroque Variations: erasure",k:"d",d:"Progressive subtraction of the stream's own peaks — down to a ghost.",h:"«Baroque Variations» (1967): Bach, Handel, Scarlatti erased to semi-transparency.",fx:[["notch",{q0:2,q1:30,dry0:.9,dry1:.15}]]},{t:"Phorion",k:"r",d:"Ghost collage: debris of the recognizable in alien fabric.",h:"«Phorion» — part of «Baroque Variations», Bach as mirage.",fx:[["tape",{op:"shuffle",n:24,return:1}],["res",{f:"peaks",q:20,g:.3}]]},{t:"Improvisation ensemble",k:"i",d:"Free cloud and gate — collective improvisation of 1957.",h:"Foss founded the Improvisation Chamber Ensemble (1957) — rare for an academic.",fx:[["cloud",{n:6,cents:20,g:.45}],["gate",{pat:[.6,.3,1.2],floor:.2}]]}]},
 {n:"Kenneth Gaburo",y:"1926–1993",fam:"vc",ps:[{t:"Linguistics of sound",k:"r",d:"Phoneme-grains of 30 ms and formants — speech as musical matter.",h:"Gaburo: musical language, compositional linguistics.",fx:[["grain",{mode:"seq",d:30,s:.03,g:.7}],["formant",{set:"voice",morph:"e",g:.5}]]},{t:"Lemon Drops",k:"r",d:"Bell-drops and echo — early electronics.",h:"«Lemon Drops» (1965) — his electronic miniature.",fx:[["osc",{type:"sine",f:880,g:.25,env:"bell",dec:1.5}],["echo",{dt:.18,fb:.5,mix:.5}],["dry",{g:.3}]]},{t:"Antiphony III",k:"r",d:"Voice and tape in space — antiphony of live and electronic.",h:"«Antiphony III (Pearl-white moments)» (1962): voice and tape.",fx:[["space",{n:4,rot:.06}],["dry",{g:.5}],["grain",{mode:"rand",d:12,s:.06,g:.4}]]}]},
 {n:"George Gershwin",y:"1898–1937",fam:"pt",ps:[{t:"Rhapsody: glissando",k:"r",d:"Ascending glissando oscillator and harmonization — the famous clarinet climb.",h:"«Rhapsody in Blue» (1924): clarinet glissando, improvised at rehearsal.",fx:[["osc",{type:"triangle",f:220,glide:4,g:.2,env:"drone"}],["harm",{r:[1,1.5,2],g:.45}]]},{t:"Blue notes",k:"r",d:"Minor third and minor seventh against major — blues coloring.",h:"His language: blues notes inside European harmony.",fx:[["harm",{r:[1,1.189,1.782],g:.5}],["dry",{g:.35}]]},{t:"Swing",k:"r",d:"Swing gate over almost-dry sound.",h:"Gershwin joined jazz rhythm to concert form.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.3}],["dry",{g:.5}]]}]},
-{n:"Robert Graettinger",y:"1923–1957",fam:"pt",ps:[{t:"City of Glass",k:"r",d:"Dissonant cloud and brass saturation — a city of glass and brass.",h:"«City of Glass» (1951) for the Stan Kenton orchestra: an atonal jazz monument.",fx:[["cloud",{n:10,cents:50,g:.45}],["shaper",{kind:"soft",k:6,g:.5}],["res",{f:[466,622,932],q:15,g:.4}]]},{t:"Atonal brass",k:"i",d:"Brass resonances and percussive stabs.",h:"Graettinger: radical atonalism inside a big band.",fx:[["res",{f:[415,554,830],q:18,g:.6}],["gate",{pat:[.1,.7,.1,1.1],floor:.05}]]},{t:"This Modern World",k:"i",d:"Tempo strata — anxious density.",h:"«This Modern World» (1953) — his second suite for Kenton.",fx:[["canon",{r:[1,1.12,.9],gran:1,g:.55,spread:.7}]]}]},
+{n:"Robert Graettinger",y:"1923–1957",fam:"pt",ps:[{t:"City of Glass",k:"r",d:"Dissonant cloud and brass saturation — a city of glass and brass.",h:"«City of Glass» (1951) for the Stan Kenton orchestra: an atonal jazz monument.",fx:[["cloud",{n:10,cents:50,g:.45}],["shaper",{kind:"soft",k:6,g:.5}],["res",{f:[466,622,932],q:15,g:.4}]]},{t:"Atonal brass",k:"i",d:"Brass resonances and percussive stabs.",h:"Graettinger: radical atonalism inside a big band.",fx:[["res",{f:[415,554,830],q:18,g:.6}],["gate",{pat:[.1,.7,.1,1.1],floor:.05}]]},{t:"This Modern World",k:"i",d:"Tempo strata — anxious density.",h:"«This Modern World» (1953): his second suite for Kenton.",fx:[["canon",{r:[1,1.12,.9],gran:1,g:.55,spread:.7}]]}]},
 {n:"Alois Hába",y:"1893–1973",fam:"pt",ps:[{t:"Quarter tones",k:"d",d:"Harmonization in quarter-tone ratios 2^(1/24), 2^(3/24), 2^(5/24).",h:"Hába: quarter-tone system, Prague 1920s, special instruments.",fx:[["harm",{r:[1.0293,1.0905,1.1548],g:.55}],["dry",{g:.3}]]},{t:"24-EDO grid",k:"r",d:"Resonators on a quarter-tone grid — a new harmonic landscape.",h:"His theory: 24 steps per octave, sixth-tone harmony.",fx:[["res",{f:[262,269,277,285,294,302],q:35,g:.6}]]},{t:"Matka",k:"i",d:"Grains and a quarter-tone layer — an opera in microtones.",h:"Quarter-tone opera «Matka» (1931).",fx:[["grain",{mode:"scan",d:18,s:.08,g:.5}],["harm",{r:[1.0293,1.0905],g:.4}]]}]},
 {n:"Lou Harrison",y:"1917–2003",fam:"pt",ps:[{t:"Gamelan",k:"r",d:"Metallic resonances in an approximation of slendro — a gamelan from the stream.",h:"Harrison built an American gamelan with William Colvig.",fx:[["res",{f:[300,345,405,450,510],q:50,g:.7}],["gate",{pat:[.4,.4,.8],floor:.1}]]},{t:"Just intonation",k:"d",d:"Harmonization in just ratios 9/8, 5/4, 3/2, 5/3.",h:"Just intonation — his harmonic faith.",fx:[["harm",{r:[1,1.125,1.25,1.5,1.667],g:.5}],["dry",{g:.3}]]},{t:"Prepared piano",k:"r",d:"Inharmonic resonators — legacy of working with Cage.",h:"Harrison and Cage: prepared piano, 1940s.",fx:[["res",{f:[200,283,420,740],q:40,g:.7}]]}]},
 {n:"Josef Matthias Hauer",y:"1883–1959",fam:"pt",ps:[{t:"44 tropes",k:"r",d:"Deterministic permutation of 44 fragments — his trope system.",h:"Hauer: 44 tropes of 12 tones, a system earlier than Schoenberg (1919).",fx:[["tape",{op:"shuffle",n:44,seed:44}]]},{t:"12-tone grid",k:"r",d:"Resonators on an equal 12-tone grid.",h:"His Zwölftonmusik: law and play.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.55}]]},{t:"Zwölftonspiel",k:"i",d:"Gate and row harmonization — playing by the law.",h:"Zwölftonspiele — his meditative 12-tone games.",fx:[["gate",{pat:[.5,.5,.5,1.5],floor:.2}],["harm",{r:[1,1.414],g:.35}]]}]},
@@ -526,7 +638,7 @@ const C=[
 {n:"Tim Hodgkinson",y:"b. 1949",fam:"tm",ps:[{t:"Henry Cow: angular riffs",k:"r",d:"Collage of angular debris and a gate — rock as chamber avant-garde.",h:"Henry Cow (1968–78): rock in opposition, compositional complexity.",fx:[["tape",{op:"shuffle",n:16}],["gate",{pat:[.2,.2,.3,.2,.5],floor:.15}]]},{t:"Polymeter 5 and 7",k:"i",d:"Gate 5+7 against clicks — two meters at once.",h:"His scores: polymeter as political form.",fx:[["gate",{pat:[.25,.25,.25,.25,.25,.35,.35],floor:.2}],["clicks",{n:2,t0:.5,t1:.5,f:900,g:.25}]]},{t:"Living in the Heart of the Beast",k:"i",d:"Reverse tape and saturation — fury of form.",h:"«In Praise of Learning» (1975): a 15-minute composition by Hodgkinson.",fx:[["tape",{op:"reverse"}],["shaper",{kind:"fuzz",k:9,g:.5}]]}]},
 {n:"Jerry Hunt",y:"1943–1993",fam:"ch",ps:[{t:"Haramand Plane",k:"r",d:"Irregular fast clicks and grains — ritual streaming.",h:"«Haramand Plane» (1970s): ritual performances with electronics.",fx:[["clicks",{n:8,t0:.08,t1:.5,f:2000,g:.4}],["grain",{mode:"rand",d:20,s:.03,g:.4}]]},{t:"Streaming",k:"r",d:"Dense jitter-granulate at 40 grains per second — formless stream.",h:"His streaming — music as continuous ritual flow.",fx:[["grain",{mode:"rand",d:40,s:.025,jit:.5,g:.7}]]},{t:"Breath of ritual",k:"i",d:"Near silence and tremolo — the performer's body in the sound.",h:"Hunt: Texan shaman of electronics, video, and gesture.",fx:[["silence",{g:.1}],["trem",{f:3,depth:.6}]]}]},
 {n:"Toshi Ichiyanagi",y:"1933–2022",fam:"qt",ps:[{t:"Sapporo",k:"r",d:"Long freeze and slow tremolo — sustained tones.",h:"«Sapporo» (1962): long tones with electronics.",fx:[["freeze",{s:.2,jit:.01,g:.7}],["trem",{f:.4,depth:.4}]]},{t:"Extended Voices",k:"r",d:"Formant choir and harmonic layers — extended voice.",h:"«Extended Voices» (1967): voices and electronics.",fx:[["formant",{set:"voice",morph:"u",g:.6}],["harm",{r:[1,2],g:.35}]]},{t:"Sustained tones",k:"i",d:"Drone oscillator and a quiet dry layer — time as material.",h:"His music: silence, duration, one sound.",fx:[["osc",{type:"sine",f:220,g:.2,env:"drone"}],["dry",{g:.3}]]}]},
-{n:"Charles Ives",y:"1874–1954",fam:"pt",ps:[{t:"Two chapels",k:"d",d:"Two layers in different tunings and tempos, hard-panned L/R — collision of marches.",h:"«Putnam's Camp» from «Three Places in New England»: two orchestras play different things at once.",fx:[["canon",{r:[1.03,.97],gran:0,g:.6,spread:1}],["harm",{r:[1,1.414],g:.35}]]},{t:"The Unanswered Question",k:"r",d:"Question-oscillator and cloud-answer — an eternal dialogue.",h:"«The Unanswered Question» (1908): trumpet asks, flutes do not answer.",fx:[["osc",{type:"triangle",f:440,g:.2,env:"bell",dec:2.5}],["cloud",{n:6,cents:25,g:.35}],["dry",{g:.3}]]},{t:"Central Park in the Dark",k:"i",d:"Nocturnal cloud and distant clicks — urban darkness.",h:"«Central Park in the Dark» (1906): night sounds of New York.",fx:[["cloud",{n:8,cents:20,g:.4}],["clicks",{n:3,t0:.8,t1:1.5,f:800,g:.2}]]}]},
+{n:"Charles Ives",y:"1874–1954",fam:"pt",ps:[{t:"Two chapels",k:"d",d:"Two layers in different tunings and tempos, hard-panned L/R — collision of marches.",h:"«Putnam's Camp» from «Three Places in New England»: two orchestras play different things at once.",fx:[["canon",{r:[1.03,.97],gran:0,g:.6,spread:1}],["harm",{r:[1,1.414],g:.35}]]},{t:"The Unanswered Question",k:"r",d:"Question-oscillator and cloud-answer — an eternal dialogue.",h:"«The Unanswered Question» (1908): trumpet asks, flutes do not answer.",fx:[["osc",{type:"triangle",f:440,g:.2,env:"bell",dec:2.5}],["cloud",{n:6,cents:25,g:.35}],["dry",{g:.3}]]},{t:"Central Park in the Dark",k:"i",d:"Nocturnal cloud and distant clicks — urban darkness.",h:"«Central Park in the Dark» (1906): night sounds of the city.",fx:[["cloud",{n:8,cents:20,g:.4}],["clicks",{n:3,t0:.8,t1:1.5,f:800,g:.2}]]}]},
 {n:"Mauricio Kagel",y:"1931–2008",fam:"cn",ps:[{t:"Match: duel",k:"r",d:"Panoramic L/R duel and a gate — two cellists compete.",h:"«Match» (1964): two cellists and a percussionist-referee.",fx:[["pan",{f:.8,depth:1}],["gate",{pat:[.3,.3,.6],floor:.15}]]},{t:"Absurdist montage",k:"i",d:"Collage and clicks — theater of the absurd in sound.",h:"Kagel: instrumental theater, humor as method.",fx:[["tape",{op:"shuffle",n:20}],["clicks",{n:5,t0:.3,t1:.7,f:1900,g:.3}]]},{t:"Gesture theater",k:"i",d:"Formant replies and stutters — sound as stage action.",h:"His mute instruments are prescribed gestures, not notes.",fx:[["formant",{set:"voice",morph:"o",g:.6}],["tape",{op:"stutter",a:.25,b:.1,g:.4}]]}]},
 {n:"Franz Kamin",y:"1941–2010",fam:"cn",ps:[{t:"Topology of time",k:"r",d:"Continuous tempo deformation — time as a topological space.",h:"Kamin: structures from topology, prosody, and general systems theory.",fx:[["phase",{drift:.03,spread:.6,g:.8}]]},{t:"Prosody",k:"r",d:"Syllable-grains and speech gate — prosodic segmentation.",h:"His oneiric forms: fictional languages and conceptual mythologies.",fx:[["grain",{mode:"seq",d:24,s:.05,g:.6}],["gate",{pat:[.3,.2,.5,.2,.4],floor:.15}]]},{t:"Echo to a friend",k:"i",d:"660 Hz bell and long echo — a motif connected to block 015 Brody.",h:"Kamin and Brody died together on April 11, 2010.",fx:[["osc",{type:"sine",f:660,g:.3,env:"bell",dec:4}],["echo",{dt:.5,fb:.6,mix:.6}],["dry",{g:.25}]]}]},
 {n:"William Kraft",y:"1923–2022",fam:"tm",ps:[{t:"Encounters",k:"r",d:"Percussive clicks in space — a meeting of percussion.",h:"«Encounters» (1970s): Kraft's percussion theater.",fx:[["clicks",{n:6,t0:.2,t1:.8,f:1200,g:.45}],["space",{n:4,rot:.1}]]},{t:"Percussion theater",k:"i",d:"Stream transients and panorama — attacks as characters.",h:"Kraft: percussionist of the Los Angeles Philharmonic, percussionist-composer.",fx:[["tape",{op:"transient",n:24,floor:.06}],["pan",{f:.7,depth:.8}]]},{t:"Rhythm mass",k:"i",d:"Dense gate and a cloud — rhythmic mass.",h:"His percussion ensembles: rhythm as architecture.",fx:[["gate",{pat:[.15,.15,.3,.15,.45],floor:.1}],["cloud",{n:6,cents:20,g:.35}]]}]},
@@ -556,14 +668,14 @@ const C=[
 {n:"Amadeo Roldán",y:"1900–1939",fam:"tm",ps:[{t:"Rítmicas V/VI",k:"d",d:"Stream transients and wooden clicks — pure percussion without pitch.",h:"«Rítmicas» V and VI (1930) — percussion only, earlier than Varèse's «Ionisation».",fx:[["tape",{op:"transient",n:24,floor:.05}],["clicks",{n:4,t0:.2,t1:.5,f:800,g:.4}]]},{t:"Afro-Cuban clave",k:"r",d:"Clave gate 3-2 — the key to Afro-Cuban rhythm.",h:"Roldán: Afro-Cuban rhythms in Cuban academic music.",fx:[["gate",{pat:[.3,.3,.4,.3,.3],floor:.1}]]},{t:"Percussion without pitch",k:"i",d:"Wooden and metallic resonances with gate.",h:"His percussion ensembles: rhythm and timbre instead of melody.",fx:[["res",{f:[200,520,1300,2600],q:20,g:.6}],["gate",{pat:[.25,.25,.5],floor:.1}]]}]},
 {n:"Frederic Rzewski",y:"1938–2021",fam:"tm",ps:[{t:"Coming Together",k:"d",d:"Additive accumulation of fragments: a, a+b, a+b+c… — the process of freedom.",h:"«Coming Together» (1971): an Attica prisoner's text, additive process.",fx:[["tape",{op:"additive",k:6}],["dyn",{curve:"swell"}]]},{t:"The People United",k:"r",d:"Loop-variations: the motif repeats with changes — 36 variations in miniature.",h:"«The People United Will Never Be Defeated!» (1975): 36 variations.",fx:[["tape",{op:"loop",n:10}],["harm",{r:[1,1.5],g:.3}]]},{t:"Attica",k:"i",d:"Dry voice and gate — speech as music.",h:"«Attica» (1972): political speech, sung and spoken.",fx:[["dry",{g:.65}],["gate",{pat:[.3,.2,.5,.2],floor:.15}]]}]},
 {n:"Erik Satie",y:"1866–1925",fam:"tm",ps:[{t:"Vexations: 840 repeats",k:"d",d:"840 micro-repeats of a motif in 10 s = 84 Hz: repetition becomes pitch.",h:"«Vexations» (1893): instruction to repeat 840 times. Greetings to Stockhausen's «…wie die Zeit vergeht…».",fx:[["tape",{op:"loop",n:840}]]},{t:"Musique d'ameublement",k:"d",d:"Quiet dry sound in a room echo — furniture music.",h:"«Musique d'ameublement» (1917): music not listened to.",fx:[["dry",{g:.25}],["echo",{dt:.35,fb:.5,mix:.5}],["filt",{type:"lowpass",f0:1800,f1:1800}]]},{t:"Relâche",k:"i",d:"Absurd loop and clicks — the entr'acte as a joke.",h:"«Relâche» (1924): a ballet with an entr'acte, cinema, and satire.",fx:[["tape",{op:"loop",n:6}],["clicks",{n:3,t0:.6,t1:1,f:1500,g:.3}]]}]},
-{n:"Giacinto Scelsi",y:"1905–1988",fam:"sp",ps:[{t:"One note",k:"d",d:"Resonator on the stream's reference frequency and ±2 cent beats — one note from inside.",h:"«Quattro pezzi su una nota sola» (1959): four pieces on one note.",fx:[["res",{f:"f0",q:150,g:.8}],["cloud",{n:4,cents:2,g:.4}]]},{t:"Inside the overtones",k:"r",d:"Resonators on overtones 1..5 slowly open.",h:"His method: sound as a living organism with an inner life.",fx:[["res",{f:"harm5",q:80,g:.7,ramp:1}],["dyn",{curve:"swell"}]]},{t:"Unfolding",k:"r",d:"Freeze and a dynamic wave — sound breathes.",h:"Scelsi: sound is not a point but a sphere.",fx:[["freeze",{s:.2,jit:.01,g:.6}],["dyn",{curve:"swell"}]]}]},
-{n:"Arnold Schoenberg",y:"1874–1951",fam:"pt",ps:[{t:"12-tone row",k:"d",d:"Resonators on the 12-tone grid and row permutation of fragments.",h:"The 12-tone method (1923): composition with 12 tones related only to each other.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.5}],["tape",{op:"shuffle",n:12,seed:12,g:.5}]]},{t:"Sprechstimme",k:"r",d:"Sliding formant and grains — speech between singing and speaking.",h:"«Pierrot lunaire» (1912): Sprechstimme marked with crosses on the notes.",fx:[["formant",{set:"voice",morph:"i",g:.6}],["grain",{mode:"seq",d:20,s:.06,g:.5}]]},{t:"Emancipation of dissonance",k:"r",d:"Dissonant cloud and harmonization — dissonance without resolution.",h:"Emancipation of dissonance: dissonance no longer requires resolution.",fx:[["cloud",{n:8,cents:40,g:.45}],["harm",{r:[1,1.414,1.059],g:.4}]]}]},
+{n:"Giacinto Scelsi",y:"1905–1988",fam:"sp",ps:[{t:"One note",k:"d",d:"Resonator on the stream's reference frequency and ±2 cent beats — one note from inside.",h:"«Quattro pezzi su una nota sola» (1959): four pieces on one note.",fx:[["res",{f:"f0",q:150,g:.8}],["cloud",{n:4,cents:2,g:.4}]]},{t:"Inside the overtones",k:"r",d:"Resonators on overtones 1..5 slowly open.",h:"His method: sound as a living organism with an inner life.",fx:[["res",{f:"harm5",q:80,g:.7,ramp:1}],["dyn",{curve:"swell"}]]},{t:"Unfolding",k:"i",d:"Freeze and a dynamic wave — sound breathes.",h:"Scelsi: sound is not a point but a sphere.",fx:[["freeze",{s:.2,jit:.01,g:.6}],["dyn",{curve:"swell"}]]}]},
+{n:"Arnold Schoenberg",y:"1874–1951",fam:"pt",ps:[{t:"12-tone row",k:"d",d:"Resonators on the 12-tone grid and row permutation of fragments.",h:"The 12-tone method (1923): composition with 12 tones related only to each other.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.5}],["tape",{op:"shuffle",n:12,seed:12,g:.5}]]},{t:"Sprechstimme",k:"r",d:"Sliding formant and grains — speech between singing and speaking.",h:"«Pierrot lunaire» (1912): Sprechstimme marked with crosses on the notes.",fx:[["formant",{set:"voice",morph:"i",g:.6}],["grain",{mode:"seq",d:20,s:.06,g:.5}]]},{t:"Emancipation of dissonance",k:"i",d:"Dissonant cloud and harmonization — dissonance without resolution.",h:"Emancipation of dissonance: dissonance no longer requires resolution.",fx:[["cloud",{n:8,cents:40,g:.45}],["harm",{r:[1,1.414,1.059],g:.4}]]}]},
 {n:"Erwin Schulhoff",y:"1894–1942",fam:"qt",ps:[{t:"In futurum: score of rests",k:"d",d:"Near silence: the stream is muted down to the noise floor — sound that is almost not.",h:"«In futurum» (1919): the entire score is rests, 33 years before Cage's 4′33″.",fx:[["silence",{g:.05}]]},{t:"Jazz-dance",k:"r",d:"Swing gate and harmonization — 1920s jazz in academic fabric.",h:"His «5 Etudes de Jazz» (1926) and jazz movements of suites.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.25}],["harm",{r:[1,1.26,1.5],g:.4}]]},{t:"Dada collage",k:"i",d:"Collage and clicks — a Dadaist gesture.",h:"Schulhoff: Dadaist, friend of Hausmann, died in the Wülzburg concentration camp.",fx:[["tape",{op:"shuffle",n:22}],["clicks",{n:4,t0:.4,t1:.8,f:1700,g:.3}]]}]},
 {n:"Alexander Scriabin",y:"1872–1915",fam:"pt",ps:[{t:"Mystic chord",k:"d",d:"Resonators C–F#–B♭–E–A–D — his six-note sonority.",h:"«Prometheus» (1910): the mystic chord as harmonic foundation.",fx:[["res",{f:[262,370,466,330,440,294],q:50,g:.7}],["dyn",{curve:"swell"}]]},{t:"Light-music",k:"r",d:"Spectral tilt slowly brightens — color as harmony.",h:"Clavier à lumières: he saw the colors of keys.",fx:[["filt",{type:"highshelf",f0:800,f1:6000,gain:12}],["res",{f:[262,370,466],q:40,g:.4}]]},{t:"Vers la flamme",k:"r",d:"Dynamic wave and cloud — toward the flame.",h:"«Vers la flamme» (1914): growth from darkness to blinding light.",fx:[["dyn",{curve:"swell"}],["cloud",{n:8,cents:20,g:.4}],["filt",{type:"highshelf",f0:1500,f1:5000,gain:8}]]}]},
 {n:"Alice Shields",y:"b. 1943",fam:"vc",ps:[{t:"Apocalypse",k:"r",d:"Formant opera and granulation — electronic voice theater.",h:"«Apocalypse» (1990s): Shields's electronic opera.",fx:[["formant",{set:"voice",morph:"a",g:.65}],["grain",{mode:"scan",d:18,s:.08,g:.5}]]},{t:"Shaman",k:"i",d:"Ritual resonances and tremolo — a shamanic voice.",h:"Her «Shaman»: ritual and electronics.",fx:[["res",{f:[196,294,392],q:25,g:.6}],["trem",{f:6,depth:.5}]]},{t:"Columbia-Princeton",k:"i",d:"Ring modulation and tape montage — her school.",h:"Shields studied with Ussachevsky at the Columbia-Princeton Electronic Music Center.",fx:[["ring",{f:880,depth:.5}],["tape",{op:"shuffle",n:16,g:.5}]]}]},
 {n:"Roger Ruskin Spear",y:"b. 1943",fam:"cn",ps:[{t:"Robot saxophone",k:"r",d:"Mechanical stutter and saxophone formant — a robot plays a solo.",h:"Bonzo Dog Doo-Dah Band: his robot saxophonist on stage.",fx:[["tape",{op:"stutter",a:.2,b:.08}],["formant",{set:"sax",g:.6}]]},{t:"Trouser Press",k:"i",d:"Mechanical gate and saturation — a trouser press as an instrument.",h:"His trouser press — an absurd mechanical performance.",fx:[["gate",{pat:[.25,.25,.25,.25],floor:.1}],["shaper",{kind:"soft",k:5,g:.5}]]},{t:"Vaudeville",k:"i",d:"Panorama and absurd clicks — English vaudeville.",h:"Bonzo Dog Band: Dada, vaudeville, and rock.",fx:[["pan",{f:.7,depth:.9}],["clicks",{n:5,t0:.3,t1:.7,f:1800,g:.3}]]}]},
 {n:"Vivian Stanshall",y:"1943–1995",fam:"vc",ps:[{t:"Sir Henry at Rawlinson End",k:"r",d:"Formant characters and dry narration — radio drama.",h:"«Sir Henry at Rawlinson End» (1970s): a surrealist saga.",fx:[["formant",{set:"voice",morph:"o",g:.6}],["dry",{g:.5}]]},{t:"Radio drama",k:"i",d:"Collage and echo — radio play montage.",h:"His radio shows: voice as theater of the absurd.",fx:[["tape",{op:"shuffle",n:18}],["echo",{dt:.3,fb:.45,mix:.4}]]},{t:"Eccentricity",k:"i",d:"Bells and gate — English eccentricity.",h:"Stanshall: voice of the Bonzo Dog Band, poet and eccentric.",fx:[["osc",{type:"sine",f:1046,g:.2,env:"bell",dec:2}],["gate",{pat:[.4,.2,.8],floor:.2}]]}]},
-{n:"Steven Stapleton",y:"b. 1957",fam:"sp",ps:[{t:"Nurse With Wound",k:"r",d:"Surrealist collage and echo — a waking dream.",h:"«Homotopy to Marie» (1982): a surrealist drone collage.",fx:[["tape",{op:"shuffle",n:26}],["echo",{dt:.4,fb:.55,mix:.5}]]},{t:"Drone collage",k:"i",d:"Dark cloud and freeze — drone as a dream.",h:"Nurse With Wound: surrealism in sound, collage as method.",fx:[["cloud",{n:8,cents:25,g:.45}],["freeze",{s:.16,jit:.03,g:.5}]]},{t:"Vinyl ghost",k:"i",d:"Crushed tape and crackle-clicks — a ghost of vinyl.",h:"His collages: vinyl crackle as a texture of memory.",fx:[["tape",{op:"crush",bits:7,hold:4}],["clicks",{n:6,t0:.1,t1:.6,f:3000,g:.2}]]}]},
+{n:"Steven Stapleton",y:"b. 1957",fam:"sp",ps:[{t:"Nurse With Wound",k:"r",d:"Surrealist collage and echo — a waking dream.",h:"«Homotopy to Marie» (1982): a surrealist drone collage.",fx:[["tape",{op:"shuffle",n:26}],["echo",{dt:.4,fb:.55,mix:.5}]]},{t:"Drone collage",k:"i",d:"Dark cloud and freeze — drone as a dream.",h:"Nurse With Wound: surrealism in sound, collage as method.",fx:[["cloud",{n:8,cents:25,g:.45}],["freeze",{s:.16,jit:.03,g:.5}]]},{t:"Vinyl ghost",k:"r",d:"Crushed tape and crackle-clicks — a ghost of vinyl.",h:"His collages: vinyl crackle as a texture of memory.",fx:[["tape",{op:"crush",bits:7,hold:4}],["clicks",{n:6,t0:.1,t1:.6,f:3000,g:.2}]]}]},
 {n:"Karlheinz Stockhausen",y:"1928–2007",fam:"sp",ps:[{t:"Mixtur: ring modulation",k:"d",d:"Ring-mod of the live stream with its own carrier — sum and difference frequencies.",h:"«Mixtur» (1964): orchestra, four ring modulators, sine tones.",fx:[["ring",{f:440,depth:.85}],["dry",{g:.15}]]},{t:"Kontakte: rotation",k:"d",d:"Ring modulation and spatial rotation — sound flies in a circle.",h:"«Kontakte» (1959–60): electronics, piano, percussion; rotation in four channels.",fx:[["ring",{f:660,depth:.6}],["pan",{f:.5,depth:1}],["echo",{dt:.15,fb:.4,mix:.3}]]},{t:"Mantra: two pianos",k:"r",d:"Two ring layers and resonances — a mantra of 13 sounds.",h:"«Mantra» (1970): two pianos with ring modulation, 13-sound formula.",fx:[["ring",{f:440,depth:.5,g:.6}],["ring",{f:660,depth:.4,g:.4}],["res",{f:[262,392],q:30,g:.3}]]}]},
 {n:"Sun Ra",y:"1914–1993",fam:"sc",ps:[{t:"Space Echo",k:"r",d:"Tape echo with wow and flutter and a spring resonance — cosmos.",h:"His Arkestra: tape echo, spring reverb, detuned keyboards.",fx:[["echo",{dt:.31,fb:.55,mix:.55,wow:1}],["res",{f:[800,1600,2400],q:15,g:.35}]]},{t:"Cosmic tuning",k:"r",d:"Detuned cloud and oscillator — keyboards gone into space.",h:"Sun Ra: «Space is the Place», detuned clavioline and solovox.",fx:[["cloud",{n:8,cents:40,g:.5}],["osc",{type:"sawtooth",f:220,glide:1.5,g:.12,env:"drone"}]]},{t:"Call of the horns",k:"i",d:"Brass resonances in space — a call from afar.",h:"His Arkestra: horns as signals between worlds.",fx:[["res",{f:[330,660,990],q:18,g:.55}],["space",{n:4,rot:.06}]]}]},
 {n:"Tōru Takemitsu",y:"1930–1996",fam:"qt",ps:[{t:"Ma: the space between",k:"d",d:"Rare resonant events in silence — ma, emptiness as form.",h:"His aesthetic of ma: the silence between sounds matters more than the sounds.",fx:[["gate",{pat:[2,.5,3,.4],floor:.03}],["res",{f:"peaks",q:40,g:.4,ramp:1}]]},{t:"Sky, Horse and Death",k:"r",d:"Concrete collage — sky, horse, death on tape.",h:"«Sky, Horse and Death» (1958): his first concrete piece.",fx:[["tape",{op:"shuffle",n:20}],["filt",{type:"lowpass",f0:2500,f1:800}]]},{t:"Garden",k:"i",d:"Garden echo and a quiet dry layer — sound as a garden.",h:"Takemitsu: garden as compositional model, «Water Ways».",fx:[["echo",{dt:.5,fb:.5,mix:.5}],["dry",{g:.45}],["space",{n:3,rot:.02}]]}]},
@@ -582,6 +694,7 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function strHash(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h||7;}
 const errLog=[];
@@ -589,26 +702,37 @@ function logErr(msg){errLog.push(String(msg).slice(0,300));if(errLog.length>40)e
 window.addEventListener("error",e=>logErr((e.message||"error")+" @"+(e.lineno||"?")));
 window.addEventListener("unhandledrejection",e=>logErr("promise: "+(e.reason&&e.reason.message||e.reason)));
 function renderErr(){const b=$("errBadge");b.style.display=errLog.length?"inline-block":"none";b.textContent=errLog.length;
-$("errlog").innerHTML=errLog.slice(-12).map(m=>"<div>"+m.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))+"</div>").join("");}
+$("errlog").innerHTML=errLog.slice(-12).map(m=>"<div>"+esc(m)+"</div>").join("");}
 const UA=navigator.userAgent||"";
 const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(UA);
 const isFile=location.protocol==="file:";
 const isWebView=/; wv\)|Acode|WebView/i.test(UA);
 const cores=navigator.hardwareConcurrency||4;
+const reduceMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+const canHover=!!(window.matchMedia&&window.matchMedia("(hover:hover)").matches);
 let qualMode="auto",Q=1;
 function calcQ(){Q=qualMode==="auto"?((isMobile||cores<=4)?0.55:1):parseFloat(qualMode);}
 calcQ();
 $("envChip").textContent=isFile?"file:// · object-stream":(isWebView?"WebView · "+location.host:location.host+" · streaming");
 $("envChip").className="chip info";
 const audio=$("srcAudio");
+/* ── shared runtime state, declared before any init call ── */
 let ctx=null,srcNode=null,tap=null;
 let busIn=null,tone=null,drive=null,SwNode=null,master=null,limiter=null,post=null,analyser=null,streamDest=null,REVSEND=null;
 const buses={A:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpecs:[],patIdx:-1,bedPattern:.5,bedOverride:undefined,bedAuto:false,rmsOscs:null},
 B:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpecs:[],patIdx:-1,bedPattern:.5,bedOverride:undefined,bedAuto:false,rmsOscs:null}};
+const VB={gain:null,an:null,nodes:[],srcs:[]};
+const AC={on:false,latch:false,held:false,voices:2,duck:.65,persona:"auto",breath:.5,nextAt:0,count:0,cur:null,noiseBuf:null,timer:null,pressTimer:null,resume:false,level:0};
+window.__AC={on:false,color:"#ff8c5a",prog:0,name:"",col:"#ff8c5a",level:0};
 let activeBus="A",currentPatIdx=-1,currentPatIdxTarget=-1,switchTimer=null,state="empty",muted=false,loopBlock=false,loopAnchor=-1;
-let objURL=null,srcName="",srcDur=0,seed=20261117,wakeLock=null,recorder=null,recChunks=[],recURL=null;
+let objURL=null,srcName="",srcDur=0,scoreBlocks=100,seed=20261117,wakeLock=null,recorder=null,recChunks=[],recURL=null;
 let freezeTimer=null,freezeSpec=null;
 const FB={nodes:[],srcs:[]};
+let anData=null,lastAn=0,acTd=null,freqData=null,lastSpec=0,panelPat=-1,scrub=false,grainAcc={},lastLoopTs=0;
+let demoActive=false,demoReady=false;
+/* signal strip state — declared up here so early init calls never hit a TDZ */
+const vtTrack=$("vtTrack"),vtA=$("vtRunA"),vtB=$("vtRunB"),vtBand=$("vticker"),vtState=$("vtState");
+let vtOff=0,vtW=0,tickerKey="",vtSlow=false;
 let mix={vol:.85,mix:1,tone:18000,drive:1,space:0,width:1,rate:1,lim:true};
 try{const s=localStorage.getItem("reductions.mix");if(s)Object.assign(mix,JSON.parse(s));
 const q=localStorage.getItem("reductions.qual");if(q){qualMode=q;$("mQual").value=q;}
@@ -616,6 +740,8 @@ if(localStorage.getItem("reductions.loop")==="1")loopBlock=true;}catch(e){}
 calcQ();
 function saveMix(){try{localStorage.setItem("reductions.mix",JSON.stringify(mix));localStorage.setItem("reductions.qual",qualMode);localStorage.setItem("reductions.loop",loopBlock?"1":"0");}catch(e){}}
 function setChip(txt,cls){const c=$("srcChip");c.textContent=txt;c.className="chip "+(cls||"");}
+function acWet(){return AC.on?clamp(1-AC.duck,.06,1):1;}
+function acBed(){return AC.on?clamp(1-AC.duck*.85,.1,1):1;}
 const A={f0:220,peaks:[{f:220},{f:440},{f:660},{f:880},{f:1320},{f:1760}],centroid:1200,loudPos:0,floor:.01,rms:0,ready:false};
 const RING={L:null,R:null,pos:0,cap:0,sr:1,fill:0};
 function initRing(){RING.sr=ctx.sampleRate;RING.cap=Math.floor(4*RING.sr);
@@ -647,7 +773,7 @@ return b;
 function driveCurve(k){const n=1024,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=Math.tanh(k*x)/Math.tanh(k);}return c;}
 function ensureCtx(){
 if(ctx)return true;
-try{const AC=window.AudioContext||window.webkitAudioContext;ctx=new AC({latencyHint:"playback"});}
+try{const ACx=window.AudioContext||window.webkitAudioContext;ctx=new ACx({latencyHint:"playback"});}
 catch(e){logErr("AudioContext unavailable");return false;}
 try{srcNode=ctx.createMediaElementSource(audio);}catch(e){logErr("MediaElementSource: "+e.message);return false;}
 tap=ctx.createGain();srcNode.connect(tap);
@@ -674,6 +800,10 @@ analyser=ctx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConsta
 REVSEND=ctx.createGain();REVSEND.gain.value=mix.space;
 FB.wet=ctx.createGain();FB.wet.gain.value=0;
 FB.wet.connect(busIn);
+VB.gain=ctx.createGain();VB.gain.gain.value=0;VB.gain.connect(busIn);
+VB.an=ctx.createAnalyser();VB.an.fftSize=512;VB.an.smoothingTimeConstant=.55;
+VB.gain.connect(VB.an);
+const vz=ctx.createGain();vz.gain.value=0;VB.an.connect(vz);vz.connect(ctx.destination);
 const revIn=ctx.createGain(),revGain=ctx.createGain();revGain.gain.value=.8;
 [.041,.059,.079,.107].forEach((dt,i)=>{
 const d=ctx.createDelay(1);d.delayTime.value=dt;
@@ -713,8 +843,8 @@ else{limiter.threshold.value=0;limiter.knee.value=0;limiter.ratio.value=1;limite
 function applyBed(bs){
 if(!bs||!bs.bed||!ctx)return;
 const bed=bs.bedOverride!==undefined?bs.bedOverride:bs.bedPattern;
-if(!bs.bedAuto)bs.bed.gain.setTargetAtTime(lerp(.9,bed,mix.mix),ctx.currentTime,.08);
-bs.wet.gain.setTargetAtTime(mix.mix,ctx.currentTime,.08);
+if(!bs.bedAuto)bs.bed.gain.setTargetAtTime(lerp(.9,bed,mix.mix)*acBed(),ctx.currentTime,.08);
+bs.wet.gain.setTargetAtTime(mix.mix*acWet(),ctx.currentTime,.08);
 }
 function applyMix(){
 if(!ctx)return;const t=ctx.currentTime;
@@ -726,9 +856,8 @@ if(REVSEND)REVSEND.gain.setTargetAtTime(mix.space,t,.05);
 try{audio.playbackRate=clamp(mix.rate,.5,1.5);audio.preservesPitch=false;audio.mozPreservesPitch=false;audio.webkitAudioPreservesPitch=false;}catch(e){}
 applyBed(buses.A);applyBed(buses.B);
 const act=buses[activeBus];
-if(act&&act.gain&&act.patIdx===currentPatIdx)act.gain.gain.setTargetAtTime(mix.mix,t,.1);
+if(act&&act.gain&&act.patIdx===currentPatIdx)act.gain.gain.setTargetAtTime(mix.mix*acWet(),t,.1);
 }
-let anData=null,lastAn=0;
 function updateAnalysis(nowMs){
 if(!analyser||!ctx||nowMs-lastAn<200)return;
 lastAn=nowMs;
@@ -1139,12 +1268,12 @@ buildPattern(bs,ci,si);
 const now=ctx.currentTime;
 if(instant){
 try{old.gain.gain.cancelScheduledValues(now);old.gain.gain.setValueAtTime(0,now);}catch(e){}
-bs.gain.gain.cancelScheduledValues(now);bs.gain.gain.setValueAtTime(mix.mix,now);
+bs.gain.gain.cancelScheduledValues(now);bs.gain.gain.setValueAtTime(mix.mix*acWet(),now);
 disposeBus(old);
 }else{
 try{old.gain.gain.cancelScheduledValues(now);old.gain.gain.setValueAtTime(old.gain.gain.value,now);
 old.gain.gain.linearRampToValueAtTime(0,now+FADE);}catch(e){}
-bs.gain.gain.cancelScheduledValues(now);bs.gain.gain.setValueAtTime(0,now);bs.gain.gain.linearRampToValueAtTime(mix.mix,now+FADE);
+bs.gain.gain.cancelScheduledValues(now);bs.gain.gain.setValueAtTime(0,now);bs.gain.gain.linearRampToValueAtTime(mix.mix*acWet(),now+FADE);
 old.disposeTimer=setTimeout(()=>disposeBus(old),(FADE+.15)*1000);
 }
 activeBus=idle;grainAcc={};
@@ -1163,7 +1292,6 @@ patternTick();
 }
 }
 }
-let grainAcc={};
 setInterval(grainTick,25);
 function grainTick(){
 if(state!=="playing"||!audio||audio.paused||!RING.L)return;
@@ -1241,6 +1369,7 @@ if(objURL){try{URL.revokeObjectURL(objURL);}catch(e){}}
 objURL=url;srcName=name;
 demoActive=false;demoReady=false;
 $("demoBtn").classList.remove("demo-on");
+acFullOff();
 if(ctx){disposeBus(buses.A);disposeBus(buses.B);}
 activeBus="A";currentPatIdx=-1;state="empty";
 $("playBtn").textContent="play";
@@ -1260,7 +1389,7 @@ buildTimeline(Math.max(1,Math.ceil(srcDur/30)));
 $("loopBtn").classList.toggle("on",loopBlock);
 state="ready";currentPatIdx=-1;
 $("pDesc").textContent="The file is ready. It is NOT loaded entirely into memory — the browser streams it from disk via <audio>. Play — and the effects of 100 composers will go on top of the continuous stream from 00:00 to "+fmt(srcDur)+", switching every 10 seconds without a single seam.";
-updateUI();renderDiag();
+updateUI();updateCastLine();renderDiag();
 const t=parseFloat(new URLSearchParams(location.search).get("t"));
 if(!isNaN(t)&&t>0)seekTo(t);
 });
@@ -1270,7 +1399,7 @@ state="done";$("playBtn").textContent="play";
 $("playBtn").classList.remove("playing","engaged");
 addJournal(fmt(audio.currentTime),"END","The stream played in full: "+fmt(srcDur)+".","All 30-second blocks passed non-stop over the continuous sound.",FAMS.pt.c);
 if(recorder&&recorder.state==="recording")recorder.stop();
-releaseWake();updateUI();
+releaseWake();updateUI();updateAcBtn();
 });
 async function play(){
 if(state==="empty"||!srcDur)return;
@@ -1280,20 +1409,22 @@ try{await audio.play();}catch(e){logErr("play: "+e.message);setChip("play blocke
 state="playing";$("playBtn").textContent="play";
 $("playBtn").classList.add("playing");$("playBtn").classList.remove("engaged");
 requestWake();patternTick();
+if(AC.resume){AC.resume=false;acSet(true);}
+updateAcBtn();
 }
 function pause(){
 if(state!=="playing")return;
 audio.pause();state="paused";
 $("playBtn").textContent="pause";
 $("playBtn").classList.remove("playing");$("playBtn").classList.add("engaged");
-releaseWake();
+releaseWake();updateAcBtn();
 }
 function seekTo(t){
 if(!srcDur)return;
 t=clamp(t,0,Math.max(0,srcDur-.1));
 audio.currentTime=t;currentPatIdx=-1;
 if(loopBlock)loopAnchor=Math.floor(t/30)*30;
-if(state==="playing")patternTick();else updatePanel(Math.floor(t/10));
+if(state==="playing")patternTick();else{updatePanel(Math.floor(t/10));updateCastLine();}
 updateUI();
 }
 function makeDemo(){
@@ -1331,28 +1462,16 @@ return new Blob([ab],{type:"audio/wav"});
 }
 function shortName(n){return n.split(",")[0].split(/[\s-]+/).pop();}
 function buildTimeline(nBlocks){
-const tl=$("timeline");
-tl.querySelectorAll(".seg").forEach(s=>s.remove());
-const shown=Math.min(nBlocks,200);
-for(let i=0;i<shown;i++){
-const s=document.createElement("div");s.className="seg";s.dataset.i=i%100;
-s.style.background=FAMS[C[i%100].fam].c;
-s.title=String(i+1)+" · "+C[i%100].n+(i>=100?" · cycle "+(Math.floor(i/100)+1):"");
-tl.appendChild(s);
+scoreBlocks=Math.max(1,nBlocks);
+$("timeline").setAttribute("aria-valuemax",Math.floor(srcDur||scoreBlocks*30));
+tickerKey="";
 }
-const d=srcDur||3000;
-$("tlA").textContent="00:00 · "+shortName(C[0].n);
-$("tlB").textContent=fmt(d*.25)+" · "+shortName(C[Math.floor(nBlocks*.25)%100].n);
-$("tlC").textContent=fmt(d*.5)+" · "+shortName(C[Math.floor(nBlocks*.5)%100].n);
-$("tlD").textContent=fmt(d*.75)+" · "+shortName(C[Math.floor(nBlocks*.75)%100].n);
-$("tlE").textContent=fmt(d)+" · "+shortName(C[(nBlocks-1)%100].n);
-}
-buildTimeline(100);
-let scrub=false;
-function xToTime(x){const r=$("timeline").getBoundingClientRect();return clamp((x-r.left)/r.width,0,1)*(srcDur||3000);}
-function showGhost(t){const pc=clamp(t/(srcDur||3000),0,1);
-$("ghost").style.left=pc*100+"%";$("ghost").style.opacity="1";
-const tip=$("ghostTip");tip.style.left=clamp(pc*100,4,96)+"%";tip.style.opacity="1";
+function railPad(){return window.innerWidth<=560?14:20;}
+function railSpan(){const r=$("timeline").getBoundingClientRect(),p=railPad();return{left:r.left+p,width:Math.max(1,r.width-p*2),pad:p};}
+function xToTime(x){const s=railSpan();return clamp((x-s.left)/s.width,0,1)*(srcDur||3000);}
+function showGhost(t){const pc=clamp(t/(srcDur||3000),0,1),p=railPad();
+$("ghost").style.left="calc("+pc*100+"% - "+pc*p*2+"px)";$("ghost").style.opacity="1";
+const tip=$("ghostTip");tip.style.left=clamp(pc*100,7,93)+"%";tip.style.opacity="1";
 tip.textContent=fmt(t)+" · "+shortName(C[Math.floor(t/30)%100].n);}
 $("timeline").addEventListener("pointerdown",e=>{if(!srcDur)return;scrub=true;
 try{$("timeline").setPointerCapture(e.pointerId);}catch(err){}showGhost(xToTime(e.clientX));e.preventDefault();});
@@ -1362,8 +1481,8 @@ seekTo(xToTime(e.clientX));}
 $("timeline").addEventListener("pointerup",commitSeek);
 $("timeline").addEventListener("pointercancel",()=>{scrub=false;$("ghost").style.opacity="0";$("ghostTip").style.opacity="0";});
 $("timeline").addEventListener("keydown",e=>{
-if(e.key==="ArrowRight"){seekTo(audio.currentTime+30);e.preventDefault();}
-if(e.key==="ArrowLeft"){seekTo(audio.currentTime-30);e.preventDefault();}});
+if(e.key==="ArrowRight"){seekTo(audio.currentTime+30);e.preventDefault();e.stopPropagation();}
+if(e.key==="ArrowLeft"){seekTo(audio.currentTime-30);e.preventDefault();e.stopPropagation();}});
 Object.values(FAMS).forEach(f=>{const s=document.createElement("span");s.innerHTML='<i style="background:'+f.c+'"></i>'+f.n;$("legend").appendChild(s);});
 function buildList(){
 const list=$("clist");
@@ -1376,8 +1495,6 @@ list.appendChild(b);});
 $("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();
 list.querySelectorAll(".crow").forEach(r=>{r.style.display=C[+r.dataset.i].n.toLowerCase().includes(q)?"":"none";});});
 }
-buildList();
-let panelPat=-1;
 function updatePanel(patIdx){
 patIdx=clamp(patIdx,0,1000000);
 if(patIdx===panelPat)return;panelPat=patIdx;
@@ -1391,9 +1508,9 @@ $("pTitle").textContent=(si+1)+"/3 · "+pat.t;
 $("pDesc").textContent=pat.d;$("pHist").textContent=pat.h;
 const body=$("pBody");body.classList.remove("fadein");void body.offsetWidth;body.classList.add("fadein");
 document.querySelectorAll(".slot").forEach((s,i)=>s.classList.toggle("on",i===si));
-document.querySelectorAll("#timeline .seg").forEach(s=>s.classList.toggle("cur",+s.dataset.i===ci));
 document.querySelectorAll(".crow").forEach(r=>r.classList.toggle("cur",+r.dataset.i===ci));
 addJournal(fmt(patIdx*10),String(ci+1).padStart(3,"0")+" · "+c.n+" — "+pat.t,pat.d,pat.h,FAMS[c.fam].c);
+updateCastLine();tickerKey="";
 }
 function addJournal(time,name,d,h,color){
 const j=$("journal");
@@ -1410,7 +1527,6 @@ while(j.children.length>400)j.removeChild(j.firstChild);
 if(near)j.scrollTop=j.scrollHeight;
 }
 const specCtx=$("spec").getContext("2d");
-let freqData=null,lastSpec=0;
 function drawSpec(ts){
 if(ts-lastSpec<45)return;lastSpec=ts;
 const cv=$("spec"),w=cv.clientWidth||300,h=62,dpr=Math.min(2,window.devicePixelRatio||1);
@@ -1420,7 +1536,7 @@ specCtx.clearRect(0,0,w,h);
 if(!analyser)return;
 if(!freqData)freqData=new Uint8Array(analyser.frequencyBinCount);
 analyser.getByteFrequencyData(freqData);
-const n=56,bw=w/n,col=srcDur?FAMS[C[Math.floor(audio.currentTime/30)%100].fam].c:"#5f6873";
+const n=56,bw=w/n,col=AC.on?"#ff8c5a":(srcDur?FAMS[C[Math.floor(audio.currentTime/30)%100].fam].c:"#5f6873");
 for(let i=0;i<n;i++){
 const v=freqData[Math.floor(i/n*freqData.length*.82)]/255,bh=Math.max(2,v*h);
 specCtx.fillStyle=col;specCtx.globalAlpha=.22+v*.78;
@@ -1428,12 +1544,81 @@ specCtx.fillRect(i*bw+1,h-bh,Math.max(1,bw-2),bh);
 }
 specCtx.globalAlpha=1;
 }
+/* ═════════ SIGNAL STRIP ═════════
+Cyberpunk telemetry band under the ring. No chronometry, no tiny labels:
+one running line, logical markers, neon glow, glitch on every re-cast.
+The hairline rail below it keeps scrubbing, keyboard and ARIA. */
+function curFam(){const pi=Math.max(0,currentPatIdx);return C[Math.floor(pi/3)%100].fam;}
+function cbItem(mark,val,col){
+return '<span class="cb-item"><span class="mk" style="color:'+col+'">'+mark+'</span><span class="vl" style="color:'+col+'">'+esc(val)+'</span></span>';
+}
+function tickerHTML(){
+const breath="#ff8c5a",pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100;
+const fam=C[ci].fam,fc=FAMS[fam].c,d=AC_DIALECT[fam]||AC_DIALECT.vc;
+const parts=[];
+if(AC.on&&AC.cur){
+const g=AC.cur;
+parts.push(cbItem("◉",g.persName||g.pers,g.col));
+parts.push(cbItem("✦",g.name.split("· ").pop(),g.col));
+parts.push(cbItem("⌁",g.phon||"—","#ffd08a"));
+parts.push(cbItem("∿",Math.round(A.f0)+" hz","#39e6ef"));
+parts.push(cbItem("◈",d.n,fc));
+parts.push(cbItem("▣",["","solo","duo","trio","choir"][AC.voices]||AC.voices,"#b9f56a"));
+}else{
+parts.push(cbItem("◉","standby",breath));
+parts.push(cbItem("✦","press voice",breath));
+parts.push(cbItem("⌁","key a","#ffd08a"));
+parts.push(cbItem("◈",AC.persona==="auto"?d.n:AC.persona,fc));
+parts.push(cbItem("▣",AC.persona==="auto"?"auto · score":"manual","#597cff"));
+parts.push(cbItem("∿","non-stop choir","#39e6ef"));
+}
+return parts.join('<span class="cb-sep">◆</span>');
+}
+function tickerSync(){
+const key=[AC.on?1:0,AC.cur?AC.cur.t0.toFixed(2):"-",AC.persona,currentPatIdx,AC.voices,srcDur?1:0].join("|");
+if(key===tickerKey)return;
+const fresh=tickerKey!=="";
+tickerKey=key;
+const html=tickerHTML();
+vtA.innerHTML=html;vtB.innerHTML=html;
+vtW=vtA.getBoundingClientRect().width||0;
+if(vtW>0&&vtOff>vtW)vtOff=vtOff%vtW;
+vtBand.classList.toggle("live",AC.on);
+vtState.textContent=AC.on?"voice":"standby";
+if(fresh&&!reduceMotion){
+vtTrack.classList.remove("cb-glitch");void vtTrack.offsetWidth;vtTrack.classList.add("cb-glitch");
+}
+}
+function tickerTick(dt){
+if(!vtW)return;
+const speed=reduceMotion?0:(vtSlow?14:(AC.on?70:48));
+vtOff+=dt*speed;
+if(vtOff>=vtW)vtOff-=vtW;
+vtTrack.style.transform="translate3d("+(-vtOff).toFixed(2)+"px,0,0)";
+}
+if(canHover){
+vtBand.addEventListener("pointerenter",()=>{vtSlow=true;});
+vtBand.addEventListener("pointerleave",()=>{vtSlow=false;});
+}
+function updateCastLine(){
+const cl=$("castLine");if(!cl)return;
+const fam=curFam(),fc=FAMS[fam].c,d=AC_DIALECT[fam]||AC_DIALECT.vc;
+$("clDot").style.background=fc;$("clDot").style.color=fc;
+$("clFam").textContent=AC.persona==="auto"?FAMS[fam].n:"manual override";
+$("clFam").style.color=AC.persona==="auto"?fc:"#597cff";
+$("clDia").textContent=AC.persona==="auto"?d.d:("locked to "+AC.persona+" — the score no longer chooses");
+const p=$("clPers");
+if(AC.on&&AC.cur){p.textContent=AC.cur.persName||AC.cur.pers;p.style.color=AC.cur.col;p.style.borderColor=AC.cur.col;}
+else{p.textContent=AC.persona==="auto"?"standby":AC.persona;p.style.color="";p.style.borderColor="";}
+cl.classList.toggle("live",AC.on);
+}
 function updateUI(){
 if(!srcDur)return;
-const pos=audio.currentTime,d=srcDur;
+const pos=audio.currentTime,d=srcDur,pc=clamp(pos/d,0,1),p=railPad();
 $("tCur").textContent=fmt(pos);
 $("posTag").textContent=fmt(pos)+" / "+fmt(d);
-$("playhead").style.left=(pos/d*100)+"%";
+$("playhead").style.left="calc("+pc*100+"% - "+pc*p*2+"px)";
+$("railFill").style.width="calc("+pc*100+"% - "+pc*p*2+"px)";
 $("timeline").setAttribute("aria-valuenow",Math.floor(pos));
 const patIdx=Math.floor(pos/10),si=patIdx%3,frac=(pos%10)/10;
 const col=FAMS[C[Math.floor(pos/30)%100].fam].c;
@@ -1441,10 +1626,29 @@ document.querySelectorAll(".slot").forEach((s,i)=>{const b=s.querySelector(".bar
 b.style.width=(i<si?100:i===si?frac*100:0)+"%";b.style.background=col;});
 }
 function loop(ts){
+const dt=lastLoopTs?Math.min(.05,(ts-lastLoopTs)/1000):0;lastLoopTs=ts;
 patternTick();
 updateAnalysis(ts||0);
 updateUI();
 drawSpec(ts||0);
+if(ctx&&AC.cur){window.__AC.prog=clamp((ctx.currentTime-AC.cur.t0)/Math.max(.1,AC.cur.t1-AC.cur.t0),0,1);}
+window.__AC.on=AC.on;
+if(AC.cur){window.__AC.name=AC.cur.name;window.__AC.col=AC.cur.col;}
+if(AC.on&&VB.an){
+if(!acTd||acTd.length!==VB.an.fftSize)acTd=new Uint8Array(VB.an.fftSize);
+VB.an.getByteTimeDomainData(acTd);
+let r=0;for(let i=0;i<acTd.length;i++){const v=(acTd[i]-128)/128;r+=v*v;}
+r=Math.sqrt(r/acTd.length);
+AC.level=AC.level*.65+r*.35;
+}else AC.level*=.85;
+window.__AC.level=AC.level;
+updateAcBtn();
+const ab=$("acapBtn");
+if(ab&&AC.on&&state==="playing"&&!audio.paused){
+const lv=clamp(AC.level*2.4,0,1);
+ab.style.boxShadow="0 0 "+(14+lv*30).toFixed(1)+"px rgba(255,140,90,"+(.25+lv*.5).toFixed(3)+"),inset 0 0 "+(10+lv*26).toFixed(1)+"px rgba(255,140,90,"+(.16+lv*.4).toFixed(3)+")";
+}
+tickerSync();tickerTick(dt);
 requestAnimationFrame(loop);
 }
 function bindMixer(){
@@ -1477,8 +1681,14 @@ mix.space=+(r()*.6).toFixed(2);mix.width=+(r()*1.8).toFixed(2);
 mix.mix=+(.55+r()*.45).toFixed(2);mix.rate=+(.9+r()*.25).toFixed(2);
 map.forEach(([id,key,lab,f])=>{$(id).value=mix[key];$(lab).textContent=f(mix[key]);});
 applyMix();saveMix();});
+$("mAcV").addEventListener("change",()=>{AC.voices=parseInt($("mAcV").value,10);$("vAcV").textContent=AC.voices;tickerKey="";updateCastLine();renderDiag();});
+$("mAcD").addEventListener("input",()=>{AC.duck=parseFloat($("mAcD").value);$("vAcD").textContent=Math.round(AC.duck*100)+"%";
+if(ctx){applyMix();applyBed(buses.A);applyBed(buses.B);}});
+$("mAcP").addEventListener("change",()=>{AC.persona=$("mAcP").value;tickerKey="";updateCastLine();renderDiag();
+addJournal(fmt(audio.currentTime||0),"VOICE · CAST → "+(AC.persona==="auto"?"auto · score":AC.persona),
+AC.persona==="auto"?"The dialect of each composer family chooses the persona again.":"Persona pool locked until you return to auto.","auto = commentary on the reduction · manual = one throat for the whole score.",FAMS.vc.c);});
+$("mAcB").addEventListener("input",()=>{AC.breath=parseFloat($("mAcB").value);$("vAcB").textContent=Math.round(AC.breath*100)+"%";});
 }
-bindMixer();
 function freezeOn(){
 if(!srcDur||!ensureCtx()||!RING.L)return;
 const sr=RING.sr,W=Math.min(RING.fill,Math.floor(.35*sr));
@@ -1503,6 +1713,331 @@ FB.nodes.length=0;FB.srcs.length=0;},1200);
 $("freezeBtn").classList.remove("on");
 }
 $("freezeBtn").addEventListener("click",()=>{freezeTimer?freezeOff():freezeOn();});
+/* ═════════ VOICE · reduction to voice ═════════
+Third bus VB: glottal source → formant tract → breath.
+Lineage: Berio/Berberian (Sequenza III, Thema), Cage Aria
+(color = style; black squares = mechanical/electronic voice),
+Galás (multiphonic, scream), Björk Medúlla (throat, beatbox, choir),
+Hiller (computer speech).
+PRESS ONCE = the choir sings NON-STOP together with the stream.
+PRESS AGAIN (or key A) = release. Pause keeps the mode, play resumes it.
+Casting is driven by the FAMILY of the current block (eight dialects),
+with documented composer overrides on top. One 25 ms scheduler,
+0.15 s lookahead; a failed gesture never stops the flow. */
+const AC_VOWELS=[[700,1200,2600],[400,1800,2700],[300,2200,3000],[500,900,2400],[350,700,2500]];
+const AC_SYL=[["a",""],["e","f"],["i","p"],["o","n"],["u",""],["a","p"],["e",""],["i","f"],["o",""],["u","n"],["a","n"],["e","p"],["i",""],["o","f"],["u","p"]];
+const AC_PERS={berberian:"Berberian",cage:"Aria / Cage",galas:"Galás",bjork:"Björk",hiller:"Hiller"};
+const AC_DIALECT={
+sp:{n:"spectral",d:"throat, choir, sigh — slow motion inside the tone",w:{bjork:3,berberian:2,galas:1},pref:["throat","choir","sigh","intimate"]},
+tm:{n:"process",d:"beatbox, markov, laughter — rhythm as machinery",w:{bjork:3,hiller:2,berberian:2},pref:["beatbox","markov","laughter","sprech"]},
+pt:{n:"pitch",d:"coloratura, folk, gliss — the line leads",w:{berberian:3,cage:2,galas:2},pref:["coloratura","folk","gliss","baby"]},
+sc:{n:"space",d:"choir, whisper — the voice dispersed in the field",w:{bjork:3,berberian:2,cage:1},pref:["choir","whisper","intimate"]},
+ch:{n:"chance",d:"Aria: black squares, baby, silence",w:{cage:4,hiller:2,berberian:1},pref:["squares","baby","silence","nasal"]},
+cn:{n:"speech",d:"Sprechstimme, robot — language as material",w:{hiller:3,berberian:2,cage:1},pref:["sprech","robot","markov","nasal"]},
+vc:{n:"pop-avant",d:"the full range: Berberian, Galás, Björk",w:{berberian:3,galas:3,bjork:3,cage:1},pref:["coloratura","scream","throat","choir"]},
+qt:{n:"silence",d:"breath, silence, intimate — almost nothing",w:{bjork:3,berberian:2,cage:2},pref:["intimate","silence","whisper","sigh"]}
+};
+const AC_OVERRIDE={
+"Luciano Berio":{w:{berberian:6,cage:1,bjork:1},pref:["coloratura","sprech","laughter"]},
+"John Cage":{w:{cage:6,berberian:1,hiller:1},pref:["squares","silence","baby","dietrich"]},
+"Björk":{w:{bjork:6,berberian:1},pref:["throat","beatbox","choir","intimate"]},
+"Lejaren Hiller":{w:{hiller:6,cage:1},pref:["robot","markov","squares"]}
+};
+const AC_G=[
+{id:"coloratura",pers:"berberian",n:"Berberian · coloratura",d:"Fast melisma over the material's own pitch, vibrato 6 Hz — the virtuoso female voice.",h:"Sequenza III (1965): 15 vocal techniques, 44 agogic expressions.",col:"#ffe066",r:[220,1046],fs:1.12,vib:.012,leg:1,step:4,g:.62},
+{id:"laughter",pers:"berberian",n:"Berberian · salvoes of laughter",d:"Seven to nine short bursts with pitch jitter — laughter as rhythm.",h:"Sequenza III: «salvoes of laughter» among the 15 techniques.",col:"#ffe066",r:[260,880],fs:1.1,burst:8,g:.6},
+{id:"sprech",pers:"berberian",n:"Berberian · Sprechstimme",d:"Pitch slides between speech and song — neither one nor the other.",h:"Cage Aria: black with parallel dotted line = Sprechstimme.",col:"#f1f4f6",r:[140,330],fs:1.05,vib:.004,leg:1,step:5,g:.6},
+{id:"whisper",pers:"berberian",n:"Berberian · whisper",d:"No glottal pitch: breath shaped by the vowel tract alone.",h:"Sequenza III: whispering and breathing combined with song.",col:"#f1f4f6",r:[180,520],fs:1.1,whisper:1,g:.5},
+{id:"trill",pers:"berberian",n:"Berberian · tongue-trill",d:"28 Hz tremolo against the upper lip — the body as articulator.",h:"Sequenza III: «tongue-trill against the upper lip».",col:"#ffe066",r:[220,660],fs:1.1,trem:28,g:.58},
+{id:"sigh",pers:"berberian",n:"Berberian · sigh / breath",d:"Inhale noise rises, exhale vowel falls — the voice as lungs.",h:"Sequenza III: breathing exercises contrasted like a vocal comic.",col:"#f1f4f6",r:[160,420],fs:1.05,sigh:1,g:.55},
+{id:"baby",pers:"cage",n:"Aria · baby (light blue)",d:"High f0, formants +25%: the child voice of Aria's light blue line.",h:"Aria (1958), Berberian's mapping: LIGHT BLUE = BABY.",col:"#7fd4ff",r:[300,1000],fs:1.25,vib:.01,step:2,g:.6},
+{id:"dietrich",pers:"cage",n:"Aria · Dietrich (purple)",d:"Low register, slow wide vibrato — a cabaret shadow.",h:"Aria: PURPLE = MARLENE DIETRICH.",col:"#b58aff",r:[146,392],fs:1,vib:.02,vibF:4.5,leg:1,step:3,g:.6},
+{id:"nasal",pers:"cage",n:"Aria · nasal (brown)",d:"Narrow high-Q tract — the voice pinched to a point.",h:"Aria: BROWN = NASAL.",col:"#b08050",r:[180,520],fs:1.05,q:18,step:3,g:.55},
+{id:"folk",pers:"cage",n:"Aria · folk (green)",d:"Pentatonic steps over the stream — a folk line inside chance.",h:"Aria: GREEN = FOLK.",col:"#b9f56a",r:[196,660],fs:1,penta:1,step:2,g:.6},
+{id:"squares",pers:"cage",n:"Aria · black squares",d:"Tsk, stomp, bird roll, snap, bark, inhalation, hoot, click — the unmusical voice.",h:"Aria: black squares = any noses, auxiliary percussion, mechanical or electronic devices.",col:"#9aa4b0",squares:1,g:.6},
+{id:"silence",pers:"cage",n:"Aria · 4′33″ breath",d:"Near-silence: only the breath floor and one rare vowel.",h:"4′33″ (1952): not silence, but everything that sounds around.",col:"#e8eef4",silence:1,g:.4},
+{id:"scream",pers:"galas",n:"Galás · scream",d:"High f0 driven through saturation, breath at the limit.",h:"Diamanda Galás: multiphonics and extreme range, F2–C#8.",col:"#ff4fd8",r:[900,2200],fs:1.15,dist:8,breath:.5,gliss:1,g:.6},
+{id:"multi",pers:"galas",n:"Galás · multiphonic",d:"Two or three simultaneous pitches from one throat.",h:"Galás: multiphonic singing, several fundamentals at once.",col:"#ff4fd8",r:[110,880],fs:1.05,ratios:[1,1.5,2.02],dist:3,g:.55},
+{id:"gliss",pers:"galas",n:"Galás · extreme gliss",d:"One continuous glide across the whole register.",h:"Galás: extreme glissandi spanning octaves.",col:"#ff4fd8",r:[150,1800],fs:1.1,vib:.01,gliss:1,g:.6},
+{id:"growl",pers:"galas",n:"Galás · growl / subharmonic",d:"f0/2 subharmonic under distortion — the throat below the throat.",h:"Galás: growl and subharmonic registers.",col:"#ff4fd8",r:[82,160],fs:.95,sub:.5,dist:6,trem:12,g:.55},
+{id:"throat",pers:"bjork",n:"Björk · throat (Tagaq)",d:"Low f0, strong tract, subharmonic and breath — Inuit throat singing.",h:"Medúlla (2004): Tanya Tagaq's throat singing.",col:"#2ee6a8",r:[82,220],fs:.9,sub:.4,breath:.35,g:.6},
+{id:"beatbox",pers:"bjork",n:"Björk · beatbox (Rahzel)",d:"Percussive noise bursts alternating with short vowel stabs.",h:"Medúlla: Rahzel's beatbox; Vespertine's microbeats.",col:"#2ee6a8",r:[160,420],fs:1,beat:1,g:.6},
+{id:"choir",pers:"bjork",n:"Björk · choir",d:"Detuned unison stack, slow vowel morph — a choir of one material.",h:"Medúlla: the Icelandic choir; an album assembled entirely from voices.",col:"#2ee6a8",r:[165,660],fs:1.05,vib:.008,leg:1,unison:1,step:2,g:.55},
+{id:"intimate",pers:"bjork",n:"Björk · intimate micro",d:"Tiny syllables at low gain, breath close to the microphone.",h:"Vespertine (2001): whispers, cards, footsteps as beats.",col:"#2ee6a8",r:[196,523],fs:1.1,micro:1,breath:.3,g:.45},
+{id:"robot",pers:"hiller",n:"Hiller · computer speech",d:"Quantized 12-EDO steps, no vibrato, square glottis — the machine voice.",h:"Hiller: synthesized speech; Aria's black squares sanction electronic devices.",col:"#e8eef4",r:[110,440],fs:1,quant:1,square:1,g:.55},
+{id:"markov",pers:"hiller",n:"Hiller · Markov syllables",d:"Syllable order jumps probabilistically — a chain that forgets.",h:"Hiller: Markov chains as compositional method (Illiac Suite).",col:"#e8eef4",r:[165,660],fs:1.05,jump:.3,step:5,g:.55}
+];
+function acPick(){
+const pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,c=C[ci];
+let pool;
+if(AC.persona!=="auto")pool=AC_G.filter(g=>g.pers===AC.persona);
+else{
+const d=AC_DIALECT[c.fam]||AC_DIALECT.vc;
+const ov=AC_OVERRIDE[c.n];
+const w={};
+Object.keys(d.w).forEach(p=>{w[p]=d.w[p];});
+if(ov)Object.keys(ov.w).forEach(p=>{w[p]=(w[p]||0)+ov.w[p];});
+const pref=new Set(d.pref.concat(ov&&ov.pref?ov.pref:[]));
+const list=[];
+AC_G.forEach(g=>{
+const base=w[g.pers]||0;
+if(base<=0)return;
+const n=base*(pref.has(g.id)?2:1);
+for(let i=0;i<n;i++)list.push(g);
+});
+pool=list;
+}
+if(!pool.length)pool=AC_G;
+const rng=mulberry32(seed+pi*131+AC.count*7);
+return pool[Math.floor(rng()*pool.length)];
+}
+function acBase(g){let f=A.f0||220;const r=g.r||[180,660],lo=r[0],hi=r[1];let guard=0;
+while(f<lo&&guard++<8)f*=2;while(f>hi&&guard++<16)f/=2;return clamp(f,lo,hi);}
+function acSyls(g,rng){
+const pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,si=pi%3;
+const fx=(C[ci].ps[si]||{}).fx||[];
+const gate=fx.find(x=>x[0]==="gate");
+let ds=gate&&gate[1].pat?gate[1].pat.map(v=>clamp(v*.8,.09,.8)):[.22,.16,.3,.14,.26];
+const n=g.burst?g.burst:clamp(Math.round(3+rng()*4),3,7);
+const out=[];
+for(let i=0;i<n;i++){
+const s=AC_SYL[Math.floor(rng()*AC_SYL.length)];
+out.push({d:g.micro?clamp(ds[i%ds.length]*.5,.06,.14):(g.burst?.07:ds[i%ds.length]),
+v:s[0]==="a"?0:s[0]==="e"?1:s[0]==="i"?2:s[0]==="o"?3:4,c:s[1],
+st:Math.round((rng()*2-1)*(g.step||3))});
+}
+return out;
+}
+function acNoiseBuf(){
+if(AC.noiseBuf)return AC.noiseBuf;
+const b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+AC.noiseBuf=b;return b;
+}
+function acVoice(g,t0,vi,syls,base,rng){
+const nodes=[],srcs=[];
+const R=n=>{nodes.push(n);return n;},S=n=>{srcs.push(n);nodes.push(n);return n;};
+const dur=syls.reduce((a,s)=>a+s.d,0)+(g.sigh?.6:.12);
+const tEnd=t0+dur;
+const rr=g.r||[180,660];
+const out=R(ctx.createGain());
+const dyn=clamp(.4+(A.rms||0)*1.4,.25,1.3);
+out.gain.value=((g.g??.6)/Math.sqrt(Math.max(1,AC.voices)))*dyn*1.5;
+const pn=R(ctx.createStereoPanner());
+pn.pan.value=AC.voices>1?clamp((vi/(AC.voices-1)*2-1)*.7,-1,1):0;
+out.connect(pn);pn.connect(VB.gain);
+const glot=R(ctx.createGain());glot.gain.value=0;
+const tract=R(ctx.createGain());tract.gain.value=1;
+let head=glot;
+if(g.dist){const ws=R(ctx.createWaveShaper());const n=512,cur=new Float32Array(n);
+for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cur[i]=Math.tanh(g.dist*x)/Math.tanh(g.dist);}
+ws.curve=cur;ws.oversample=isMobile?"none":"2x";glot.connect(ws);head=ws;}
+const q=g.q||9;
+const fms=[0,1,2].map(i=>{const bp=R(ctx.createBiquadFilter());bp.type="bandpass";bp.Q.value=q;
+bp.frequency.value=clamp(AC_VOWELS[0][i]*(g.fs||1),60,9000);
+const fg=R(ctx.createGain());fg.gain.value=[1,.55,.3][i];
+head.connect(bp);bp.connect(fg);fg.connect(tract);return bp;});
+tract.connect(out);
+const fscale=g.fs||1;
+const setVowel=(v,t)=>{const V=AC_VOWELS[v]||AC_VOWELS[0];fms.forEach((bp,i)=>bp.frequency.setTargetAtTime(clamp(V[i]*fscale,60,9000),t,.045));};
+let osc=null,osc2=null,sub=null;
+const ratios=g.ratios||null;
+const mkOsc=(f,type)=>{const o=S(ctx.createOscillator());o.type=type||"sawtooth";o.frequency.setValueAtTime(clamp(f,30,6000),t0);return o;};
+if(!g.whisper&&!g.squares&&!g.silence){
+const f0=ratios?base*ratios[vi%ratios.length]:base*(g.unison?Math.pow(2,((vi-1.5)*6)/1200):1);
+osc=mkOsc(f0,g.square?"square":"sawtooth");
+osc.connect(glot);osc.start(t0);osc.stop(tEnd+.1);
+if(g.unison&&AC.voices>1){osc2=mkOsc(f0*Math.pow(2,7/1200),"sawtooth");const g2=R(ctx.createGain());g2.gain.value=.5;osc2.connect(g2);g2.connect(glot);osc2.start(t0);osc2.stop(tEnd+.1);}
+if(g.vib){const l=S(ctx.createOscillator());l.frequency.value=g.vibF||5.6;const lg=R(ctx.createGain());lg.gain.value=Math.max(1,f0*g.vib);
+l.connect(lg);lg.connect(osc.frequency);if(osc2)lg.connect(osc2.frequency);l.start(t0);l.stop(tEnd+.1);}
+if(g.sub){sub=mkOsc(Math.max(30,f0/2),"sine");const sg=R(ctx.createGain());sg.gain.value=g.sub;sub.connect(sg);sg.connect(out);sub.start(t0);sub.stop(tEnd+.1);}
+if(g.gliss){const hi=rr[1];osc.frequency.setValueAtTime(Math.max(30,base),t0);osc.frequency.exponentialRampToValueAtTime(clamp(hi,40,6000),Math.max(t0+.1,tEnd-.05));}
+}
+if(g.trem){const l=S(ctx.createOscillator());l.frequency.value=g.trem;const lg=R(ctx.createGain());lg.gain.value=.4;
+const tg=R(ctx.createGain());tg.gain.value=.6;l.connect(lg);lg.connect(tg.gain);l.start(t0);l.stop(tEnd+.1);
+tract.disconnect();tract.connect(tg);tg.connect(out);}
+const nb=acNoiseBuf();
+const breathSrc=S(ctx.createBufferSource());breathSrc.buffer=nb;breathSrc.loop=true;
+const bp=R(ctx.createBiquadFilter());bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=.8;
+const bg=R(ctx.createGain());bg.gain.value=0;
+breathSrc.connect(bp);bp.connect(bg);
+if(g.whisper){bg.connect(glot);}else{bg.connect(out);}
+breathSrc.start(t0);breathSrc.stop(tEnd+.1);
+const breathAmt=(g.breath!==undefined?g.breath:.18)*AC.breath*2;
+let t=t0;
+const cons=(c,ts,amt)=>{
+if(c==="p"){const s=S(ctx.createBufferSource());s.buffer=nb;const hp=R(ctx.createBiquadFilter());hp.type="highpass";hp.frequency.value=1500;
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(0,ts);cg.gain.linearRampToValueAtTime(.35*amt,ts+.004);cg.gain.linearRampToValueAtTime(0,ts+.03);
+s.connect(hp);hp.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.05);}
+else if(c==="f"){bg.gain.setTargetAtTime(.3*amt,ts,.01);bg.gain.setTargetAtTime(breathAmt*.4,ts+.05,.03);}
+else if(c==="n"){const s=S(ctx.createBufferSource());s.buffer=nb;const lp=R(ctx.createBiquadFilter());lp.type="lowpass";lp.frequency.value=250;
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(0,ts);cg.gain.linearRampToValueAtTime(.15*amt,ts+.01);cg.gain.linearRampToValueAtTime(0,ts+.08);
+s.connect(lp);lp.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.1);}
+};
+if(g.squares){
+const kinds=["tsk","stomp","bird","snap","bark","inhale","exhale","hoot","click","laugh"];
+let tt=t0;const n=5+Math.floor(rng()*3);
+for(let i=0;i<n;i++){const k=kinds[Math.floor(rng()*kinds.length)];const d=.06+rng()*.1;
+const s=S(ctx.createBufferSource());s.buffer=nb;
+const f=R(ctx.createBiquadFilter());
+const cg=R(ctx.createGain());
+if(k==="tsk"||k==="click"||k==="snap"){f.type="highpass";f.frequency.value=k==="snap"?1200:3000;cg.gain.setValueAtTime(.5,tt);cg.gain.exponentialRampToValueAtTime(.001,tt+.04);}
+else if(k==="stomp"){f.type="lowpass";f.frequency.value=180;cg.gain.setValueAtTime(.7,tt);cg.gain.exponentialRampToValueAtTime(.001,tt+.12);}
+else if(k==="bird"){f.type="bandpass";f.frequency.setValueAtTime(2400,tt);f.frequency.exponentialRampToValueAtTime(3800,tt+d);f.Q.value=12;cg.gain.setValueAtTime(.3,tt);cg.gain.linearRampToValueAtTime(0,tt+d);}
+else if(k==="bark"){f.type="bandpass";f.frequency.value=900;f.Q.value=3;cg.gain.setValueAtTime(.6,tt);cg.gain.exponentialRampToValueAtTime(.001,tt+.09);}
+else if(k==="inhale"){f.type="bandpass";f.frequency.setValueAtTime(1200,tt);f.frequency.exponentialRampToValueAtTime(2600,tt+d);cg.gain.setValueAtTime(.02,tt);cg.gain.linearRampToValueAtTime(.3,tt+d);}
+else if(k==="exhale"){f.type="bandpass";f.frequency.setValueAtTime(2600,tt);f.frequency.exponentialRampToValueAtTime(900,tt+d);cg.gain.setValueAtTime(.3,tt);cg.gain.linearRampToValueAtTime(.02,tt+d);}
+else if(k==="hoot"){f.type="bandpass";f.frequency.value=520;f.Q.value=8;cg.gain.setValueAtTime(.4,tt);cg.gain.linearRampToValueAtTime(0,tt+d);}
+else{f.type="bandpass";f.frequency.value=1400;f.Q.value=2;cg.gain.setValueAtTime(.35,tt);cg.gain.linearRampToValueAtTime(0,tt+.05);}
+s.connect(f);f.connect(cg);cg.connect(out);s.start(tt);s.stop(tt+d+.05);
+tt+=d+.05+rng()*.12;}
+}else if(g.silence){
+const bAmt=.05*AC.breath*2;
+bg.gain.setValueAtTime(0,t0);bg.gain.linearRampToValueAtTime(bAmt,t0+.4);
+bg.gain.setValueAtTime(bAmt,Math.max(t0+.41,tEnd-.4));bg.gain.linearRampToValueAtTime(0,tEnd);
+if(osc){glot.gain.setValueAtTime(0,t0);glot.gain.setValueAtTime(0,t0+dur*.5);glot.gain.linearRampToValueAtTime(.12,t0+dur*.5+.05);glot.gain.linearRampToValueAtTime(0,t0+dur*.5+.4);setVowel(4,t0+dur*.5);}
+}else if(g.sigh){
+bg.gain.setValueAtTime(0,t0);bg.gain.linearRampToValueAtTime(.4*AC.breath*2,t0+.5);bg.gain.linearRampToValueAtTime(.1*AC.breath*2,t0+.7);bg.gain.linearRampToValueAtTime(0,tEnd);
+if(osc){glot.gain.setValueAtTime(0,t0+.6);glot.gain.linearRampToValueAtTime(.5,t0+.75);glot.gain.linearRampToValueAtTime(0,tEnd-.05);
+setVowel(4,t0+.6);setVowel(0,t0+1.1);osc.frequency.setValueAtTime(Math.max(30,base*1.2),t0+.6);osc.frequency.exponentialRampToValueAtTime(Math.max(30,base*.7),Math.max(t0+.7,tEnd-.05));}
+}else{
+syls.forEach((s,i)=>{
+const ts=t,te=t+s.d;
+const amp=g.micro?.5:(g.burst?.8:1);
+if(osc&&!g.gliss){
+let f=base*Math.pow(2,s.st/12);
+if(g.penta){const p=[0,2,4,7,9];f=base*Math.pow(2,p[Math.floor(rng()*5)]/12);}
+if(g.quant){const lo=rr[0];f=lo*Math.pow(2,Math.round(12*Math.log2(Math.max(1,f/lo)))/12);}
+f=clamp(f,rr[0],rr[1]);
+if(g.leg)osc.frequency.linearRampToValueAtTime(Math.max(30,f),ts+.06);else osc.frequency.setValueAtTime(Math.max(30,f),ts);
+}
+glot.gain.setValueAtTime(.0001,ts);
+glot.gain.linearRampToValueAtTime(amp,ts+(g.burst?.012:.03));
+glot.gain.setValueAtTime(amp,Math.max(ts+.03,te-.05));
+glot.gain.linearRampToValueAtTime(.0001,te+.04);
+setVowel(s.v,ts);
+if(g.whisper){bg.gain.setValueAtTime(.0001,ts);bg.gain.linearRampToValueAtTime(.35*AC.breath*2,ts+.03);bg.gain.linearRampToValueAtTime(.0001,te+.04);}
+else{bg.gain.setTargetAtTime(breathAmt*.4,ts,.02);cons(s.c,ts,amp);}
+if(g.beat&&i%2===0){const s2=S(ctx.createBufferSource());s2.buffer=nb;const hp=R(ctx.createBiquadFilter());hp.type="highpass";hp.frequency.value=2000;
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(.5,ts);cg.gain.exponentialRampToValueAtTime(.001,ts+.05);
+s2.connect(hp);hp.connect(cg);cg.connect(out);s2.start(ts);s2.stop(ts+.07);}
+t=te+(g.burst?.06:.05);
+});
+}
+VB.nodes.push(...nodes);VB.srcs.push(...srcs);
+setTimeout(()=>{
+srcs.forEach(s=>{try{s.stop();}catch(e){}});
+nodes.forEach(n=>{try{n.disconnect();}catch(e){}});
+const sn=new Set(nodes),ss=new Set(srcs);
+VB.nodes=VB.nodes.filter(n=>!sn.has(n));
+VB.srcs=VB.srcs.filter(s=>!ss.has(s));
+},Math.max(0,(tEnd-ctx.currentTime+.5)*1000));
+return tEnd;
+}
+function acGesture(g,t0){
+if(VB.srcs.length>260)return t0+.4;
+const rng=mulberry32(seed+Math.max(0,currentPatIdx)*131+AC.count*7);
+const syls=acSyls(g,rng);
+const base=acBase(g);
+let voices=Math.max(1,Math.min(4,Math.round(AC.voices*clamp(Q,.5,1))));
+if(g.ratios)voices=Math.max(voices,Math.min(4,g.ratios.length));
+let tEnd=t0;
+for(let vi=0;vi<voices;vi++){
+try{tEnd=Math.max(tEnd,acVoice(g,t0,vi,syls,base,rng));}
+catch(e){logErr("VOICE: "+(e&&e.message||e));}
+}
+const phon=g.squares?"tsk·stomp·snap·bark":(g.silence?"breath only":syls.map(s=>"aeiou"[s.v]).join("·"));
+AC.cur={t0,t1:tEnd,name:g.n,col:g.col,pers:g.pers,persName:AC_PERS[g.pers]||g.pers,
+phon,range:g.r||null,d:g.d,h:g.h};
+AC.count++;
+addJournal(fmt(audio.currentTime||0),"VOICE · "+g.n,g.d,g.h,g.col);
+updateCastLine();
+return tEnd;
+}
+function acTick(){
+if(!AC.on||!ctx||state!=="playing"||audio.paused)return;
+const now=ctx.currentTime;
+if(AC.nextAt<now-.4)AC.nextAt=now+.03;
+let guard=0;
+while(AC.nextAt<now+.15&&guard++<4){
+const g=acPick();
+const t0=Math.max(AC.nextAt,now+.02);
+let tEnd=t0+.6;
+try{tEnd=acGesture(g,t0);}catch(e){AC.count++;logErr("VOICE spawn: "+(e&&e.message||e));}
+AC.nextAt=Math.max(tEnd,t0+.25)+(g.silence?.3:.08);
+}
+}
+function acDispose(){
+VB.srcs.forEach(s=>{try{s.stop();}catch(e){}});
+VB.nodes.forEach(n=>{try{n.disconnect();}catch(e){}});
+VB.nodes.length=0;VB.srcs.length=0;
+}
+let acBtnLabel="";
+function updateAcBtn(){
+const b=$("acapBtn");if(!b)return;
+const sounding=AC.on&&!!ctx&&state==="playing"&&!audio.paused;
+const label=AC.on?"VOICE":"VOICE";
+if(label!==acBtnLabel){b.textContent=label;acBtnLabel=label;}
+b.classList.toggle("on",sounding);
+b.classList.toggle("latched",sounding);
+b.setAttribute("aria-pressed",String(AC.on));
+if(!sounding&&b.style.boxShadow)b.style.boxShadow="";
+}
+function acSet(on){
+if(on){
+if(!srcDur||!ensureCtx()||!RING.L){setChip("nothing to sing yet — load a source","warn");return false;}
+if(ctx.state==="suspended"){try{ctx.resume();}catch(e){}}
+if(AC.on){if(!AC.timer)AC.timer=setInterval(acTick,25);updateAcBtn();return true;}
+VB.gain.gain.cancelScheduledValues(ctx.currentTime);
+VB.gain.gain.setTargetAtTime(1,ctx.currentTime,.06);
+AC.on=true;AC.latch=true;AC.nextAt=ctx.currentTime+.03;AC.count++;
+if(state!=="playing"){play();}
+if(!AC.timer)AC.timer=setInterval(acTick,25);
+acTick();
+addJournal(fmt(audio.currentTime||0),"VOICE · ON","The choir enters and sings non-stop with the stream: electronics duck to "+Math.round(clamp(1-AC.duck,.06,1)*100)+"%.","Casting follows the dialect of each composer family. Press VOICE again (or key A) to release.","#ff8c5a");
+}else{
+if(!AC.on){updateAcBtn();updateCastLine();return true;}
+AC.on=false;
+if(AC.timer){clearInterval(AC.timer);AC.timer=null;}
+if(ctx&&VB.gain)VB.gain.gain.setTargetAtTime(0,ctx.currentTime,.09);
+const deadN=VB.nodes.slice(),deadS=VB.srcs.slice();
+setTimeout(()=>{
+deadS.forEach(s=>{try{s.stop();}catch(e){}});
+deadN.forEach(n=>{try{n.disconnect();}catch(e){}});
+const sn=new Set(deadN),ss=new Set(deadS);
+VB.nodes=VB.nodes.filter(n=>!sn.has(n));
+VB.srcs=VB.srcs.filter(s=>!ss.has(s));
+},650);
+AC.cur=null;window.__AC.prog=0;window.__AC.name="";
+}
+if(ctx){applyMix();applyBed(buses.A);applyBed(buses.B);}
+window.__AC.on=AC.on;
+tickerKey="";
+updateAcBtn();updateCastLine();
+renderDiag();
+return true;
+}
+function acFullOff(){
+AC.latch=false;AC.held=false;AC.resume=false;
+if(AC.pressTimer){clearTimeout(AC.pressTimer);AC.pressTimer=null;}
+if(AC.on)acSet(false);else{updateAcBtn();updateCastLine();}
+}
+function acToggle(){if(AC.on)acFullOff();else acSet(true);}
+(function bindVoice(){
+const b=$("acapBtn");
+b.addEventListener("pointerdown",e=>{e.preventDefault();acToggle();});
+b.addEventListener("keydown",e=>{
+if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();acToggle();}
+});
+audio.addEventListener("pause",()=>{if(AC.on){AC.resume=true;acSet(false);}});
+audio.addEventListener("ended",()=>{AC.resume=false;acFullOff();});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#resetBtn")){
+AC.voices=2;AC.duck=.65;AC.persona="auto";AC.breath=.5;
+$("mAcV").value="2";$("vAcV").textContent="2";
+$("mAcD").value="0.65";$("vAcD").textContent="65%";
+$("mAcP").value="auto";$("mAcB").value="0.5";$("vAcB").textContent="50%";
+acFullOff();tickerKey="";updateCastLine();}});
+})();
 function toggleRec(){
 if(!srcDur||!ensureCtx())return;
 if(recorder&&recorder.state==="recording"){recorder.stop();return;}
@@ -1548,12 +2083,20 @@ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(u),4000);
 }
 function manifest(){
-return JSON.stringify({project:"REDUCTIONS · continuous stream",version:4,
+return JSON.stringify({project:"REDUCTIONS · continuous stream",version:8,
 structure:"100 composers × 3 patterns × 10 s over a continuous stream",
 source:srcName,duration:srcDur,
-architecture:"<audio> + createMediaElementSource + 4 s ring buffer + two crossfade buses with per-slot bed",
+architecture:"<audio> + createMediaElementSource + 4 s ring buffer + two crossfade buses with per-slot bed + third voice bus",
 taxonomy:"Trevor Wishart, Audible Design (1994)",fidelity:FID,families:FAMS,mixer:mix,quality:Q,
-composers:C.map((c,i)=>({no:i+1,name:c.n,years:c.y,family:c.fam,
+voice:{engine:"source–filter glottal synthesis: glottal source → formant tract → breath, on a third bus; single 25 ms scheduler with 0.15 s lookahead",
+lineage:["Berio / Berberian · Sequenza III, Thema","Cage · Aria (color = style; black squares = mechanical/electronic voice), 4'33\"","Diamanda Galás · multiphonics, scream, gliss","Björk · Medúlla (throat, beatbox, choir), Vespertine","Lejaren Hiller · computer speech, Markov"],
+button:"VOICE · press once = non-stop choir with the stream (VOICE) · press again or key A = release · pause keeps the mode, play resumes it",
+casting:"auto = dialect of the current composer family (8 dialects) with documented composer overrides; manual = one locked persona",
+dialects:AC_DIALECT,overrides:AC_OVERRIDE,
+signalStrip:"neon cyber band under the ring: one running line with logical markers — ◉ persona, ✦ gesture, ⌁ phonemes, ∿ f0, ◈ dialect, ▣ voices. No chronometry. The hairline rail below it scrubs the stream.",
+controls:{voices:AC.voices,duck:AC.duck,persona:AC.persona,breath:AC.breath},
+gestures:AC_G.map(g=>({id:g.id,persona:g.pers,name:g.n,principle:g.d,reference:g.h,range:g.r||null}))},
+composers:C.map((c,i)=>({no:i+1,name:c.n,years:c.y,family:c.fam,voiceDialect:(AC_DIALECT[c.fam]||{}).n,
 patterns:c.ps.map((p,j)=>({slot:j+1,title:p.t,fidelity:p.k,principle:p.d,reference:p.h,bed:bedOf(i*3+j),fx:p.fx}))}))},null,1);
 }
 function readme(){
@@ -1572,13 +2115,36 @@ var s=["# REDUCTIONS · continuous stream",
 "- The ring buffer keeps the last ~4 seconds of the live signal.",
 "- The effects live in two parallel buses and crossfade at every pattern boundary.",
 "- Each 10 s slot declares a bed: how much untouched source may remain.",
+"- Drag the ring, or the neon rail under the signal strip, to scrub.",
 "",
-"## Manifest",""].join(NL);
-C.forEach((c,i)=>{s+="### "+String(i+1).padStart(3,"0")+". "+c.n+" ("+c.y+") · "+FAMS[c.fam].n+NL;
+"## Voice · reduction to voice",
+"- A third bus carries a synthetic choir: glottal source → formant tract → breath.",
+"- Press VOICE once: the choir sings NON-STOP together with the stream (label VOICE).",
+"- Press again (or key A) to release it. Pause keeps the mode; play resumes it.",
+"- One button, one casting select, three sliders — no switchboard.",
+"- Casting auto = the dialect of the current composer FAMILY, with documented overrides",
+"  for Berio, Cage, Björk and Hiller. The voice comments on the reduction instead of covering it.",
+"- One 25 ms scheduler casts gestures with 0.15 s lookahead; a failed gesture never stops the flow.",
+"- Rhythm and phonemes come from the code and the stream's attacks; pitch and dynamics from your file.",
+"- The electronics duck underneath (duck slider) — never to full zero.",
+"",
+"### Eight dialects",""].join(NL);
+Object.keys(AC_DIALECT).forEach(k=>{const d=AC_DIALECT[k];
+s+="- **"+FAMS[k].n+"** → "+d.n+" — "+d.d+" (pool: "+Object.keys(d.w).join(", ")+")"+NL;});
+s+=NL+"### Signal strip"+NL;
+s+="- The colour strip that used to duplicate the ring is now a neon cyber band."+NL;
+s+="- One running line, logical markers only: ◉ persona · ✦ gesture · ⌁ phonemes · ∿ f0 · ◈ dialect · ▣ voices."+NL;
+s+="- No chronometry. It glitches on every re-cast; hover slows it down for reading."+NL;
+s+="- The hairline rail underneath still scrubs, with keyboard and ARIA."+NL;
+s+=NL+"## Manifest"+NL;
+C.forEach((c,i)=>{s+="### "+String(i+1).padStart(3,"0")+". "+c.n+" ("+c.y+") · "+FAMS[c.fam].n+" → "+(AC_DIALECT[c.fam]||{}).n+NL;
 c.ps.forEach((p,j)=>{s+="- **"+(j+1)+"/3 "+p.t+"** ["+p.k+"] bed "+bedOf(i*3+j)+" — "+p.d+" _"+p.h+"_"+NL;});s+=NL;});
+s+="## Voice gesture pool"+NL;
+AC_G.forEach(g=>{s+="- **"+g.n+"** — "+g.d+" _"+g.h+"_"+NL;});
 return s;
 }
 function renderDiag(){
+const fam=curFam(),d=AC_DIALECT[fam]||AC_DIALECT.vc;
 const rows=[
 ["environment",isFile?"file:// · object-stream":(isWebView?"WebView · ":"")+location.host],
 ["source",srcName||"—"],
@@ -1590,6 +2156,15 @@ const rows=[
 ["analysis",A.ready?("f0 "+Math.round(A.f0)+" Hz · "+A.peaks.length+" peaks"):"warming up"],
 ["grain specs",buses[activeBus]?buses[activeBus].grainSpecs.length:0],
 ["live nodes (A/B)",buses.A.nodes.length+" / "+buses.B.nodes.length],
+["voice",AC.on?"singing":(AC.resume?"paused · will resume":"off")],
+["voice bus nodes",VB.nodes.length],
+["voices / casting",AC.voices+" · "+AC.persona],
+["dialect",AC.persona==="auto"?d.n:"manual override"],
+["gesture",AC.cur?AC.cur.name:"—"],
+["phonemes",AC.cur?AC.cur.phon:"—"],
+["voice level",AC.on?Math.round(clamp(AC.level*2.4,0,1)*100)+"%":"—"],
+["duck",Math.round(AC.duck*100)+"%"],
+["signal strip",Math.round(vtW)+" px loop"],
 ["position",srcDur?fmt(audio.currentTime)+" / "+fmt(srcDur):"—"],
 ["state",state],
 ["tape speed",mix.rate.toFixed(2)+"×"],
@@ -1599,7 +2174,7 @@ const rows=[
 ["CPU cores",cores],
 ["errors",errLog.length]
 ];
-$("diag").innerHTML=rows.map(([k,v])=>'<div class="dline"><span>'+k+'</span><b class="'+(k==="errors"?(errLog.length?"dbad":"dok"):"")+'">'+v+'</b></div>').join("");
+$("diag").innerHTML=rows.map(([k,v])=>'<div class="dline"><span>'+esc(k)+'</span><b class="'+(k==="errors"?(errLog.length?"dbad":"dok"):"")+'">'+esc(v)+"</b></div>").join("");
 }
 function validateFx(fx,path,errs){
 (fx||[]).forEach(([nm,pp])=>{
@@ -1610,7 +2185,7 @@ if(nm==="xf"||nm==="alt"){validateFx(pp.a,path+"/a",errs);validateFx(pp.b,path+"
 }
 function selfTest(){
 const out=[],errs=[];
-const ok=(c,t)=>out.push('<div class="'+(c?"dok":"dbad")+'">'+(c?"✓ ":"✗ ")+t+"</div>");
+const ok=(c,t)=>out.push('<div class="'+(c?"dok":"dbad")+'">'+(c?"✓ ":"✗ ")+esc(t)+"</div>");
 ok(C.length===100,"composers: "+C.length+" / 100");
 const np=C.reduce((a,c)=>a+c.ps.length,0);
 ok(np===300,"patterns: "+np+" / 300");
@@ -1622,17 +2197,29 @@ validateFx(p.fx,(i+1)+"/"+(j+1),errs);
 }));
 ok(!errs.length,"data and live ops integrity: "+(errs.length?errs.length+" issues":"all clean"));
 ok(BEDS.length===600,"bed map: "+BEDS.length+" chars / 600");
-ok(document.querySelectorAll("#timeline .seg").length>0,"timeline segments: "+document.querySelectorAll("#timeline .seg").length);
 ok(document.querySelectorAll(".crow").length===100,"manifest rows: 100");
+ok(!!$("acapBtn"),"VOICE button present");
+ok($("acapBtn").textContent.indexOf("VOICE")===0,"VOICE label: "+$("acapBtn").textContent);
+ok(!!$("castLine"),"cast readout present");
+ok(Object.keys(AC_DIALECT).length===8,"voice dialects: "+Object.keys(AC_DIALECT).length+" / 8");
+ok(C.every(c=>!!AC_DIALECT[c.fam]),"every composer family has a dialect");
+ok(AC_G.length>=20,"voice gesture pool: "+AC_G.length);
+ok(AC_G.every(g=>Array.isArray(g.r)||g.squares||g.silence),"gesture ranges safe");
+ok(!AC.on||!!AC.timer,"voice scheduler single");
+ok(!!vtBand&&!!vtTrack,"signal strip present");
+ok(vtW>0,"signal strip loop measured: "+Math.round(vtW)+" px");
+ok(!!$("timeline")&&!!$("railFill"),"seek rail present");
+ok(!!$("demoBtn")&&!!$("fileBtn"),"demo and file buttons present");
 ok(!!ctx,"audio context created");
 ok(!ctx||ctx.state!=="closed","audio context alive");
-ok(!!srcNode,"createMediaElementSource connected");
-ok(!!ctx&&!!buses.A.wet&&!!buses.B.wet,"wet buses wired");
-ok(!!ctx&&!!buses.A.bed&&!!buses.B.bed,"bed buses wired");
-ok(!!RING.L,"4 s ring buffer created");
-ok(!!audio.src,"source connected to <audio>");
+ok(!ctx||!!srcNode,"createMediaElementSource connected");
+ok(!ctx||!!VB.gain,"voice bus wired");
+ok(!ctx||!!VB.an,"voice level analyser wired");
+ok(!ctx||(!!buses.A.wet&&!!buses.B.wet),"wet buses wired");
+ok(!ctx||(!!buses.A.bed&&!!buses.B.bed),"bed buses wired");
+ok(!ctx||!!RING.L,"4 s ring buffer created");
 ok(typeof MediaRecorder!=="undefined","recording supported");
-$("testout").innerHTML=out.join("")+(errs.length?'<div class="dbad" style="margin-top:6px">'+errs.slice(0,12).map(e=>"· "+e).join("<br>")+"</div>":"");
+$("testout").innerHTML=out.join("")+(errs.length?'<div class="dbad" style="margin-top:6px">'+errs.slice(0,12).map(e=>"· "+esc(e)).join("<br>")+"</div>":"");
 renderDiag();
 }
 $("playBtn").addEventListener("click",()=>{state==="playing"?pause():play();});
@@ -1658,54 +2245,30 @@ seekTo(ci*30+si*10);
 if(state!=="playing")play();
 });
 $("recBtn").addEventListener("click",toggleRec);
-let demoActive=false,demoReady=false;  $("demoBtn").addEventListener("click",async()=>{   if(demoActive){     stopDemo();     return;   }    if(!demoReady){     makeDemo();     demoReady=true;   }    await startDemo(); });  
-  
-  async function startDemo(){
-  if(!srcDur)return;
-
-  if(!ensureCtx())return;
-
-  try{
-    await ctx.resume();
-  }catch(e){}
-
-  try{
-    await audio.play();
-  }catch(e){
-    logErr("demo play: "+e.message);
-    setChip("demo play blocked — try again","err");
-    return;
-  }
-
-  demoActive=true;
-  $("demoBtn").classList.add("demo-on");
-
-  state="playing";
-  requestWake();
-  patternTick();
+$("demoBtn").addEventListener("click",async()=>{if(demoActive){stopDemo();return;}if(!demoReady){makeDemo();demoReady=true;}await startDemo();});
+async function startDemo(){
+if(!srcDur)return;
+if(!ensureCtx())return;
+try{await ctx.resume();}catch(e){}
+try{await audio.play();}catch(e){logErr("demo play: "+e.message);setChip("demo play blocked — try again","err");return;}
+demoActive=true;
+$("demoBtn").classList.add("demo-on");
+state="playing";
+requestWake();
+patternTick();
+updateAcBtn();
 }
-  
-  function stopDemo(){
-  demoActive=false;
-  $("demoBtn").classList.remove("demo-on");
-
-  if(audio&&!audio.paused){
-    audio.pause();
-  }
-
-  state="paused";
-  currentPatIdx=-1;
-
-  if(ctx){
-    disposeBus(buses.A);
-    disposeBus(buses.B);
-  }
-
-  releaseWake();
-  updateUI();
-  renderDiag();
+function stopDemo(){
+demoActive=false;
+$("demoBtn").classList.remove("demo-on");
+if(audio&&!audio.paused){audio.pause();}
+state="paused";
+currentPatIdx=-1;
+if(ctx){disposeBus(buses.A);disposeBus(buses.B);}
+releaseWake();
+updateUI();
+renderDiag();
 }
-     
 $("fileBtn").addEventListener("click",()=>$("fileInput").click());
 $("fileInput").addEventListener("change",e=>{if(e.target.files&&e.target.files[0]){
 const f=e.target.files[0];
@@ -1728,13 +2291,16 @@ const f=e.dataTransfer.files[0];
 setSource(URL.createObjectURL(f),f.name+" · "+(f.size/1048576).toFixed(1)+" MB");}});
 document.addEventListener("keydown",e=>{
 if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-if(e.code==="Space"){e.preventDefault();if(srcDur)state==="playing"?pause():play();}
+if(e.code==="Space"){if(e.target&&e.target.id==="acapBtn")return;e.preventDefault();if(srcDur)state==="playing"?pause():play();}
 else if(e.key==="ArrowRight"&&srcDur)seekTo(audio.currentTime+30);
 else if(e.key==="ArrowLeft"&&srcDur)seekTo(audio.currentTime-30);
 else if(e.key==="Home"&&srcDur)seekTo(0);
 else if(e.key==="m"||e.key==="M"||e.key==="ь")$("muteBtn").click();
-else if(e.key==="r"||e.key==="R"||e.key==="к")$("recBtn").click();});
-window.addEventListener("resize",()=>{lastSpec=0;});
+else if(e.key==="r"||e.key==="R"||e.key==="к")$("recBtn").click();
+else if(e.key==="l"||e.key==="L"||e.key==="д")$("loopBtn").click();
+else if(e.key==="a"||e.key==="A"||e.key==="ф"||e.key==="Ф"){acToggle();}
+});
+window.addEventListener("resize",()=>{lastSpec=0;tickerKey="";});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&state==="playing")requestWake();});
 async function requestWake(){
 try{if("wakeLock" in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request("screen");
@@ -1742,6 +2308,13 @@ $("wakeTag").style.display="";wakeLock.addEventListener("release",()=>{wakeLock=
 }
 function releaseWake(){try{if(wakeLock){wakeLock.release();wakeLock=null;$("wakeTag").style.display="none";}}catch(e){}}
 setInterval(()=>{if(document.querySelector("#pane-diag").classList.contains("on"))renderDiag();},1000);
+/* ── init: everything above is declared, nothing hits a TDZ ── */
+buildTimeline(100);
+buildList();
+bindMixer();
+updateAcBtn();
+updateCastLine();
+tickerSync();
 renderDiag();renderErr();requestAnimationFrame(loop);
 </script>
 <script>
@@ -1750,16 +2323,15 @@ var old=document.getElementById("spec");
 var cv=document.createElement("canvas"); cv.id="ring";
 var box=document.createElement("div"); box.className="ringbox";
 var info=document.createElement("div"); info.className="ringinfo";
-info.innerHTML='<div class="ri-id"><div class="ri-name"></div><div class="ri-meta"></div></div><div class="ri-pat"><div class="ri-title"></div><div class="ri-desc"></div><div class="ri-hist"></div></div><div class="ri-time"></div>';
+info.innerHTML='<div class="ri-id"><div class="ri-name"></div><div class="ri-meta"></div></div><div class="ri-pat"><div class="ri-title"></div><div class="ri-desc"></div><div class="ri-hist"></div></div><div class="ri-ac"></div><div class="ri-time"></div>';
 box.appendChild(cv); box.appendChild(info);
 old.style.display="none"; old.after(box);
-var riName=info.querySelector(".ri-name"), riMeta=info.querySelector(".ri-meta"), riTitle=info.querySelector(".ri-title"), riDesc=info.querySelector(".ri-desc"), riHist=info.querySelector(".ri-hist"), riTime=info.querySelector(".ri-time");
+var riName=info.querySelector(".ri-name"), riMeta=info.querySelector(".ri-meta"), riTitle=info.querySelector(".ri-title"), riDesc=info.querySelector(".ri-desc"), riHist=info.querySelector(".ri-hist"), riTime=info.querySelector(".ri-time"), riAc=info.querySelector(".ri-ac");
 var riId=info.querySelector(".ri-id"), riPat=info.querySelector(".ri-pat");
 var lastKey="", lastComp="", idTimer=null, patTimer=null;
 var g=cv.getContext("2d"), au=document.getElementById("srcAudio"), TAU=Math.PI*2;
 var N=C.length, BLOCK=30;
-var PER_COMPOSER=false;
-function col(i){return PER_COMPOSER?"hsl("+((i*137.508)%360)+",80%,60%)":FAMS[C[i%N].fam].c;}
+function col(i){return FAMS[C[i%N].fam].c;}
 function fmt(s){s=Math.max(0,s|0);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
 function dur(){return isFinite(au.duration)&&au.duration>0?au.duration:N*BLOCK;}
 var S,D,R,fd;
@@ -1816,7 +2388,7 @@ au.currentTime=Math.min(dur()-.1, lap+frac*N*BLOCK);
 }
 function onBand(e){
 var r=cv.getBoundingClientRect();
-var d=Math.hypot(e.clientX-r.left-S/2, e.clientY-r.top-S/2);
+var d=Math.hypot(e.clientX-r.left-S/2,e.clientY-r.top-S/2);
 return d>R-26 && d<R+46;
 }
 var armed=false, drag=false, sx=0, sy=0;
@@ -1851,6 +2423,13 @@ g.globalAlpha=1;
 var pa=-Math.PI/2+pos/N*TAU;
 g.beginPath(); g.arc(cx,cy,R-15,-Math.PI/2,pa);
 g.strokeStyle="rgba(255,184,77,.75)"; g.lineWidth=2; g.stroke();
+var ACw=window.__AC;
+if(ACw&&ACw.on){
+g.beginPath(); g.arc(cx,cy,R-26,-Math.PI/2,-Math.PI/2+(ACw.prog||0)*TAU);
+g.strokeStyle="#ff8c5a"; g.lineWidth=2.5+(ACw.level||0)*3.5; g.globalAlpha=.9; g.stroke(); g.globalAlpha=1;
+g.beginPath(); g.arc(cx+Math.cos(-Math.PI/2+(ACw.prog||0)*TAU)*(R-26),cy+Math.sin(-Math.PI/2+(ACw.prog||0)*TAU)*(R-26),3.5,0,TAU);
+g.fillStyle=ACw.col||"#ff8c5a"; g.fill();
+}
 var an=window.__ringAn, playing=!au.paused, bars=72;
 if(an){ if(!fd||fd.length!==an.frequencyBinCount) fd=new Uint8Array(an.frequencyBinCount); an.getByteFrequencyData(fd); }
 for(var k=0;k<bars;k++){
@@ -1860,7 +2439,7 @@ var len=4+v*34;
 g.beginPath();
 g.moveTo(cx+Math.cos(a)*(R+9),cy+Math.sin(a)*(R+9));
 g.lineTo(cx+Math.cos(a)*(R+9+len),cy+Math.sin(a)*(R+9+len));
-g.strokeStyle=(an&&playing)?col(cur):"#343a44";
+g.strokeStyle=(ACw&&ACw.on)?"#ff8c5a":((an&&playing)?col(cur):"#343a44");
 g.globalAlpha=.3+v*.7; g.lineWidth=2.4; g.lineCap="round"; g.stroke();
 }
 g.globalAlpha=1; g.lineCap="butt";
@@ -1893,6 +2472,8 @@ riPat.style.transform="translateY(0)";
 patTimer=null;
 },230);
 }
+if(ACw&&ACw.on&&ACw.name){riAc.style.display="";riAc.textContent="voice · "+ACw.name;}
+else{riAc.style.display="none";}
 riTime.textContent=fmt(t)+" / "+fmt(dur());
 requestAnimationFrame(draw);
 }
@@ -1930,6 +2511,7 @@ try{audio.currentTime=0;}catch(e){}
 if(state==="playing")state="ready";
 demoOn=false;demoPending=false;demoLight(false);
 try{releaseWake();}catch(e){}
+try{updateAcBtn();updateCastLine();}catch(e){}
 }
 async function demoStart(){
 if(!ensureCtx())return;
@@ -1938,6 +2520,7 @@ try{await audio.play();}catch(e){demoPending=false;demoLight(false);return;}
 demoOn=true;state="playing";demoLight(true);
 try{requestWake();}catch(e){}
 patternTick();
+try{if(AC.resume){AC.resume=false;acSet(true);}updateAcBtn();}catch(e){}
 }
 btn.addEventListener("click",function(){
 if(demoOn){demoStop();return;}
@@ -1952,15 +2535,17 @@ else{demoOn=false;demoLight(false);}
 audio.addEventListener("ended",function(){demoOn=false;demoPending=false;demoLight(false);});
 })();
 </script>
-  <style>
+<style>
 .chip,
 .hint,
 footer .fbox,
-#limBtn,#resetBtn,#randBtn,#freezeBtn,#jsonBtn,#mdBtn,#playBtn,#prevBtn,#nextBtn,#recBtn,#muteBtn,#jumpBtn,#demoBtn,#loopBtn,#fileBtn{
-  font-family:ui-monospace,"Roboto Mono","Droid Sans Mono",monospace!important
+#limBtn,#resetBtn,#randBtn,#freezeBtn,#jsonBtn,#mdBtn,#playBtn,#prevBtn,#nextBtn,#recBtn,#muteBtn,#jumpBtn,#demoBtn,#loopBtn,#fileBtn,#acapBtn{
+font-family:ui-monospace,"Roboto Mono","Droid Sans Mono",monospace!important
 }
-  </style>
-  <script>
+.cb-item .vl,.cb-badge{font-family:"Manrope",system-ui,sans-serif!important}
+.cb-item .mk,.cb-sep,#ghostTip{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace!important}
+</style>
+<script>
 (function(){
 var au=document.getElementById("srcAudio");
 var chip=document.getElementById("srcChip");
@@ -1989,30 +2574,185 @@ F.forEach(function(r){
 var el=document.getElementById(r[0]);if(el)el.value=mix[r[1]];
 var lb=document.getElementById(r[2]);if(lb)lb.textContent=r[3](mix[r[1]]);
 });
+try{loopBlock=false;loopAnchor=-1;var lb2=document.getElementById("loopBtn");if(lb2)lb2.classList.remove("on");}catch(e){}
+try{if(freezeTimer)freezeOff();}catch(e){}
 applyMix();saveMix();
 });
 })();
-</script><script>
+</script>
+</body>
+<style>.castline{display:none!important}</style>
+<style>.cb-sweep,.cb-brackets,.cb-badge{display:none!important}</style>
+<style>
+.cyberband,.cyberband.live{box-shadow:none!important}
+.cb-grid,.cb-rail,.cb-badge,.cb-sweep,.cb-brackets{display:none!important}
+.cb-item .vl,.cb-item .mk,.cb-sep{text-shadow:none!important}
+.cb-sep{animation:none!important}
+</style>
+  <style>
+#vticker{opacity:.15;transition:opacity .5s ease,border-color .4s ease}
+#vticker.awake{opacity:1}
+#vticker .cb-view{opacity:0;transition:opacity .5s ease}
+#vticker.awake .cb-view{opacity:1}
+</style>
+<script>
 (function(){
-var wrap=document.querySelector(".tlwrap");
-if(!wrap)return;
-var row=document.createElement("div");
-row.style.cssText="display:flex;justify-content:space-between;gap:6px;margin-top:5px;font:500 9px var(--mono);letter-spacing:.04em;color:#fff;opacity:.8;overflow:hidden";
-for(var i=0;i<5;i++){
-var s=document.createElement("span");
-var c=(typeof C!=="undefined")&&C[i*20];
-s.textContent=c?c.n.split(/[\s-]+/).pop().toLowerCase():"";
-s.style.cssText="white-space:nowrap;overflow:hidden;text-overflow:ellipsis";
-row.appendChild(s);
+var band=document.getElementById("vticker"),
+    runA=document.getElementById("vtRunA"),
+    runB=document.getElementById("vtRunB"),
+    track=document.getElementById("vtTrack");
+if(!band||!runA||!runB||!track)return;
+var off=0,w=0,last="";
+function it(m,v,c){return '<span class="cb-item"><span class="mk" style="color:'+c+'">'+m+'</span><span class="vl" style="color:'+c+'">'+v+'</span></span>';}
+function build(){
+  var pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,si=pi%3;
+  var c=C[ci]||{n:"—",fam:"sp",ps:[{}]},pat=(c.ps&&c.ps[si])||{};
+  var fc=(FAMS[c.fam]||FAMS.sp).c,p=[];
+  if(AC.on&&AC.cur){
+    var g=AC.cur,d=(typeof AC_DIALECT!=="undefined"&&AC_DIALECT[c.fam])||{n:"voice"};
+    p.push(it("◉",g.persName||g.pers,g.col));
+    p.push(it("✦",(g.name||"").split("· ").pop(),g.col));
+    p.push(it("⌁",g.phon||"—","#ffd08a"));
+    p.push(it("∿",Math.round(A.f0)+" hz","#39e6ef"));
+    p.push(it("◈",d.n,fc));
+  }else{
+    p.push(it("№",String(ci+1).padStart(3,"0")+" / 100",fc));
+    p.push(it("✦",c.n,"#f1f4f6"));
+    p.push(it("◈",(FAMS[c.fam]||FAMS.sp).n,fc));
+    p.push(it("▤",pat.t||"—","#ffb84d"));
+  }
+  return p.join('<span class="cb-sep">◆</span>');
 }
-var lbl=wrap.querySelector(".tllabels");
-wrap.insertBefore(row,lbl||null);
+function sync(){
+  var awake=(state==="playing")||AC.on;
+  band.classList.toggle("awake",awake);
+  band.classList.toggle("voice",AC.on);
+  var k=[awake?1:0,AC.on?1:0,AC.cur?AC.cur.t0:0,currentPatIdx,AC.voices].join("|");
+  if(k===last)return;
+  last=k;
+  var h=awake?build():"";
+  runA.innerHTML=h;runB.innerHTML=h;
+  w=awake?(runA.getBoundingClientRect().width||0):0;
+  if(w>0&&off>w)off%=w;
+}
+function tick(dt){
+  if(!((state==="playing")||AC.on)||!w)return;
+  off+=dt*(AC.on?70:48);
+  if(off>=w)off-=w;
+  track.style.transform="translate3d("+(-off).toFixed(2)+"px,0,0)";
+}
+window.tickerSync=sync;window.tickerTick=tick;window.tickerHTML=build;
 })();
 </script>
-<style>
-@media (orientation:landscape){
-.tllabels{display:none!important}
+  <style>#vticker,.cyberband{display:none!important}</style>
+<script>
+window.tickerSync=function(){};
+window.tickerTick=function(){};
+window.tickerHTML=function(){return "";};
+</script>
+  <style>
+.transport,.legend{display:none!important}
+.hint{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hint .hl{display:block;line-height:1.5}
+</style>
+<script>
+(function(){
+var h=document.querySelector(".hint");
+if(!h)return;
+var lines=[
+"· choose your 50-minute sound.wav with the button below",
+"· drag the ring to scrub without rebuilds",
+"· tape speed changes both tempo and pitch",
+"· press VOICE once and the choir sings non-stop along with the stream — press again to release it"
+];
+h.innerHTML=lines.map(function(l){return '<span class="hl">'+l+'</span>';}).join("");
+})();
+</script>
+  <style>
+.hint{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hint .hl{display:flex;align-items:baseline;line-height:1.5}
+.hint .hb{flex:none;width:10px}
+.hint .ht{flex:1;min-width:0}
+</style>
+<script>
+(function(){
+var h=document.querySelector(".hint");
+if(!h)return;
+var lines=[
+"choose your 50-minute sound.wav with the button below",
+"drag the ring to scrub without rebuilds",
+"tape speed changes both tempo and pitch",
+"press VOICE once and the choir sings non-stop along with the stream — press again to release it"
+];
+h.innerHTML=lines.map(function(l){
+return '<span class="hl"><span class="hb">·</span><span class="ht">'+l+"</span></span>";
+}).join("");
+})();
+</script>
+  <style>
+#hypno-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:1500px}
+#hypno-bg canvas{position:absolute;inset:0;width:100%;height:100%}
+#hypno-bg .mobius-wrap{position:absolute;top:50%;left:50%;width:600px;height:200px;margin-top:-100px;margin-left:-300px;transform-style:preserve-3d;animation:hmob 25s infinite linear;opacity:.6}
+#hypno-bg .mobius-ring{position:absolute;width:100%;height:100%;border:6px double #16a34a;border-radius:50%;box-shadow:0 0 30px #d97706,inset 0 0 30px #9333ea;transform:rotateX(70deg) rotateY(30deg)}
+@keyframes hmob{0%{transform:rotateX(20deg) rotateY(0deg) rotateZ(0deg)}100%{transform:rotateX(20deg) rotateY(360deg) rotateZ(360deg)}}
+</style>
+<script>
+(function(){
+if(document.getElementById("hypno-bg"))return;
+var w=document.createElement("div");w.id="hypno-bg";
+var cv=document.createElement("canvas");
+var mw=document.createElement("div");mw.className="mobius-wrap";
+var mr=document.createElement("div");mr.className="mobius-ring";
+mw.appendChild(mr);w.appendChild(cv);w.appendChild(mw);
+document.body.insertBefore(w,document.body.firstChild);
+var c=cv.getContext("2d"),W,H,t=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+addEventListener("resize",rs);rs();
+function draw(){
+ requestAnimationFrame(draw);
+ if(document.hidden)return;
+ t+=0.02;
+ c.fillStyle="rgba(5,5,15,0.08)";c.fillRect(0,0,W,H);
+ var md=Math.max(W,H);
+ c.save();c.translate(W/2,H/2);
+ for(var i=80;i>0;i--){var f=i/80,r=md*f*0.8;
+  c.strokeStyle="hsla("+((t*40+i*4)%360)+",90%,40%,0.15)";c.lineWidth=2;
+  c.beginPath();
+  for(var j=0;j<=8;j++){var a=j/8*Math.PI*2,wv=Math.sin(a*4+t+i*0.2)*40,rr=r+wv;
+   var x=Math.cos(a)*rr,y=Math.sin(a)*rr;j?c.lineTo(x,y):c.moveTo(x,y);}
+  c.closePath();c.rotate(0.02+Math.sin(t*0.1)*0.005);c.stroke();}
+ c.restore();
+ c.save();c.translate(W/2,H/2);
+ for(var k=0;k<55;k++){
+  c.strokeStyle="hsl("+((t*150+k*6)%360)+",100%,65%)";c.lineWidth=2.5;
+  var rad=(Math.sin(t*1.5+k*0.1)*90+140);
+  c.beginPath();c.ellipse(0,0,rad,rad*0.45,0,0,Math.PI*2);c.stroke();
+  c.rotate(0.05);}
+ c.restore();
+}
+draw();
+})();
+</script>
+  <style>
+/* ── glass: the Möbius breathes through the panels ──
+   tint keeps the small mono text legible; blur softens the swarm into fog.
+   degrades gracefully: no backdrop-filter support → tint alone still glows. */
+.panel{
+  background:rgba(9,11,14,.40);
+  box-shadow:0 16px 44px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.05) inset
+}
+footer .fbox{
+  background:rgba(13,15,18,.42)
+}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .panel{
+    -webkit-backdrop-filter:blur(16px) saturate(1.45);
+    backdrop-filter:blur(16px) saturate(1.45)
+  }
+  footer .fbox{
+    -webkit-backdrop-filter:blur(12px) saturate(1.3);
+    backdrop-filter:blur(12px) saturate(1.3)
+  }
 }
 </style>
 </html>
-</body>
