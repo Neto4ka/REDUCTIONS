@@ -56,7 +56,8 @@ body::before{display:none}
 ::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--breath),var(--magenta))}
 *{scrollbar-width:thin;scrollbar-color:var(--line2) #090b0d}
 .ac-cyan{--ac:#39e6ef;--acbg:rgba(57,230,239,.10);--acbg2:rgba(57,230,239,.22);--acbd:rgba(57,230,239,.55);--acgl:rgba(57,230,239,.20)}
-.ac-lime{--ac #ffee00;--acbg:rgba(185,245,106,.10);--acbg2:rgba(185,245,106,.22);--acbd:rgba(185,245,106,.55);--acgl:rgba(185,245,106,.20)}
+.ac-lime{--ac:#b9f56a;--acbg:rgba(185,245,106,.10);--acbg2:rgba(185,245,106,.22);--acbd:rgba(185,245,106,.55);--acgl:rgba(185,245,106,.20)}
+.ac-yellow{--ac:#ffd700;--acbg:rgba(255,215,0,.10);--acbg2:rgba(255,215,0,.22);--acbd:rgba(255,215,0,.55);--acgl:rgba(255,215,0,.20)}
 .ac-amber{--ac:#ffb84d;--acbg:rgba(255,184,77,.10);--acbg2:rgba(255,184,77,.22);--acbd:rgba(255,184,77,.55);--acgl:rgba(255,184,77,.20)}
 .ac-blue{--ac:#597cff;--acbg:rgba(89,124,255,.12);--acbg2:rgba(89,124,255,.24);--acbd:rgba(89,124,255,.60);--acgl:rgba(89,124,255,.22)}
 .ac-pink{--ac:#ff4d79;--acbg:rgba(255,77,121,.10);--acbg2:rgba(255,77,121,.22);--acbd:rgba(255,77,121,.55);--acgl:rgba(255,77,121,.20)}
@@ -253,12 +254,12 @@ pointer-events:none;white-space:nowrap;z-index:7;box-shadow:0 0 20px rgba(57,230
 .tabpane.on{display:block}
 #journal,#clist,#diag{height:min(46vh,420px);overflow-y:auto;padding-right:6px}
 #journal{display:flex;flex-direction:column;gap:8px;font-size:10px}
-.jentry{border-left:1px solid #333842;padding:3px 0 3px 8px;animation:fin .3s ease}
-.jentry .jt{color:#4d5560;font-size:9px}
-.jentry .jn{color:#d9dde1;font-weight:500;font-size:10px}
-.jentry .jd{color:#747c88;font-size:10px}
-.jentry .jh{color:#5f6873;font-size:9px;font-style:italic}
-#search{margin-bottom:9px;--ac:#b58aff;--acbd:rgba(181,138,255,.5)}
+  .jentry{border-left:1px solid #333842;padding:3px 0 3px 8px;animation:fin .3s ease}
+  .jentry .jt{color:#5f6873;font-size:9px}
+  .jentry .jn{color:#f1f4f6;font-weight:500;font-size:10px}
+  .jentry .jd{color:#8a93a3;font-size:10px}
+  .jentry .jh{color:#5f6873;font-size:9px;font-style:italic}
+  #search{margin-bottom:9px;--ac:#b58aff;--acbd:rgba(181,138,255,.5)}
 #clist{display:flex;flex-direction:column;gap:2px}
 .crow{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:7px;cursor:pointer;border:1px solid transparent;font:400 11px var(--mono);text-align:left;background:none;width:100%;min-height:36px;color:var(--ink);text-transform:none;letter-spacing:0;box-shadow:none}
 .crow:hover{background:#111419;box-shadow:none;filter:none;border-color:transparent;color:var(--ink)}
@@ -313,6 +314,8 @@ footer .fbox{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!im
 #acapBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
 #acapBtn.latched{animation:acpulse 1.6s ease-in-out infinite}
 @keyframes acpulse{50%{box-shadow:0 0 32px var(--acgl),inset 0 0 30px var(--acgl)}}
+#litBtn,#uniBtn{width:100%;min-height:30px;background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
+#litBtn.on,#uniBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
 #demoBtn.demo-on{
 background:var(--acbg2);
 border-color:var(--ac);
@@ -440,14 +443,17 @@ return r;
 <div class="ctl ac-magenta"><label>source ↔ effect <b id="vMix">100%</b></label><input type="range" id="mMix" min="0" max="1" step="0.01" value="1"></div>
 <div class="ctl ac-cyan"><label>tone · cutoff Hz <b id="vTone">18000</b></label><input type="range" id="mTone" min="200" max="18000" step="50" value="18000"></div>
 <div class="ctl ac-red"><label>drive <b id="vDrive">1.0</b></label><input type="range" id="mDrive" min="1" max="20" step="0.1" value="1"></div>
-<div class="ctl ac-blue"><label>space <b id="vSpace">0%</b></label><input type="range" id="mSpace" min="0" max="1" step="0.01" value="0"></div>
+<div class="ctl ac-yellow"><label>space <b id="vSpace">0%</b></label><input type="range" id="mSpace" min="0" max="1" step="0.01" value="0"></div>
 <div class="ctl ac-violet"><label>stereo width <b id="vWidth">1.0</b></label><input type="range" id="mWidth" min="0" max="2" step="0.02" value="1"></div>
 <div class="ctl ac-teal"><label>tape speed <b id="vRate">1.00×</b></label><input type="range" id="mRate" min="0.5" max="1.5" step="0.01" value="1"></div>
 <div class="ctl ac-amber"><label>density / quality</label><select id="mQual"><option value="auto">auto</option><option value="1">full</option><option value="0.6">medium</option><option value="0.35">economical</option></select></div>
-<div class="ctl ac-white"><label>voices <b id="vAcV">2</b></label><select id="mAcV"><option value="1">1 · solo</option><option value="2" selected>2 · duo</option><option value="3">3 · trio</option><option value="4">4 · choir</option></select></div>
+<div class="ctl ac-white"><label>voices <b id="vAcV">2</b></label><select id="mAcV"><option value="1">1 · solo</option><option value="2" selected>2 · duo</option><option value="3">3 · trio</option><option value="4">4 · choir</option><option value="5">5 · quintet</option><option value="6">6 · sextet</option></select></div>
 <div class="ctl ac-pink"><label>duck electronics <b id="vAcD">65%</b></label><input type="range" id="mAcD" min="0" max="1" step="0.01" value="0.65"></div>
-<div class="ctl ac-blue"><label>casting</label><select id="mAcP"><option value="auto">auto · score</option><option value="berberian">Berberian</option><option value="cage">Cage / baby</option><option value="galas">Galás</option><option value="bjork">Björk</option><option value="hiller">Hiller robot</option></select></div>
+<div class="ctl ac-blue"><label>casting</label><select id="mAcP"><option value="auto">auto · score</option><option value="berberian">Berberian</option><option value="labarbara">La Barbara</option><option value="cage">Cage / Aria</option><option value="galas">Galás</option><option value="bjork">Björk</option><option value="children">children</option><option value="creature">creature</option><option value="hiller">Hiller robot</option></select></div>
 <div class="ctl ac-breath"><label>breath <b id="vAcB">50%</b></label><input type="range" id="mAcB" min="0" max="1" step="0.01" value="0.5"></div>
+<div class="ctl ac-lime"><label>phrase length</label><select id="mAcPh"><option value="auto">auto · 30/50 s</option><option value="30">30 s</option><option value="50">50 s</option></select></div>
+<div class="ctl ac-pink"><label>litany · baudelaire</label><button id="litBtn" aria-pressed="false">litany off</button></div>
+<div class="ctl ac-magenta"><label>choir unison</label><button id="uniBtn" class="on" aria-pressed="true">unison on</button></div>
 </div>
 <div class="castline" id="castLine">
 <span class="cl-lab">voice cast</span>
@@ -499,8 +505,10 @@ return r;
 The ring buffer (the last ~4 s of live signal) serves the granulator, clouds, reverses, and loops. The effects live in two parallel buses that crossfade at every pattern boundary — there are no seams physically.
 </div>
 <div class="fbox f-breath">
-<b>Voice · reduction to voice.</b> A third bus carries a synthetic choir: glottal source → formant tract → breath, in the lineage of Berio/Berberian, Cage's <i>Aria</i> (color = style, black squares = mechanical voice), Galás, Björk's <i>Medúlla</i> and Hiller's computer speech.
-Press VOICE once — the choir runs non-stop for the whole score. One button, one casting select, three sliders: the persona is chosen by the <b>family</b> of the current block, so the voice becomes a commentary on the reduction rather than an overlay. The neon band under the ring is a live signal strip: persona, gesture, phonemes, dialect — nothing else.
+<b>Voice · reduction to voice.</b> The third bus is a lexicon-driven choir: <b>256 gesture recipes across 8 personas</b> — Berberian (Stripsody / Sequenza III), La Barbara (circular and ingressive singing, multiphonics, ululation, kulning), Cage (Aria's color-styles, five languages, black squares, Song Books), Galás (controlled Schrei, glossolalia), Björk (growl, fry onsets, Icelandic diction, Medúlla self-choirs), a straight-tone <b>children</b> choir, a <b>creature</b> dialect (cough, meow, purr, hiss) and Hiller's machine speech.
+Registers <code>modal / fry / loft / whistle / ingressive</code> are cached PeriodicWave tables; biphonation adds an f0/2 sub-oscillator and f0×1.5 intermodulation; waveshaper curves are cached; rolled-r is 27 Hz AM inserted once per voice; Icelandic ll = [tl]; articulation p/t/k, f/s/ð, n/m, r/l, h.
+The phrase composer builds <b>30 s or 50 s</b> arcs on the stream clock — auto is seeded, blocks 015 (Brody) and 054 (Kamin) force 50 s. Gestures are sub-units with breaths, pauses and rubato; the phrase is not rebuilt on 10 s pattern boundaries. Casting follows the family of the current block (8 dialects); manual casting locks one persona.
+Litany toggle: Baudelaire, «Les Litanies de Satan» (1857, public domain) as French phoneme syllables — monotone recitative escalating to Schrei, active only when the persona is Galás. Children scale formants ×1.35 and stay in loft. Choir gestures render <b>magenta #ff4fd8</b> against the white limiter, including the ring's inner voice arc. One 25 ms scheduler, 0.15 s lookahead, adaptive voice cap 6→4→3. Free software, CC0.
 </div>
 <div class="fbox">
 <b>Method.</b> Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
@@ -622,71 +630,266 @@ const C=[
 {n:"David Dunn",y:"b. 1953",fam:"vc",ps:[{t:"Interspecies dialogue",k:"r",d:"Transposition ×4 and echo-answer — a conversation with the non-human.",h:"Dunn: bioacoustics, attempts at dialogue with birds and insects.",fx:[["harm",{r:[4],g:.5}],["echo",{dt:.4,fb:.45,mix:.5}]]},{t:"Avian range",k:"i",d:"Transposition ×6 and chirp-grains — the stream in the avian register.",h:"His works explore how animals hear the world.",fx:[["harm",{r:[6],g:.45}],["grain",{mode:"rand",d:24,s:.025,g:.4}]]},{t:"Insects",k:"i",d:"40 Hz tremolo and high resonances — stridulation.",h:"Dunn recorded bark beetles and built interspecies interfaces.",fx:[["trem",{f:40,depth:.8}],["res",{f:[3200,4800,6400],q:40,g:.5}]]}]},
 {n:"Duke Ellington",y:"1899–1974",fam:"vc",ps:[{t:"Jungle growl",k:"r",d:"24 Hz tremolo and a bandpass wah — the growling brass of the Cotton Club.",h:"Jungle style (1920s): growl trumpets of Bubber Miley and Tricky Sam Nanton.",fx:[["trem",{f:24,depth:.6}],["filt",{type:"bandpass",f0:600,f1:1600,q:4}]]},{t:"Ellington effect",k:"i",d:"Mixing formant resonances — timbre as collective creation.",h:"Ellington effect: he wrote not for instruments but for specific people of the orchestra.",fx:[["res",{f:[350,700,1200,2100],q:10,g:.6}],["dry",{g:.4}]]},{t:"Take the A Train",k:"r",d:"Swing gate and harmonization — the orchestra's signature tune.",h:"«Take the 'A' Train» (1941, Strayhorn) — the theme of the Ellington orchestra.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.25}],["harm",{r:[1,1.26,1.5],g:.4}]]}]},
 {n:"Donald Erb",y:"1927–2008",fam:"vc",ps:[{t:"Trombone + tape",k:"r",d:"Sliding formant and ring modulation — brass and electronics.",h:"Erb: trombonist and composer, pioneer of live-electronics for brass.",fx:[["formant",{set:"brass",morph:"o",g:.6}],["ring",{f:440,depth:.4}]]},{t:"The Seventh Trumpet",k:"i",d:"Brass resonances and echo — a theatrical trumpet.",h:"«The Seventh Trumpet» (1969) — his brass-electronic theater.",fx:[["res",{f:[440,880,1320],q:20,g:.6}],["echo",{dt:.25,fb:.4,mix:.4}]]},{t:"Brass theater",k:"i",d:"Panoramic gestures and saturation — the instrument as character.",h:"His brass concertos with tape — the drama of soloist and electronics.",fx:[["pan",{f:.6,depth:.8}],["shaper",{kind:"soft",k:5,g:.55}]]}]},
-{n:"Morton Feldman",y:"1926–1987",fam:"qt",ps:[{t:"Silence and duration",k:"d",d:"−18 dB, long resonances — sound allowed to be itself.",h:"«Triadic Memories» (1981): 90 minutes of quiet, almost static music.",fx:[["dry",{g:.12}],["res",{f:"peaks",q:30,g:.2,ramp:1}]]},{t:"Rare events",k:"r",d:"Gate passes only a few attacks of the stream, long echo between them.",h:"Late Feldman: events as rare as stars in emptiness.",fx:[["gate",{pat:[2.5,.3,3,.4],floor:.04}],["echo",{dt:.6,fb:.6,mix:.5}]]},{t:"Let it be",k:"i",d:"Nearly dry sound, dark spectral tilt — non-intervention as method.",h:"Let sound be itself — his aesthetic of non-intervention.",fx:[["dry",{g:.35}],["filt",{type:"highshelf",f0:2000,f1:2000,gain:-8}]]}]},
-{n:"Lukas Foss",y:"1922–2009",fam:"cn",ps:[{t:"Baroque Variations: erasure",k:"d",d:"Progressive subtraction of the stream's own peaks — down to a ghost.",h:"«Baroque Variations» (1967): Bach, Handel, Scarlatti erased to semi-transparency.",fx:[["notch",{q0:2,q1:30,dry0:.9,dry1:.15}]]},{t:"Phorion",k:"r",d:"Ghost collage: debris of the recognizable in alien fabric.",h:"«Phorion» — part of «Baroque Variations», Bach as mirage.",fx:[["tape",{op:"shuffle",n:24,return:1}],["res",{f:"peaks",q:20,g:.3}]]},{t:"Improvisation ensemble",k:"i",d:"Free cloud and gate — collective improvisation of 1957.",h:"Foss founded the Improvisation Chamber Ensemble (1957) — rare for an academic.",fx:[["cloud",{n:6,cents:20,g:.45}],["gate",{pat:[.6,.3,1.2],floor:.2}]]}]},
-{n:"Kenneth Gaburo",y:"1926–1993",fam:"vc",ps:[{t:"Linguistics of sound",k:"r",d:"Phoneme-grains of 30 ms and formants — speech as musical matter.",h:"Gaburo: musical language, compositional linguistics.",fx:[["grain",{mode:"seq",d:30,s:.03,g:.7}],["formant",{set:"voice",morph:"e",g:.5}]]},{t:"Lemon Drops",k:"r",d:"Bell-drops and echo — early electronics.",h:"«Lemon Drops» (1965) — his electronic miniature.",fx:[["osc",{type:"sine",f:880,g:.25,env:"bell",dec:1.5}],["echo",{dt:.18,fb:.5,mix:.5}],["dry",{g:.3}]]},{t:"Antiphony III",k:"r",d:"Voice and tape in space — antiphony of live and electronic.",h:"«Antiphony III (Pearl-white moments)» (1962): voice and tape.",fx:[["space",{n:4,rot:.06}],["dry",{g:.5}],["grain",{mode:"rand",d:12,s:.06,g:.4}]]}]},
-{n:"George Gershwin",y:"1898–1937",fam:"pt",ps:[{t:"Rhapsody: glissando",k:"r",d:"Ascending glissando oscillator and harmonization — the famous clarinet climb.",h:"«Rhapsody in Blue» (1924): clarinet glissando, improvised at rehearsal.",fx:[["osc",{type:"triangle",f:220,glide:4,g:.2,env:"drone"}],["harm",{r:[1,1.5,2],g:.45}]]},{t:"Blue notes",k:"r",d:"Minor third and minor seventh against major — blues coloring.",h:"His language: blues notes inside European harmony.",fx:[["harm",{r:[1,1.189,1.782],g:.5}],["dry",{g:.35}]]},{t:"Swing",k:"r",d:"Swing gate over almost-dry sound.",h:"Gershwin joined jazz rhythm to concert form.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.3}],["dry",{g:.5}]]}]},
-{n:"Robert Graettinger",y:"1923–1957",fam:"pt",ps:[{t:"City of Glass",k:"r",d:"Dissonant cloud and brass saturation — a city of glass and brass.",h:"«City of Glass» (1951) for the Stan Kenton orchestra: an atonal jazz monument.",fx:[["cloud",{n:10,cents:50,g:.45}],["shaper",{kind:"soft",k:6,g:.5}],["res",{f:[466,622,932],q:15,g:.4}]]},{t:"Atonal brass",k:"i",d:"Brass resonances and percussive stabs.",h:"Graettinger: radical atonalism inside a big band.",fx:[["res",{f:[415,554,830],q:18,g:.6}],["gate",{pat:[.1,.7,.1,1.1],floor:.05}]]},{t:"This Modern World",k:"i",d:"Tempo strata — anxious density.",h:"«This Modern World» (1953): his second suite for Kenton.",fx:[["canon",{r:[1,1.12,.9],gran:1,g:.55,spread:.7}]]}]},
-{n:"Alois Hába",y:"1893–1973",fam:"pt",ps:[{t:"Quarter tones",k:"d",d:"Harmonization in quarter-tone ratios 2^(1/24), 2^(3/24), 2^(5/24).",h:"Hába: quarter-tone system, Prague 1920s, special instruments.",fx:[["harm",{r:[1.0293,1.0905,1.1548],g:.55}],["dry",{g:.3}]]},{t:"24-EDO grid",k:"r",d:"Resonators on a quarter-tone grid — a new harmonic landscape.",h:"His theory: 24 steps per octave, sixth-tone harmony.",fx:[["res",{f:[262,269,277,285,294,302],q:35,g:.6}]]},{t:"Matka",k:"i",d:"Grains and a quarter-tone layer — an opera in microtones.",h:"Quarter-tone opera «Matka» (1931).",fx:[["grain",{mode:"scan",d:18,s:.08,g:.5}],["harm",{r:[1.0293,1.0905],g:.4}]]}]},
-{n:"Lou Harrison",y:"1917–2003",fam:"pt",ps:[{t:"Gamelan",k:"r",d:"Metallic resonances in an approximation of slendro — a gamelan from the stream.",h:"Harrison built an American gamelan with William Colvig.",fx:[["res",{f:[300,345,405,450,510],q:50,g:.7}],["gate",{pat:[.4,.4,.8],floor:.1}]]},{t:"Just intonation",k:"d",d:"Harmonization in just ratios 9/8, 5/4, 3/2, 5/3.",h:"Just intonation — his harmonic faith.",fx:[["harm",{r:[1,1.125,1.25,1.5,1.667],g:.5}],["dry",{g:.3}]]},{t:"Prepared piano",k:"r",d:"Inharmonic resonators — legacy of working with Cage.",h:"Harrison and Cage: prepared piano, 1940s.",fx:[["res",{f:[200,283,420,740],q:40,g:.7}]]}]},
-{n:"Josef Matthias Hauer",y:"1883–1959",fam:"pt",ps:[{t:"44 tropes",k:"r",d:"Deterministic permutation of 44 fragments — his trope system.",h:"Hauer: 44 tropes of 12 tones, a system earlier than Schoenberg (1919).",fx:[["tape",{op:"shuffle",n:44,seed:44}]]},{t:"12-tone grid",k:"r",d:"Resonators on an equal 12-tone grid.",h:"His Zwölftonmusik: law and play.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.55}]]},{t:"Zwölftonspiel",k:"i",d:"Gate and row harmonization — playing by the law.",h:"Zwölftonspiele — his meditative 12-tone games.",fx:[["gate",{pat:[.5,.5,.5,1.5],floor:.2}],["harm",{r:[1,1.414],g:.35}]]}]},
-{n:"Jimi Hendrix",y:"1942–1970",fam:"vc",ps:[{t:"Fuzz + feedback",k:"r",d:"Asymmetric fuzz and self-exciting resonant peak.",h:"Fuzz Face and controlled feedback — his voice (1967–70).",fx:[["shaper",{kind:"fuzz",k:18,g:.6}],["res",{f:[1600],q:90,g:.5,ramp:1}]]},{t:"Univibe",k:"r",d:"Slow tremolo and panorama — four-stage phase vortex.",h:"Uni-Vibe (1968): «Machine Gun», Woodstock.",fx:[["trem",{f:1.8,depth:.6}],["pan",{f:.9,depth:.7}]]},{t:"Backwards guitar",k:"r",d:"Reverse tape and echo — a flipped solo.",h:"«Are You Experienced?» (1967): backward guitar solos.",fx:[["tape",{op:"reverse"}],["echo",{dt:.3,fb:.45,mix:.45}]]}]},
-{n:"Pierre Henry",y:"1927–2017",fam:"sp",ps:[{t:"Voile d'Orphée",k:"r",d:"Tearing grains and a filter sweep — Orpheus's veil tears.",h:"«Le Voile d'Orphée» (1953): Henry's first concrete drama.",fx:[["grain",{mode:"rand",d:26,s:.04,g:.7}],["filt",{type:"bandpass",f0:200,f1:3200,q:2}]]},{t:"Porte et soupir",k:"d",d:"Creak-stutters and breathing pauses — the door and the sigh.",h:"«Variations pour une porte et un soupir» (1963): a door hinge as soloist.",fx:[["tape",{op:"stutter",a:.3,b:.1}],["gate",{pat:[.8,1.2,.4,1.6],floor:.05}]]},{t:"Montage of causes",k:"r",d:"Collage of concrete debris — the source of the sound is hidden.",h:"Musique concrète: Schaeffer and Henry, Rue de l'Université studio.",fx:[["tape",{op:"shuffle",n:30}],["dry",{g:.25}]]}]},
-{n:"Hans Werner Henze",y:"1926–2012",fam:"vc",ps:[{t:"El Cimarrón",k:"r",d:"Dry storytelling voice and guitar gate — a fugitive slave's narrative.",h:"«El Cimarrón» (1970): recital for four performers, Montejo's story.",fx:[["dry",{g:.65}],["gate",{pat:[.2,.4,.2,.8],floor:.2}]]},{t:"Political gesture",k:"i",d:"Saturation and clicks — music as a position.",h:"Henze: a communist who moved to Italy; art as politics.",fx:[["shaper",{kind:"soft",k:6,g:.5}],["clicks",{n:4,t0:.4,t1:.7,f:1400,g:.3}]]},{t:"Night music",k:"i",d:"Dynamic waves and soft layers — late Henze's lyricism.",h:"His late scores: a politician turned lyricist.",fx:[["dyn",{curve:"swell"}],["harm",{r:[1,1.5],g:.35}]]}]},
-{n:"Mike Heron",y:"b. 1942",fam:"vc",ps:[{t:"A Very Cellular Song",k:"r",d:"Octave chant and a dry layer — a psychedelic folk hymn.",h:"Incredible String Band, «The Hangman's Beautiful Daughter» (1968).",fx:[["harm",{r:[.5,1,2],g:.5}],["dry",{g:.4}]]},{t:"Psychedelic folk",k:"i",d:"Slow phase and modal resonances.",h:"ISB: folk passed through psychedelia and ethnicity.",fx:[["phase",{drift:.006,spread:.6,g:.6}],["res",{f:[294,330,392,440],q:15,g:.4}]]},{t:"Log Cabin Home in the Sky",k:"i",d:"Choral cloud — polyphony of one voice.",h:"His multi-layered vocal arrangements in ISB.",fx:[["cloud",{n:8,cents:15,g:.5}]]}]},
-{n:"Lejaren Hiller",y:"1924–1994",fam:"ch",ps:[{t:"Illiac Suite",k:"d",d:"Stochastic permutation of fragments — the first computer score.",h:"«Illiac Suite» (1957), Hiller and Isaacson: ILLIAC I composes a string quartet.",fx:[["tape",{op:"shuffle",n:32,seed:1957}]]},{t:"Markov transitions",k:"r",d:"Grains run sequentially but with probabilistic jumps.",h:"Markov chains — his method of generating musical text.",fx:[["grain",{mode:"seq",d:22,s:.08,jump:.3,g:.7}]]},{t:"HPSCHD",k:"r",d:"Seven clouds and clicks — computer anarchy with Cage.",h:"«HPSCHD» (1969), Hiller and Cage: 7 harpsichords, 51 tapes, a mainframe.",fx:[["cloud",{n:7,cents:30,g:.4}],["clicks",{n:6,t0:.3,t1:.9,f:1700,g:.3}]]}]},
-{n:"Tim Hodgkinson",y:"b. 1949",fam:"tm",ps:[{t:"Henry Cow: angular riffs",k:"r",d:"Collage of angular debris and a gate — rock as chamber avant-garde.",h:"Henry Cow (1968–78): rock in opposition, compositional complexity.",fx:[["tape",{op:"shuffle",n:16}],["gate",{pat:[.2,.2,.3,.2,.5],floor:.15}]]},{t:"Polymeter 5 and 7",k:"i",d:"Gate 5+7 against clicks — two meters at once.",h:"His scores: polymeter as political form.",fx:[["gate",{pat:[.25,.25,.25,.25,.25,.35,.35],floor:.2}],["clicks",{n:2,t0:.5,t1:.5,f:900,g:.25}]]},{t:"Living in the Heart of the Beast",k:"i",d:"Reverse tape and saturation — fury of form.",h:"«In Praise of Learning» (1975): a 15-minute composition by Hodgkinson.",fx:[["tape",{op:"reverse"}],["shaper",{kind:"fuzz",k:9,g:.5}]]}]},
-{n:"Jerry Hunt",y:"1943–1993",fam:"ch",ps:[{t:"Haramand Plane",k:"r",d:"Irregular fast clicks and grains — ritual streaming.",h:"«Haramand Plane» (1970s): ritual performances with electronics.",fx:[["clicks",{n:8,t0:.08,t1:.5,f:2000,g:.4}],["grain",{mode:"rand",d:20,s:.03,g:.4}]]},{t:"Streaming",k:"r",d:"Dense jitter-granulate at 40 grains per second — formless stream.",h:"His streaming — music as continuous ritual flow.",fx:[["grain",{mode:"rand",d:40,s:.025,jit:.5,g:.7}]]},{t:"Breath of ritual",k:"i",d:"Near silence and tremolo — the performer's body in the sound.",h:"Hunt: Texan shaman of electronics, video, and gesture.",fx:[["silence",{g:.1}],["trem",{f:3,depth:.6}]]}]},
-{n:"Toshi Ichiyanagi",y:"1933–2022",fam:"qt",ps:[{t:"Sapporo",k:"r",d:"Long freeze and slow tremolo — sustained tones.",h:"«Sapporo» (1962): long tones with electronics.",fx:[["freeze",{s:.2,jit:.01,g:.7}],["trem",{f:.4,depth:.4}]]},{t:"Extended Voices",k:"r",d:"Formant choir and harmonic layers — extended voice.",h:"«Extended Voices» (1967): voices and electronics.",fx:[["formant",{set:"voice",morph:"u",g:.6}],["harm",{r:[1,2],g:.35}]]},{t:"Sustained tones",k:"i",d:"Drone oscillator and a quiet dry layer — time as material.",h:"His music: silence, duration, one sound.",fx:[["osc",{type:"sine",f:220,g:.2,env:"drone"}],["dry",{g:.3}]]}]},
-{n:"Charles Ives",y:"1874–1954",fam:"pt",ps:[{t:"Two chapels",k:"d",d:"Two layers in different tunings and tempos, hard-panned L/R — collision of marches.",h:"«Putnam's Camp» from «Three Places in New England»: two orchestras play different things at once.",fx:[["canon",{r:[1.03,.97],gran:0,g:.6,spread:1}],["harm",{r:[1,1.414],g:.35}]]},{t:"The Unanswered Question",k:"r",d:"Question-oscillator and cloud-answer — an eternal dialogue.",h:"«The Unanswered Question» (1908): trumpet asks, flutes do not answer.",fx:[["osc",{type:"triangle",f:440,g:.2,env:"bell",dec:2.5}],["cloud",{n:6,cents:25,g:.35}],["dry",{g:.3}]]},{t:"Central Park in the Dark",k:"i",d:"Nocturnal cloud and distant clicks — urban darkness.",h:"«Central Park in the Dark» (1906): night sounds of the city.",fx:[["cloud",{n:8,cents:20,g:.4}],["clicks",{n:3,t0:.8,t1:1.5,f:800,g:.2}]]}]},
-{n:"Mauricio Kagel",y:"1931–2008",fam:"cn",ps:[{t:"Match: duel",k:"r",d:"Panoramic L/R duel and a gate — two cellists compete.",h:"«Match» (1964): two cellists and a percussionist-referee.",fx:[["pan",{f:.8,depth:1}],["gate",{pat:[.3,.3,.6],floor:.15}]]},{t:"Absurdist montage",k:"i",d:"Collage and clicks — theater of the absurd in sound.",h:"Kagel: instrumental theater, humor as method.",fx:[["tape",{op:"shuffle",n:20}],["clicks",{n:5,t0:.3,t1:.7,f:1900,g:.3}]]},{t:"Gesture theater",k:"i",d:"Formant replies and stutters — sound as stage action.",h:"His mute instruments are prescribed gestures, not notes.",fx:[["formant",{set:"voice",morph:"o",g:.6}],["tape",{op:"stutter",a:.25,b:.1,g:.4}]]}]},
-{n:"Franz Kamin",y:"1941–2010",fam:"cn",ps:[{t:"Topology of time",k:"r",d:"Continuous tempo deformation — time as a topological space.",h:"Kamin: structures from topology, prosody, and general systems theory.",fx:[["phase",{drift:.03,spread:.6,g:.8}]]},{t:"Prosody",k:"r",d:"Syllable-grains and speech gate — prosodic segmentation.",h:"His oneiric forms: fictional languages and conceptual mythologies.",fx:[["grain",{mode:"seq",d:24,s:.05,g:.6}],["gate",{pat:[.3,.2,.5,.2,.4],floor:.15}]]},{t:"Echo to a friend",k:"i",d:"660 Hz bell and long echo — a motif connected to block 015 Brody.",h:"Kamin and Brody died together on April 11, 2010.",fx:[["osc",{type:"sine",f:660,g:.3,env:"bell",dec:4}],["echo",{dt:.5,fb:.6,mix:.6}],["dry",{g:.25}]]}]},
-{n:"William Kraft",y:"1923–2022",fam:"tm",ps:[{t:"Encounters",k:"r",d:"Percussive clicks in space — a meeting of percussion.",h:"«Encounters» (1970s): Kraft's percussion theater.",fx:[["clicks",{n:6,t0:.2,t1:.8,f:1200,g:.45}],["space",{n:4,rot:.1}]]},{t:"Percussion theater",k:"i",d:"Stream transients and panorama — attacks as characters.",h:"Kraft: percussionist of the Los Angeles Philharmonic, percussionist-composer.",fx:[["tape",{op:"transient",n:24,floor:.06}],["pan",{f:.7,depth:.8}]]},{t:"Rhythm mass",k:"i",d:"Dense gate and a cloud — rhythmic mass.",h:"His percussion ensembles: rhythm as architecture.",fx:[["gate",{pat:[.15,.15,.3,.15,.45],floor:.1}],["cloud",{n:6,cents:20,g:.35}]]}]},
-{n:"Johannes Kreidler",y:"b. 1980",fam:"cn",ps:[{t:"Fremdarbeit: outsourcing",k:"d",d:"Demonstratively cheap processing: 5-bit and decimation — labor outsourced.",h:"«Fremdarbeit» (2009): composition commissioned from a Chinese composer and an Indian programmer.",fx:[["tape",{op:"crush",bits:5,hold:8}],["dry",{g:.15}]]},{t:"Product placements",k:"r",d:"15 ms microsamples, 40 per second — tens of thousands of other people's sounds as a gesture.",h:"«product placements» (2008): 70,261 microsamples of other people's music.",fx:[["grain",{mode:"rand",d:40,s:.015,g:.75}]]},{t:"Charts Music",k:"r",d:"Oscillator pitch follows the stream's loudness — curve sonification.",h:"«Charts Music» (2009): stock charts sung through Auto-Tune.",fx:[["osc",{type:"sine",f:"rms",g:.25,env:"drone"}],["dry",{g:.3}]]}]},
-{n:"Helmut Lachenmann",y:"b. 1935",fam:"sp",ps:[{t:"Musique concrète instrumentale",k:"d",d:"Tonal is suppressed, attacks, rustles, breath of the stream remain.",h:"«Pression» (1969): sound equals the way it is produced, bow noise matters more than the note.",fx:[["tape",{op:"transient",n:30,floor:.04}],["filt",{type:"highpass",f0:1200,f1:1200}]]},{t:"Rustles",k:"r",d:"High grains and a highpass — the noise matter of the instrument.",h:"His instrumental concrete music: the body of the instrument as source.",fx:[["grain",{mode:"rand",d:28,s:.03,g:.6}],["filt",{type:"highpass",f0:2000,f1:2000}]]},{t:"Gran Torso",k:"r",d:"Transients and bow resonances — string quartet as noise theater.",h:"«Gran Torso» (1972): quartet No. 1, radical noise writing.",fx:[["tape",{op:"transient",n:20,floor:.05}],["res",{f:[1800,2700,3900],q:30,g:.4}]]}]},
-{n:"John Lennon",y:"1940–1980",fam:"ch",ps:[{t:"Revolution 9",k:"d",d:"Collage of loops and reverse — sonic chaos as composition.",h:"«Revolution 9» (1968): eight minutes of tape loops, «number nine».",fx:[["tape",{op:"shuffle",n:40}],["tape",{op:"reverse",g:.4}]]},{t:"Number nine",k:"r",d:"One loop repeats with panoramic drift — an obsessive phrase.",h:"The «number nine» voice from a Royal Schools of Music test record.",fx:[["tape",{op:"loop",n:16}],["pan",{f:.4,depth:.8}]]},{t:"Tomorrow Never Knows",k:"r",d:"Echo, phase, and resonances — the Revolver tape loops.",h:"«Tomorrow Never Knows» (1966): five tape loops spinning in the studio.",fx:[["echo",{dt:.28,fb:.55,mix:.5}],["phase",{drift:.008,spread:.7,g:.5}],["res",{f:[440,660],q:20,g:.3}]]}]},
-{n:"György Ligeti",y:"1923–2006",fam:"sp",ps:[{t:"Micropolyphony",k:"d",d:"48 copies detuned ±15 cents — a dense shimmering cloud.",h:"«Atmosphères» (1961): 87 voices, not one distinguishable line.",fx:[["cloud",{n:48,cents:15,delay:.04,g:.7}]]},{t:"Poème symphonique",k:"d",d:"24 metronomes in different tempos winding down one by one (out of 100 original).",h:"«Poème symphonique» (1962): 100 metronomes wound up and left to themselves.",fx:[["clicks",{n:24,t0:.25,t1:1.4,f:1600,g:.5,decay:1}]]},{t:"Lux Aeterna",k:"r",d:"16 slow voices and resonances — the light of eternity.",h:"«Lux Aeterna» (1966): 16 voices, canon without rhythm.",fx:[["cloud",{n:16,cents:10,g:.55}],["res",{f:"peaks",q:40,g:.3,ramp:1}]]}]},
-{n:"Annea Lockwood",y:"b. 1939",fam:"sc",ps:[{t:"World Rhythms",k:"r",d:"Quiet dry layer and gong-clicks — rivers and a gong.",h:"«World Rhythms» (1975): 10-channel tape, gong and river sounds.",fx:[["dry",{g:.45}],["clicks",{n:2,t0:1.5,t1:2.5,f:300,g:.4}],["osc",{type:"sine",f:98,g:.15,env:"bell",dec:5}]]},{t:"Danube",k:"r",d:"Water filter and stream-grains — a sound map of a river.",h:"«A Sound Map of the Danube» (2005): 86 places along the river.",fx:[["filt",{type:"bandpass",f0:300,f1:1800,q:2}],["grain",{mode:"seq",d:18,s:.06,g:.5}]]},{t:"Sound geography",k:"i",d:"Slow diffusion — the place sounds itself.",h:"Lockwood: listening as ecology, sound as place.",fx:[["space",{n:4,spread:.8,rot:.03}],["dry",{g:.5}]]}]},
-{n:"Alvin Lucier",y:"1931–2021",fam:"sp",ps:[{t:"I Am Sitting in a Room",k:"d",d:"Resonators on the stream's reference frequencies are excited one by one — the room amplifies itself.",h:"«I Am Sitting in a Room» (1969): room re-recorded over itself, resonances defeat speech.",fx:[["res",{f:"peaks",q:120,g:.85,ramp:1}],["dyn",{curve:"fade",to:.3}]]},{t:"Vespers",k:"d",d:"Echolocation clicks and echo — sound feels its way through space.",h:"«Vespers» (1961): performers with sondols orient by echo like bats.",fx:[["clicks",{n:3,t0:.5,t1:.9,f:2400,g:.5}],["echo",{dt:.12,fb:.5,mix:.6}],["dry",{g:.2}]]},{t:"Music on a Long Thin Wire",k:"r",d:"Drone and slow tremolo — the wire sings itself.",h:"«Music on a Long Thin Wire» (1977): an electromagnet excites a 20-meter wire.",fx:[["osc",{type:"sine",f:220,g:.25,env:"drone"}],["trem",{f:.3,depth:.5}],["dry",{g:.3}]]}]},
-{n:"Ivo Malec",y:"1925–2019",fam:"tm",ps:[{t:"Triola",k:"r",d:"Tape speed fluctuates — GRM time jumps.",h:"«Triola» (1978): tape and orchestra, playing with time.",fx:[["phase",{drift:.02,spread:.7,g:.7}],["filt",{type:"lowpass",f0:2500,f1:1200}]]},{t:"Zeitsprünge",k:"i",d:"Granular morph with sharp tempo jumps.",h:"His music: montage of time, jumps between states.",fx:[["grain",{mode:"scan",d:26,s:.06,g:.7}],["grain",{mode:"rand",d:10,s:.1,g:.4}]]},{t:"Spectral theater",k:"i",d:"Grains and formants — sound as a stage.",h:"Malec: Croatian-French master of musique concrète.",fx:[["grain",{mode:"scan",d:20,s:.08,g:.6}],["formant",{set:"voice",morph:"a",g:.4}]]}]},
-{n:"Toshiro Mayuzumi",y:"1929–1997",fam:"sp",ps:[{t:"Nirvana Symphony",k:"r",d:"Bon-shō bell resonances 1 : 2.4 : 4.1 : 6.8 — Buddhist tolling.",h:"«Nirvana Symphony» (1958): bon-shō bells as harmonic model.",fx:[["res",{f:[98,235,402,666],q:60,g:.8}],["dyn",{curve:"swell"}]]},{t:"Mandala",k:"r",d:"Freeze and drone — a sound mandala.",h:"«Mandala Symphony» (1960): Buddhist cosmology in sound.",fx:[["freeze",{s:.18,jit:.02,g:.6}],["osc",{type:"sine",f:110,g:.15,env:"drone"}]]},{t:"Bon-shō",k:"i",d:"A bell with long decay and echo — the strike and its shadow.",h:"Bon-shō: a Japanese temple bell that sounds for minutes.",fx:[["osc",{type:"sine",f:98,g:.35,env:"bell",dec:6}],["echo",{dt:.7,fb:.6,mix:.6}],["dry",{g:.2}]]}]},
-{n:"Olivier Messiaen",y:"1908–1992",fam:"pt",ps:[{t:"Mode 2: octatonic",k:"d",d:"Resonators and harmonization on the octatonic grid — a mode of limited transposition.",h:"«Technique de mon langage musical» (1944): seven modes of limited transposition.",fx:[["res",{f:[262,294,311,349,392,415,466,494],q:35,g:.6}],["harm",{r:[1,1.189,1.414],g:.35}]]},{t:"Non-retrogradable rhythms",k:"d",d:"Palindromic gate 3-5-7-5-3 — a rhythm readable in both directions.",h:"His non-retrogradable rhythms: palindromes as a theological symbol.",fx:[["gate",{pat:[.3,.5,.7,.5,.3,1],floor:.08}]]},{t:"Birds",k:"r",d:"Chirp-grains and high transposition — a bird catalog.",h:"«Catalogue d'oiseaux» (1958): 13 pieces, 77 bird species.",fx:[["grain",{mode:"rand",d:30,s:.02,g:.6}],["harm",{r:[3,4],g:.35}]]}]},
-{n:"Darius Milhaud",y:"1892–1974",fam:"pt",ps:[{t:"Polytonality",k:"d",d:"Two harmonic layers in a tritone relation — two keys at once.",h:"«Le Bœuf sur le toit» (1919), «Saudades do Brasil»: polytonality as a signature.",fx:[["harm",{r:[1,1.414],g:.55}],["dry",{g:.3}]]},{t:"Saudades do Brasil",k:"r",d:"Samba gate and harmonization — Brazilian memory.",h:"«Saudades do Brasil» (1920): 12 dances written after Brazil.",fx:[["gate",{pat:[.2,.2,.4,.2,.2,.4],floor:.2}],["harm",{r:[1,1.5],g:.4}]]},{t:"Tenderness",k:"i",d:"Dry sound and soft layers — a lyricist inside Les Six.",h:"Milhaud: lyricism and polyphony of keys, La Six.",fx:[["dry",{g:.6}],["harm",{r:[1,1.25],g:.3}]]}]},
-{n:"Minoru Miki",y:"1930–2011",fam:"tm",ps:[{t:"Marimba Spiritual",k:"r",d:"Wooden resonances and an accelerating gate — a marimba ritual.",h:"«Marimba Spiritual» (1984): marimba and percussion, a prayer for repose.",fx:[["res",{f:[220,660,1100],q:25,g:.6}],["gate",{pat:[.4,.4,.3,.3,.2,.2,.15,.15],floor:.1}]]},{t:"Ritual ostinato",k:"i",d:"Repeating gate and clicks — a growing ritual.",h:"His percussion pieces: ostinato as incantation.",fx:[["gate",{pat:[.25,.25,.5],floor:.1}],["clicks",{n:3,t0:.25,t1:.5,f:800,g:.35}]]},{t:"Wood and skin",k:"i",d:"Wooden resonances and transients — the instrument's material.",h:"Miki revived Japanese instruments in contemporary music.",fx:[["res",{f:[180,576,990],q:20,g:.55}],["tape",{op:"transient",n:16,floor:.08,g:.4}]]}]},
-{n:"Ilhan Mimaroglu",y:"1926–2012",fam:"sp",ps:[{t:"Songmy",k:"r",d:"Hard saturation and collage — political electronics.",h:"«Sing Me a Song of Songmy» (1971) with Freddie Hubbard: protest on tape.",fx:[["shaper",{kind:"fuzz",k:14,g:.55}],["tape",{op:"shuffle",n:24,g:.5}]]},{t:"Aggressive montage",k:"r",d:"Sharp splices and speed jumps — tape as a weapon.",h:"His montage: violence of form as a political statement.",fx:[["tape",{op:"shuffle",n:60}],["tape",{op:"speed",r:1.6,g:.4}]]},{t:"Political tape",k:"i",d:"Ring modulation and echo — a voice distorted by the system.",h:"Mimaroglu: Turkish-American pioneer of electronic music.",fx:[["ring",{f:660,depth:.7}],["echo",{dt:.2,fb:.5,mix:.5}]]}]},
-{n:"Charles Mingus",y:"1922–1979",fam:"vc",ps:[{t:"Pithecanthropus Erectus",k:"r",d:"Free canon and dynamic waves — collective improvisation.",h:"«Pithecanthropus Erectus» (1956): a suite of the rise and fall of man.",fx:[["canon",{r:[1,1.05,.95],gran:0,g:.55,spread:.7}],["dyn",{curve:"swell"}]]},{t:"The Clown",k:"i",d:"Swing gate and formant storytelling — jazz as theater.",h:"«The Clown» (1957): narrator and orchestra, tragicomedy.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.25}],["formant",{set:"voice",morph:"o",g:.5}]]},{t:"Double bass growl",k:"i",d:"Low resonances and tremolo — a growling bass.",h:"His bass: from tenderness to fury, always on the cutting edge.",fx:[["res",{f:[82,123,164],q:15,g:.6}],["trem",{f:7,depth:.4}]]}]},
-{n:"Joni Mitchell",y:"b. 1943",fam:"pt",ps:[{t:"Open tunings",k:"r",d:"Resonators of the open C-G-C-G-E chord — guitar in her tuning.",h:"Mitchell used about 50 open tunings; «Big Yellow Taxi» is open E.",fx:[["res",{f:[131,196,262,392,330],q:25,g:.65}],["dry",{g:.3}]]},{t:"Blue: vocal layers",k:"r",d:"Harmonic layers over the dry voice — her polyphony.",h:"«Blue» (1971): she overdubbed all the vocal parts herself.",fx:[["harm",{r:[1,1.5,2],g:.45}],["dry",{g:.5}]]},{t:"Dulcimer",k:"i",d:"String resonances and gate — Appalachian dulcimer.",h:"«All I Want» (Blue): a dulcimer bought in Arkansas.",fx:[["res",{f:[294,440,587,880],q:30,g:.6}],["gate",{pat:[.2,.2,.4],floor:.2}]]}]},
-{n:"Conlon Nancarrow",y:"1912–1997",fam:"tm",ps:[{t:"Tempo canon 17:18:19",k:"d",d:"Three granular voices in tempos 17:18:19 — pitch unchanged, only speed.",h:"Studies for player piano: tempo canons, impossible for hands.",fx:[["canon",{r:[1,1.0588,1.1176],gran:1,g:.65,spread:.9}]]},{t:"e : π",k:"d",d:"Two voices in the irrational ratio e/π ≈ 0.865 — a canon that never converges.",h:"Study No. 40: canon in the ratio e:π.",fx:[["canon",{r:[1,.8653],gran:1,g:.6,spread:.8}]]},{t:"Player piano roll",k:"r",d:"Perforated gate and clicks — a mechanical roll.",h:"Nancarrow punched rolls by hand in Mexico City, for decades.",fx:[["gate",{pat:[.1,.1,.2,.1,.1,.3],floor:.05}],["clicks",{n:4,t0:.1,t1:.3,f:2000,g:.3}]]}]},
-{n:"Luigi Nono",y:"1924–1990",fam:"qt",ps:[{t:"…sofferte onde serene…",k:"d",d:"Near silence and long echo — calm waves of memory.",h:"«…sofferte onde serene…» (1976): piano and tape, bells of Venice.",fx:[["dry",{g:.15}],["echo",{dt:.8,fb:.65,mix:.6}],["res",{f:"peaks",q:50,g:.2,ramp:1}]]},{t:"Silence of resistance",k:"r",d:"Rare events in near silence — silence as politics.",h:"Nono: a communist, silence as a form of resistance.",fx:[["silence",{g:.07}],["gate",{pat:[3,.4,4,.3],floor:.02}]]},{t:"La fabbrica illuminata",k:"r",d:"Factory transients and filter — the illuminated factory.",h:"«La fabbrica illuminata» (1964): workers' voices and factory noise.",fx:[["tape",{op:"transient",n:24,floor:.06}],["filt",{type:"bandpass",f0:400,f1:1600,q:1}]]}]},
-{n:"Maurice Ohana",y:"1913–1992",fam:"pt",ps:[{t:"Microtones",k:"r",d:"Quarter-tone layers and a formant melisma — the Andalusian root.",h:"Ohana: microtonality, Lorca, African rhythms.",fx:[["harm",{r:[1.0293,1.0905],g:.5}],["formant",{set:"voice",morph:"a",g:.4}]]},{t:"Lorca",k:"i",d:"Dark gate and resonances — lament for Lorca.",h:"«Llanto por Ignacio Sánchez Mejías» (1950) — his requiem for Lorca.",fx:[["gate",{pat:[.8,.4,1.2],floor:.1}],["res",{f:[147,220,294],q:20,g:.5}]]},{t:"African roots",k:"i",d:"Polyrhythmic clicks and gate.",h:"Ohana was born in Casablanca; Africa is his rhythmic homeland.",fx:[["clicks",{n:4,t0:.2,t1:.6,f:900,g:.35}],["gate",{pat:[.3,.3,.2],floor:.2}]]}]},
-{n:"Bernard Parmegiani",y:"1927–2013",fam:"sp",ps:[{t:"De Natura Sonorum",k:"d",d:"Dialectic of dry and granular — the natural against the formed.",h:"«De Natura Sonorum» (1975): 12 studies on the nature of sound.",fx:[["xf",{a:[["dry",{g:.8}]],b:[["grain",{mode:"rand",d:24,s:.05,g:.8}]]}]]},{t:"Violostries",k:"r",d:"Dry instrument and a ring shadow — violin and tape.",h:"«Violostries» (1964): violin and tape in dialogue.",fx:[["dry",{g:.55}],["ring",{f:440,depth:.5,g:.45}]]},{t:"Matter / form",k:"r",d:"Freeze morphs into granulation — matter takes form.",h:"GRM: sound as matter, montage as form.",fx:[["xf",{a:[["freeze",{s:.14,jit:.02,g:.7}]],b:[["grain",{mode:"scan",d:22,s:.07,g:.7}]]}]]}]},
-{n:"Harry Partch",y:"1901–1974",fam:"pt",ps:[{t:"43 steps",k:"d",d:"Harmonization in just ratios of his 43-step tuning.",h:"«Genesis of a Music» (1949): 43 tones per octave, own instruments.",fx:[["harm",{r:[1,1.0667,1.125,1.1667,1.25,1.333],g:.55}],["dry",{g:.25}]]},{t:"Cloud chambers",k:"r",d:"Glass resonances — his cloud chambers made of glass.",h:"Cloud-Chamber Bowls: glass jars tuned by him.",fx:[["res",{f:[523,1412,2667],q:70,g:.7}],["dyn",{curve:"swell"}]]},{t:"Bitter Music",k:"r",d:"Dry voice and speech gate — music of speech.",h:"«Bitter Music» (1930s): a hobo's diary, speech as melody.",fx:[["dry",{g:.6}],["gate",{pat:[.3,.2,.5,.2,.4],floor:.15}]]}]},
-{n:"Krzysztof Penderecki",y:"1933–2020",fam:"sp",ps:[{t:"Threnody: 52 strings",k:"d",d:"52 micro-copies with diverging glissandi from the spectral center.",h:"«Threnody to the Victims of Hiroshima» (1960): 52 strings, clusters and extended techniques.",fx:[["cloud",{n:52,cents:30,gliss:200,g:.7}]]},{t:"Cluster mass",k:"r",d:"Wide semitone cluster and saturation — a sound mass.",h:"His sonorism of the 1960s: sound as mass, not line.",fx:[["cloud",{n:24,cents:600,g:.55}],["shaper",{kind:"soft",k:5,g:.4}]]},{t:"Polymorphia",k:"r",d:"The cloud converges back — glissando toward the center.",h:"«Polymorphia» (1961): 48 strings, brain EEG became the score.",fx:[["cloud",{n:24,cents:300,gliss:-150,g:.6}]]}]},
-{n:"Steve Reich",y:"b. 1936",fam:"tm",ps:[{t:"Come Out: phase shift",k:"d",d:"A delayed copy of the stream runs ahead — 1% per second divergence.",h:"«Come Out» (1966): Harlem Six voice, two tapes drift out of phase.",fx:[["phase",{drift:.01,spread:.7,g:.75}]]},{t:"It's Gonna Rain",k:"d",d:"Faster phase drift and echo — process as music.",h:"«It's Gonna Rain» (1965): Brother Walter's sermon, phase canon.",fx:[["phase",{drift:.02,spread:.8,g:.7}],["echo",{dt:.25,fb:.4,mix:.35}]]},{t:"Pendulum Music",k:"r",d:"Feedback sweep and panorama — swinging microphones.",h:"«Pendulum Music» (1968): microphones swing over speakers, feedback whistle.",fx:[["res",{f:[1200],q:90,g:.5,ramp:1}],["pan",{f:.25,depth:1}],["osc",{type:"sine",f:1200,glide:1.8,g:.1,env:"drone"}]]}]},
-{n:"Silvestre Revueltas",y:"1899–1940",fam:"pt",ps:[{t:"Sensemayá",k:"r",d:"Ritual seven-beat ostinato gate and dark resonances — a snake incantation.",h:"«Sensemayá» (1938): a song to kill a snake, on a poem by Nicolás Guillén.",fx:[["gate",{pat:[.21,.21,.21,.21,.21,.21,.42],floor:.1}],["res",{f:[110,147,220],q:20,g:.5}]]},{t:"Snake chant",k:"i",d:"Minor-second harmonization and tremolo — a hypnotic chant.",h:"His melodics: Mexican archaism and modernism.",fx:[["harm",{r:[1,1.059],g:.5}],["trem",{f:5,depth:.4}]]},{t:"Ritual acceleration",k:"i",d:"Gate accelerates, clicks grow — ritual to frenzy.",h:"Revueltas: rhythm as collective trance.",fx:[["gate",{pat:[.5,.5,.4,.4,.3,.3,.2,.2],floor:.1}],["clicks",{n:3,t0:.3,t1:.6,f:700,g:.3}]]}]},
-{n:"Roger Reynolds",y:"b. 1934",fam:"sp",ps:[{t:"The Angel of Death",k:"r",d:"Morphing between domains and incidences — memory of a motif.",h:"«The Angel of Death» (2001): studied by IRCAM psychoacousticians and McAdams.",fx:[["xf",{a:[["dry",{g:.7}]],b:[["grain",{mode:"rand",d:20,s:.06,g:.7}]]}],["xf",{a:[["grain",{mode:"rand",d:20,s:.06,g:.5}]],b:[["dry",{g:.7}]],per:5}]]},{t:"Whispers Out of Time",k:"r",d:"Whisper-grains and echo — whispers outside time.",h:"«Whispers Out of Time» (1988), Pulitzer: strings and memory.",fx:[["grain",{mode:"rand",d:30,s:.025,g:.6}],["echo",{dt:.45,fb:.55,mix:.5}]]},{t:"Memory of a motif",k:"i",d:"Collage with returns — the motif is recognized through distortion.",h:"His studies of musical memory: recognition through transformations.",fx:[["tape",{op:"shuffle",n:18,return:1}],["dry",{g:.3}]]}]},
-{n:"Amadeo Roldán",y:"1900–1939",fam:"tm",ps:[{t:"Rítmicas V/VI",k:"d",d:"Stream transients and wooden clicks — pure percussion without pitch.",h:"«Rítmicas» V and VI (1930) — percussion only, earlier than Varèse's «Ionisation».",fx:[["tape",{op:"transient",n:24,floor:.05}],["clicks",{n:4,t0:.2,t1:.5,f:800,g:.4}]]},{t:"Afro-Cuban clave",k:"r",d:"Clave gate 3-2 — the key to Afro-Cuban rhythm.",h:"Roldán: Afro-Cuban rhythms in Cuban academic music.",fx:[["gate",{pat:[.3,.3,.4,.3,.3],floor:.1}]]},{t:"Percussion without pitch",k:"i",d:"Wooden and metallic resonances with gate.",h:"His percussion ensembles: rhythm and timbre instead of melody.",fx:[["res",{f:[200,520,1300,2600],q:20,g:.6}],["gate",{pat:[.25,.25,.5],floor:.1}]]}]},
-{n:"Frederic Rzewski",y:"1938–2021",fam:"tm",ps:[{t:"Coming Together",k:"d",d:"Additive accumulation of fragments: a, a+b, a+b+c… — the process of freedom.",h:"«Coming Together» (1971): an Attica prisoner's text, additive process.",fx:[["tape",{op:"additive",k:6}],["dyn",{curve:"swell"}]]},{t:"The People United",k:"r",d:"Loop-variations: the motif repeats with changes — 36 variations in miniature.",h:"«The People United Will Never Be Defeated!» (1975): 36 variations.",fx:[["tape",{op:"loop",n:10}],["harm",{r:[1,1.5],g:.3}]]},{t:"Attica",k:"i",d:"Dry voice and gate — speech as music.",h:"«Attica» (1972): political speech, sung and spoken.",fx:[["dry",{g:.65}],["gate",{pat:[.3,.2,.5,.2],floor:.15}]]}]},
-{n:"Erik Satie",y:"1866–1925",fam:"tm",ps:[{t:"Vexations: 840 repeats",k:"d",d:"840 micro-repeats of a motif in 10 s = 84 Hz: repetition becomes pitch.",h:"«Vexations» (1893): instruction to repeat 840 times. Greetings to Stockhausen's «…wie die Zeit vergeht…».",fx:[["tape",{op:"loop",n:840}]]},{t:"Musique d'ameublement",k:"d",d:"Quiet dry sound in a room echo — furniture music.",h:"«Musique d'ameublement» (1917): music not listened to.",fx:[["dry",{g:.25}],["echo",{dt:.35,fb:.5,mix:.5}],["filt",{type:"lowpass",f0:1800,f1:1800}]]},{t:"Relâche",k:"i",d:"Absurd loop and clicks — the entr'acte as a joke.",h:"«Relâche» (1924): a ballet with an entr'acte, cinema, and satire.",fx:[["tape",{op:"loop",n:6}],["clicks",{n:3,t0:.6,t1:1,f:1500,g:.3}]]}]},
-{n:"Giacinto Scelsi",y:"1905–1988",fam:"sp",ps:[{t:"One note",k:"d",d:"Resonator on the stream's reference frequency and ±2 cent beats — one note from inside.",h:"«Quattro pezzi su una nota sola» (1959): four pieces on one note.",fx:[["res",{f:"f0",q:150,g:.8}],["cloud",{n:4,cents:2,g:.4}]]},{t:"Inside the overtones",k:"r",d:"Resonators on overtones 1..5 slowly open.",h:"His method: sound as a living organism with an inner life.",fx:[["res",{f:"harm5",q:80,g:.7,ramp:1}],["dyn",{curve:"swell"}]]},{t:"Unfolding",k:"i",d:"Freeze and a dynamic wave — sound breathes.",h:"Scelsi: sound is not a point but a sphere.",fx:[["freeze",{s:.2,jit:.01,g:.6}],["dyn",{curve:"swell"}]]}]},
-{n:"Arnold Schoenberg",y:"1874–1951",fam:"pt",ps:[{t:"12-tone row",k:"d",d:"Resonators on the 12-tone grid and row permutation of fragments.",h:"The 12-tone method (1923): composition with 12 tones related only to each other.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.5}],["tape",{op:"shuffle",n:12,seed:12,g:.5}]]},{t:"Sprechstimme",k:"r",d:"Sliding formant and grains — speech between singing and speaking.",h:"«Pierrot lunaire» (1912): Sprechstimme marked with crosses on the notes.",fx:[["formant",{set:"voice",morph:"i",g:.6}],["grain",{mode:"seq",d:20,s:.06,g:.5}]]},{t:"Emancipation of dissonance",k:"i",d:"Dissonant cloud and harmonization — dissonance without resolution.",h:"Emancipation of dissonance: dissonance no longer requires resolution.",fx:[["cloud",{n:8,cents:40,g:.45}],["harm",{r:[1,1.414,1.059],g:.4}]]}]},
-{n:"Erwin Schulhoff",y:"1894–1942",fam:"qt",ps:[{t:"In futurum: score of rests",k:"d",d:"Near silence: the stream is muted down to the noise floor — sound that is almost not.",h:"«In futurum» (1919): the entire score is rests, 33 years before Cage's 4′33″.",fx:[["silence",{g:.05}]]},{t:"Jazz-dance",k:"r",d:"Swing gate and harmonization — 1920s jazz in academic fabric.",h:"His «5 Etudes de Jazz» (1926) and jazz movements of suites.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.25}],["harm",{r:[1,1.26,1.5],g:.4}]]},{t:"Dada collage",k:"i",d:"Collage and clicks — a Dadaist gesture.",h:"Schulhoff: Dadaist, friend of Hausmann, died in the Wülzburg concentration camp.",fx:[["tape",{op:"shuffle",n:22}],["clicks",{n:4,t0:.4,t1:.8,f:1700,g:.3}]]}]},
-{n:"Alexander Scriabin",y:"1872–1915",fam:"pt",ps:[{t:"Mystic chord",k:"d",d:"Resonators C–F#–B♭–E–A–D — his six-note sonority.",h:"«Prometheus» (1910): the mystic chord as harmonic foundation.",fx:[["res",{f:[262,370,466,330,440,294],q:50,g:.7}],["dyn",{curve:"swell"}]]},{t:"Light-music",k:"r",d:"Spectral tilt slowly brightens — color as harmony.",h:"Clavier à lumières: he saw the colors of keys.",fx:[["filt",{type:"highshelf",f0:800,f1:6000,gain:12}],["res",{f:[262,370,466],q:40,g:.4}]]},{t:"Vers la flamme",k:"r",d:"Dynamic wave and cloud — toward the flame.",h:"«Vers la flamme» (1914): growth from darkness to blinding light.",fx:[["dyn",{curve:"swell"}],["cloud",{n:8,cents:20,g:.4}],["filt",{type:"highshelf",f0:1500,f1:5000,gain:8}]]}]},
-{n:"Alice Shields",y:"b. 1943",fam:"vc",ps:[{t:"Apocalypse",k:"r",d:"Formant opera and granulation — electronic voice theater.",h:"«Apocalypse» (1990s): Shields's electronic opera.",fx:[["formant",{set:"voice",morph:"a",g:.65}],["grain",{mode:"scan",d:18,s:.08,g:.5}]]},{t:"Shaman",k:"i",d:"Ritual resonances and tremolo — a shamanic voice.",h:"Her «Shaman»: ritual and electronics.",fx:[["res",{f:[196,294,392],q:25,g:.6}],["trem",{f:6,depth:.5}]]},{t:"Columbia-Princeton",k:"i",d:"Ring modulation and tape montage — her school.",h:"Shields studied with Ussachevsky at the Columbia-Princeton Electronic Music Center.",fx:[["ring",{f:880,depth:.5}],["tape",{op:"shuffle",n:16,g:.5}]]}]},
-{n:"Roger Ruskin Spear",y:"b. 1943",fam:"cn",ps:[{t:"Robot saxophone",k:"r",d:"Mechanical stutter and saxophone formant — a robot plays a solo.",h:"Bonzo Dog Doo-Dah Band: his robot saxophonist on stage.",fx:[["tape",{op:"stutter",a:.2,b:.08}],["formant",{set:"sax",g:.6}]]},{t:"Trouser Press",k:"i",d:"Mechanical gate and saturation — a trouser press as an instrument.",h:"His trouser press — an absurd mechanical performance.",fx:[["gate",{pat:[.25,.25,.25,.25],floor:.1}],["shaper",{kind:"soft",k:5,g:.5}]]},{t:"Vaudeville",k:"i",d:"Panorama and absurd clicks — English vaudeville.",h:"Bonzo Dog Band: Dada, vaudeville, and rock.",fx:[["pan",{f:.7,depth:.9}],["clicks",{n:5,t0:.3,t1:.7,f:1800,g:.3}]]}]},
-{n:"Vivian Stanshall",y:"1943–1995",fam:"vc",ps:[{t:"Sir Henry at Rawlinson End",k:"r",d:"Formant characters and dry narration — radio drama.",h:"«Sir Henry at Rawlinson End» (1970s): a surrealist saga.",fx:[["formant",{set:"voice",morph:"o",g:.6}],["dry",{g:.5}]]},{t:"Radio drama",k:"i",d:"Collage and echo — radio play montage.",h:"His radio shows: voice as theater of the absurd.",fx:[["tape",{op:"shuffle",n:18}],["echo",{dt:.3,fb:.45,mix:.4}]]},{t:"Eccentricity",k:"i",d:"Bells and gate — English eccentricity.",h:"Stanshall: voice of the Bonzo Dog Band, poet and eccentric.",fx:[["osc",{type:"sine",f:1046,g:.2,env:"bell",dec:2}],["gate",{pat:[.4,.2,.8],floor:.2}]]}]},
-{n:"Steven Stapleton",y:"b. 1957",fam:"sp",ps:[{t:"Nurse With Wound",k:"r",d:"Surrealist collage and echo — a waking dream.",h:"«Homotopy to Marie» (1982): a surrealist drone collage.",fx:[["tape",{op:"shuffle",n:26}],["echo",{dt:.4,fb:.55,mix:.5}]]},{t:"Drone collage",k:"i",d:"Dark cloud and freeze — drone as a dream.",h:"Nurse With Wound: surrealism in sound, collage as method.",fx:[["cloud",{n:8,cents:25,g:.45}],["freeze",{s:.16,jit:.03,g:.5}]]},{t:"Vinyl ghost",k:"r",d:"Crushed tape and crackle-clicks — a ghost of vinyl.",h:"His collages: vinyl crackle as a texture of memory.",fx:[["tape",{op:"crush",bits:7,hold:4}],["clicks",{n:6,t0:.1,t1:.6,f:3000,g:.2}]]}]},
-{n:"Karlheinz Stockhausen",y:"1928–2007",fam:"sp",ps:[{t:"Mixtur: ring modulation",k:"d",d:"Ring-mod of the live stream with its own carrier — sum and difference frequencies.",h:"«Mixtur» (1964): orchestra, four ring modulators, sine tones.",fx:[["ring",{f:440,depth:.85}],["dry",{g:.15}]]},{t:"Kontakte: rotation",k:"d",d:"Ring modulation and spatial rotation — sound flies in a circle.",h:"«Kontakte» (1959–60): electronics, piano, percussion; rotation in four channels.",fx:[["ring",{f:660,depth:.6}],["pan",{f:.5,depth:1}],["echo",{dt:.15,fb:.4,mix:.3}]]},{t:"Mantra: two pianos",k:"r",d:"Two ring layers and resonances — a mantra of 13 sounds.",h:"«Mantra» (1970): two pianos with ring modulation, 13-sound formula.",fx:[["ring",{f:440,depth:.5,g:.6}],["ring",{f:660,depth:.4,g:.4}],["res",{f:[262,392],q:30,g:.3}]]}]},
-{n:"Sun Ra",y:"1914–1993",fam:"sc",ps:[{t:"Space Echo",k:"r",d:"Tape echo with wow and flutter and a spring resonance — cosmos.",h:"His Arkestra: tape echo, spring reverb, detuned keyboards.",fx:[["echo",{dt:.31,fb:.55,mix:.55,wow:1}],["res",{f:[800,1600,2400],q:15,g:.35}]]},{t:"Cosmic tuning",k:"r",d:"Detuned cloud and oscillator — keyboards gone into space.",h:"Sun Ra: «Space is the Place», detuned clavioline and solovox.",fx:[["cloud",{n:8,cents:40,g:.5}],["osc",{type:"sawtooth",f:220,glide:1.5,g:.12,env:"drone"}]]},{t:"Call of the horns",k:"i",d:"Brass resonances in space — a call from afar.",h:"His Arkestra: horns as signals between worlds.",fx:[["res",{f:[330,660,990],q:18,g:.55}],["space",{n:4,rot:.06}]]}]},
-{n:"Tōru Takemitsu",y:"1930–1996",fam:"qt",ps:[{t:"Ma: the space between",k:"d",d:"Rare resonant events in silence — ma, emptiness as form.",h:"His aesthetic of ma: the silence between sounds matters more than the sounds.",fx:[["gate",{pat:[2,.5,3,.4],floor:.03}],["res",{f:"peaks",q:40,g:.4,ramp:1}]]},{t:"Sky, Horse and Death",k:"r",d:"Concrete collage — sky, horse, death on tape.",h:"«Sky, Horse and Death» (1958): his first concrete piece.",fx:[["tape",{op:"shuffle",n:20}],["filt",{type:"lowpass",f0:2500,f1:800}]]},{t:"Garden",k:"i",d:"Garden echo and a quiet dry layer — sound as a garden.",h:"Takemitsu: garden as compositional model, «Water Ways».",fx:[["echo",{dt:.5,fb:.5,mix:.5}],["dry",{g:.45}],["space",{n:3,rot:.02}]]}]},
-{n:"tENTATIVELY, a cONVENIENCE",y:"b. 1957",fam:"cn",ps:[{t:"D.I.Y. circuit bending",k:"r",d:"Crushed tape and stutters — home-made electronics.",h:"Baltimore conceptualist: lo-fi, d.i.y., absurdity as method.",fx:[["tape",{op:"crush",bits:4,hold:10}],["tape",{op:"stutter",a:.3,b:.1,g:.5}]]},{t:"Self-interruption",k:"i",d:"Collage interrupted by silence — the work argues with itself.",h:"His performances: intentional glitches and self-destruction of form.",fx:[["tape",{op:"shuffle",n:16}],["gate",{pat:[.8,.6,.4,.8],floor:.02}]]},{t:"Low fidelity",k:"i",d:"Cassette crush and echo — fidelity of low precision.",h:"Lo-fi as an aesthetic position, not a deficiency.",fx:[["tape",{op:"crush",bits:6,hold:5}],["echo",{dt:.28,fb:.5,mix:.5}]]}]},
-{n:"Edgard Varèse",y:"1883–1965",fam:"sc",ps:[{t:"Poème électronique",k:"d",d:"Spatial sweeps and siren glissando — the Philips Pavilion.",h:"«Poème électronique» (1958): 425 loudspeakers of the Philips Pavilion, Brussels.",fx:[["space",{n:6,spread:1,rot:.2}],["osc",{type:"sine",f:400,glide:3,g:.15,env:"siren"}],["shaper",{kind:"soft",k:4,g:.4}]]},{t:"Déserts: blocks",k:"d",d:"Alternation of dry instrumental and electronic blocks.",h:"«Déserts» (1954): instrumental blocks and tape interpolations.",fx:[["alt",{a:[["dry",{g:.7}]],b:[["grain",{mode:"rand",d:22,s:.05,g:.7}],["ring",{f:880,depth:.5,g:.4}]],per:2.5}]]},{t:"Sirens",k:"r",d:"Siren glissandi and saturation — organized sound.",h:"«Ionisation» (1931) and «Amériques»: sirens as instruments.",fx:[["osc",{type:"sine",f:600,glide:2,g:.2,env:"siren"}],["osc",{type:"sine",f:800,glide:.5,g:.15,env:"siren"}],["dry",{g:.35}]]}]},
-{n:"Robin Williamson",y:"b. 1943",fam:"vc",ps:[{t:"Modal folk",k:"r",d:"Dorian resonances and drone harmonization — the Celtic root.",h:"Incredible String Band: Celtic folk, ethnicity, and psychedelia.",fx:[["res",{f:[294,330,349,392,440],q:15,g:.55}],["harm",{r:[1,1.5],g:.4}]]},{t:"Multi-instrumental",k:"i",d:"Different resonator banks with gate — one person, many instruments.",h:"Williamson: harp, guitar, flute, jaw harp — all himself.",fx:[["res",{f:[220,520,1100],q:20,g:.5}],["gate",{pat:[.4,.3,.5],floor:.2}],["res",{f:[880,1760],q:30,g:.3}]]},{t:"Drone tanpura",k:"i",d:"Drone oscillator and dry layer — the Indian root of ISB.",h:"ISB brought tanpura and raga into psychedelic folk.",fx:[["osc",{type:"sawtooth",f:147,g:.12,env:"drone"}],["dry",{g:.5}]]}]},
-{n:"Olly Wilson",y:"1937–2018",fam:"vc",ps:[{t:"Sometimes",k:"r",d:"Spiritual resonances and ring modulation — voice and tape.",h:"«Sometimes» (1976): tenor and tape, transformation of the spiritual «Sometimes I Feel Like a Motherless Child».",fx:[["res",{f:[220,262,330,392],q:20,g:.55}],["ring",{f:440,depth:.4,g:.4}],["dry",{g:.35}]]},{t:"Heterogeneous sound principle",k:"d",d:"Grains, clicks, and resonances at once — the heterogeneous sound ideal.",h:"His term (1983): African-American music as heterogeneity of timbres.",fx:[["grain",{mode:"rand",d:16,s:.04,g:.45}],["clicks",{n:3,t0:.3,t1:.6,f:1200,g:.3}],["res",{f:[330,660],q:15,g:.4}]]},{t:"Call-response",k:"r",d:"Dry call and echo-answer — antiphony.",h:"Call-and-response: structure of African-American musical speech.",fx:[["dry",{g:.6}],["echo",{dt:.35,fb:.5,mix:.55}]]}]},
-{n:"Trevor Wishart",y:"b. 1946",fam:"sp",ps:[{t:"Red Bird: voice → bird",k:"d",d:"Granular morph from speech grains to bird ones — sonic metamorphosis.",h:"«Red Bird» (1977): voice, birds, machines — a political allegory of transformations.",fx:[["xf",{a:[["grain",{mode:"seq",d:26,s:.04,g:.7}]],b:[["grain",{mode:"rand",d:34,s:.02,g:.7}],["harm",{r:[3],g:.3}]]}]]},{t:"Audible Design: taxonomy",k:"d",d:"Dry → freeze → granulation: three transformations from his book.",h:"«Audible Design» (1994) — a theory of sonic transformations, the methodological basis of this project.",fx:[["alt",{a:[["dry",{g:.7}]],b:[["freeze",{s:.14,jit:.02,g:.7}]],per:3.3}],["grain",{mode:"scan",d:16,s:.07,g:.4}]]},{t:"CDP spectrum",k:"r",d:"Freeze morphs into a resonator spectrum — his Composers Desktop Project.",h:"Wishart co-founded CDP (1986): spectral tools for everyone.",fx:[["xf",{a:[["freeze",{s:.18,jit:.015,g:.7}]],b:[["res",{f:"peaks",q:90,g:.7,ramp:1}]]}]]}]},
-{n:"Christian Wolff",y:"b. 1934",fam:"ch",ps:[{t:"Duo for Pianists: cues",k:"r",d:"Gate reacts to the previous event — a cybernetic score.",h:"«Duo for Pianists» (1957): the performer chooses by cue signals.",fx:[["gate",{pat:[.5,.3,.8,.2,.6],floor:.1}],["dry",{g:.5}]]},{t:"Burdocks",k:"r",d:"Free cloud and clicks — an anarchic ensemble.",h:"«Burdocks» (1971): for any number of performers, anarchist form.",fx:[["cloud",{n:6,cents:20,g:.45}],["clicks",{n:4,t0:.4,t1:.9,f:1400,g:.3}]]},{t:"Agreement",k:"i",d:"Free canon and a dry layer — coordination without a conductor.",h:"Wolff: music as social agreement among free people.",fx:[["canon",{r:[1,1.02,.98],gran:0,g:.5,spread:.6}],["dry",{g:.4}]]}]},
-{n:"Stefan Wolpe",y:"1902–1972",fam:"cn",ps:[{t:"Montage of contrasts",k:"r",d:"Sharp splices of opposing characters — dialectical montage.",h:"Wolpe: montage of contrasts, Brecht and Eisler in New York.",fx:[["tape",{op:"shuffle",n:14}],["gate",{pat:[.2,.8,.2,.8],floor:.1}]]},{t:"Battle Piece",k:"r",d:"Saturation and gate — a piano battle.",h:"«Battle Piece» (1943–47): fury of form, a political gesture.",fx:[["shaper",{kind:"fuzz",k:10,g:.55}],["gate",{pat:[.15,.15,.3,.15,.45],floor:.1}]]},{t:"Form IV: broken sequences",k:"i",d:"Grains tear the sequence apart — broken sequences.",h:"«Form IV: Broken Sequences» (1978): late, free form.",fx:[["grain",{mode:"seq",d:20,s:.06,jump:.4,g:.65}]]}]},
-{n:"Charles Wuorinen",y:"1938–2020",fam:"pt",ps:[{t:"Time's Encomium",k:"d",d:"Serial oscillator and ring modulation — the RCA Mark II.",h:"«Time's Encomium» (1969), Pulitzer: the RCA Mark II synthesizer, time as material.",fx:[["osc",{type:"square",f:220,glide:2,g:.12,env:"drone"}],["ring",{f:880,depth:.6}],["grain",{mode:"seq",d:14,s:.07,g:.4}]]},{t:"Fractal slicing",k:"r",d:"Self-similar splice: fragments of fragments — fractal form.",h:"Wuorinen: fractals and self-similarity in musical structure.",fx:[["tape",{op:"shuffle",n:32}],["tape",{op:"shuffle",n:8,g:.5}]]},{t:"12-tone grid + phase",k:"r",d:"12-tone grid resonators and phase drift.",h:"His serialism: 12 tones, strict organization of time.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.45}],["phase",{drift:.015,spread:.6,g:.5}]]}]}
+{n:"Morton Feldman",y:"1926–1987",fam:"qt",ps:[
+{t:"Silence and duration",k:"d",d:"−18 dB, long resonances — sound allowed to be itself.",h:"«Triadic Memories» (1981): 90 minutes of quiet, almost static music.",fx:[["dry",{g:.12}],["res",{f:"peaks",q:30,g:.2,ramp:1}]]},
+{t:"Rare events",k:"r",d:"Gate passes only a few attacks of the stream, long echo between them.",h:"Late Feldman: events as rare as stars in emptiness.",fx:[["gate",{pat:[2.5,.3,3,.4],floor:.04}],["echo",{dt:.6,fb:.6,mix:.5}]]},
+{t:"Let it be",k:"i",d:"Nearly dry sound, dark spectral tilt — non-intervention as method.",h:"Let sound be itself — his aesthetic of non-intervention.",fx:[["dry",{g:.35}],["filt",{type:"highshelf",f0:2000,f1:2000,gain:-8}]]}]},
+{n:"Lukas Foss",y:"1922–2009",fam:"cn",ps:[
+{t:"Baroque Variations: erasure",k:"d",d:"Progressive subtraction of the stream's own peaks — down to a ghost.",h:"«Baroque Variations» (1967): Bach, Handel, Scarlatti erased to semi-transparency.",fx:[["notch",{q0:2,q1:30,dry0:.9,dry1:.15}]]},
+{t:"Phorion",k:"r",d:"Ghost collage: debris of the recognizable in alien fabric.",h:"«Phorion» — part of «Baroque Variations», Bach as mirage.",fx:[["tape",{op:"shuffle",n:24,return:1}],["res",{f:"peaks",q:20,g:.3}]]},
+{t:"Improvisation ensemble",k:"i",d:"Free cloud and gate — collective improvisation of 1957.",h:"Foss founded the Improvisation Chamber Ensemble (1957) — rare for an academic.",fx:[["cloud",{n:6,cents:20,g:.45}],["gate",{pat:[.6,.3,1.2],floor:.2}]]}]},
+{n:"Kenneth Gaburo",y:"1926–1993",fam:"vc",ps:[
+{t:"Linguistics of sound",k:"r",d:"Phoneme-grains of 30 ms and formants — speech as musical matter.",h:"Gaburo: musical language, compositional linguistics.",fx:[["grain",{mode:"seq",d:30,s:.03,g:.7}],["formant",{set:"voice",morph:"e",g:.5}]]},
+{t:"Lemon Drops",k:"r",d:"Bell-drops and echo — early electronics.",h:"«Lemon Drops» (1965) — his electronic miniature.",fx:[["osc",{type:"sine",f:880,g:.25,env:"bell",dec:1.5}],["echo",{dt:.18,fb:.5,mix:.5}],["dry",{g:.3}]]},
+{t:"Antiphony III",k:"r",d:"Voice and tape in space — antiphony of live and electronic.",h:"«Antiphony III (Pearl-white moments)» (1962): voice and tape.",fx:[["space",{n:4,rot:.06}],["dry",{g:.5}],["grain",{mode:"rand",d:12,s:.06,g:.4}]]}]},
+{n:"George Gershwin",y:"1898–1937",fam:"pt",ps:[
+{t:"Rhapsody: glissando",k:"r",d:"Ascending glissando oscillator and harmonization — the famous clarinet climb.",h:"«Rhapsody in Blue» (1924): clarinet glissando, improvised at rehearsal.",fx:[["osc",{type:"triangle",f:220,glide:4,g:.2,env:"drone"}],["harm",{r:[1,1.5,2],g:.45}]]},
+{t:"Blue notes",k:"r",d:"Minor third and minor seventh against major — blues coloring.",h:"His language: blues notes inside European harmony.",fx:[["harm",{r:[1,1.189,1.782],g:.5}],["dry",{g:.35}]]},
+{t:"Swing",k:"r",d:"Swing gate over almost-dry sound.",h:"Gershwin joined jazz rhythm to concert form.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.3}],["dry",{g:.5}]]}]},
+{n:"Robert Graettinger",y:"1923–1957",fam:"pt",ps:[
+{t:"City of Glass",k:"r",d:"Dissonant cloud and brass saturation — a city of glass and brass.",h:"«City of Glass» (1951) for the Stan Kenton orchestra: an atonal jazz monument.",fx:[["cloud",{n:10,cents:50,g:.45}],["shaper",{kind:"soft",k:6,g:.5}],["res",{f:[466,622,932],q:15,g:.4}]]},
+{t:"Atonal brass",k:"i",d:"Brass resonances and percussive stabs.",h:"Graettinger: radical atonalism inside a big band.",fx:[["res",{f:[415,554,830],q:18,g:.6}],["gate",{pat:[.1,.7,.1,1.1],floor:.05}]]},
+{t:"This Modern World",k:"i",d:"Tempo strata — anxious density.",h:"«This Modern World» (1953): his second suite for Kenton.",fx:[["canon",{r:[1,1.12,.9],gran:1,g:.55,spread:.7}]]}]},
+{n:"Alois Hába",y:"1893–1973",fam:"pt",ps:[
+{t:"Quarter tones",k:"d",d:"Harmonization in quarter-tone ratios 2^(1/24), 2^(3/24), 2^(5/24).",h:"Hába: quarter-tone system, Prague 1920s, special instruments.",fx:[["harm",{r:[1.0293,1.0905,1.1548],g:.55}],["dry",{g:.3}]]},
+{t:"24-EDO grid",k:"r",d:"Resonators on a quarter-tone grid — a new harmonic landscape.",h:"His theory: 24 steps per octave, sixth-tone harmony.",fx:[["res",{f:[262,269,277,285,294,302],q:35,g:.6}]]},
+{t:"Matka",k:"i",d:"Grains and a quarter-tone layer — an opera in microtones.",h:"Quarter-tone opera «Matka» (1931).",fx:[["grain",{mode:"scan",d:18,s:.08,g:.5}],["harm",{r:[1.0293,1.0905],g:.4}]]}]},
+{n:"Lou Harrison",y:"1917–2003",fam:"pt",ps:[
+{t:"Gamelan",k:"r",d:"Metallic resonances in an approximation of slendro — a gamelan from the stream.",h:"Harrison built an American gamelan with William Colvig.",fx:[["res",{f:[300,345,405,450,510],q:50,g:.7}],["gate",{pat:[.4,.4,.8],floor:.1}]]},
+{t:"Just intonation",k:"d",d:"Harmonization in just ratios 9/8, 5/4, 3/2, 5/3.",h:"Just intonation — his harmonic faith.",fx:[["harm",{r:[1,1.125,1.25,1.5,1.667],g:.5}],["dry",{g:.3}]]},
+{t:"Prepared piano",k:"r",d:"Inharmonic resonators — legacy of working with Cage.",h:"Harrison and Cage: prepared piano, 1940s.",fx:[["res",{f:[200,283,420,740],q:40,g:.7}]]}]},
+{n:"Josef Matthias Hauer",y:"1883–1959",fam:"pt",ps:[
+{t:"44 tropes",k:"r",d:"Deterministic permutation of 44 fragments — his trope system.",h:"Hauer: 44 tropes of 12 tones, a system earlier than Schoenberg (1919).",fx:[["tape",{op:"shuffle",n:44,seed:44}]]},
+{t:"12-tone grid",k:"r",d:"Resonators on an equal 12-tone grid.",h:"His Zwölftonmusik: law and play.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.55}]]},
+{t:"Zwölftonspiel",k:"i",d:"Gate and row harmonization — playing by the law.",h:"Zwölftonspiele — his meditative 12-tone games.",fx:[["gate",{pat:[.5,.5,.5,1.5],floor:.2}],["harm",{r:[1,1.414],g:.35}]]}]},
+{n:"Jimi Hendrix",y:"1942–1970",fam:"vc",ps:[
+{t:"Fuzz + feedback",k:"r",d:"Asymmetric fuzz and self-exciting resonant peak.",h:"Fuzz Face and controlled feedback — his voice (1967–70).",fx:[["shaper",{kind:"fuzz",k:18,g:.6}],["res",{f:[1600],q:90,g:.5,ramp:1}]]},
+{t:"Univibe",k:"r",d:"Slow tremolo and panorama — four-stage phase vortex.",h:"Uni-Vibe (1968): «Machine Gun», Woodstock.",fx:[["trem",{f:1.8,depth:.6}],["pan",{f:.9,depth:.7}]]},
+{t:"Backwards guitar",k:"r",d:"Reverse tape and echo — a flipped solo.",h:"«Are You Experienced?» (1967): backward guitar solos.",fx:[["tape",{op:"reverse"}],["echo",{dt:.3,fb:.45,mix:.45}]]}]},
+{n:"Pierre Henry",y:"1927–2017",fam:"sp",ps:[
+{t:"Voile d'Orphée",k:"r",d:"Tearing grains and a filter sweep — Orpheus's veil tears.",h:"«Le Voile d'Orphée» (1953): Henry's first concrete drama.",fx:[["grain",{mode:"rand",d:26,s:.04,g:.7}],["filt",{type:"bandpass",f0:200,f1:3200,q:2}]]},
+{t:"Porte et soupir",k:"d",d:"Creak-stutters and breathing pauses — the door and the sigh.",h:"«Variations pour une porte et un soupir» (1963): a door hinge as soloist.",fx:[["tape",{op:"stutter",a:.3,b:.1}],["gate",{pat:[.8,1.2,.4,1.6],floor:.05}]]},
+{t:"Montage of causes",k:"r",d:"Collage of concrete debris — the source of the sound is hidden.",h:"Musique concrète: Schaeffer and Henry, Rue de l'Université studio.",fx:[["tape",{op:"shuffle",n:30}],["dry",{g:.25}]]}]},
+{n:"Hans Werner Henze",y:"1926–2012",fam:"vc",ps:[
+{t:"El Cimarrón",k:"r",d:"Dry storytelling voice and guitar gate — a fugitive slave's narrative.",h:"«El Cimarrón» (1970): recital for four performers, Montejo's story.",fx:[["dry",{g:.65}],["gate",{pat:[.2,.4,.2,.8],floor:.2}]]},
+{t:"Political gesture",k:"i",d:"Saturation and clicks — music as a position.",h:"Henze: a communist who moved to Italy; art as politics.",fx:[["shaper",{kind:"soft",k:6,g:.5}],["clicks",{n:4,t0:.4,t1:.7,f:1400,g:.3}]]},
+{t:"Night music",k:"i",d:"Dynamic waves and soft layers — late Henze's lyricism.",h:"His late scores: a politician turned lyricist.",fx:[["dyn",{curve:"swell"}],["harm",{r:[1,1.5],g:.35}]]}]},
+{n:"Mike Heron",y:"b. 1942",fam:"vc",ps:[
+{t:"A Very Cellular Song",k:"r",d:"Octave chant and a dry layer — a psychedelic folk hymn.",h:"Incredible String Band, «The Hangman's Beautiful Daughter» (1968).",fx:[["harm",{r:[.5,1,2],g:.5}],["dry",{g:.4}]]},
+{t:"Psychedelic folk",k:"i",d:"Slow phase and modal resonances.",h:"ISB: folk passed through psychedelia and ethnicity.",fx:[["phase",{drift:.006,spread:.6,g:.6}],["res",{f:[294,330,392,440],q:15,g:.4}]]},
+{t:"Log Cabin Home in the Sky",k:"i",d:"Choral cloud — polyphony of one voice.",h:"His multi-layered vocal arrangements in ISB.",fx:[["cloud",{n:8,cents:15,g:.5}]]}]},
+{n:"Lejaren Hiller",y:"1924–1994",fam:"ch",ps:[
+{t:"Illiac Suite",k:"d",d:"Stochastic permutation of fragments — the first computer score.",h:"«Illiac Suite» (1957), Hiller and Isaacson: ILLIAC I composes a string quartet.",fx:[["tape",{op:"shuffle",n:32,seed:1957}]]},
+{t:"Markov transitions",k:"r",d:"Grains run sequentially but with probabilistic jumps.",h:"Markov chains — his method of generating musical text.",fx:[["grain",{mode:"seq",d:22,s:.08,jump:.3,g:.7}]]},
+{t:"HPSCHD",k:"r",d:"Seven clouds and clicks — computer anarchy with Cage.",h:"«HPSCHD» (1969), Hiller and Cage: 7 harpsichords, 51 tapes, a mainframe.",fx:[["cloud",{n:7,cents:30,g:.4}],["clicks",{n:6,t0:.3,t1:.9,f:1700,g:.3}]]}]},
+{n:"Tim Hodgkinson",y:"b. 1949",fam:"tm",ps:[
+{t:"Henry Cow: angular riffs",k:"r",d:"Collage of angular debris and a gate — rock as chamber avant-garde.",h:"Henry Cow (1968–78): rock in opposition, compositional complexity.",fx:[["tape",{op:"shuffle",n:16}],["gate",{pat:[.2,.2,.3,.2,.5],floor:.15}]]},
+{t:"Polymeter 5 and 7",k:"i",d:"Gate 5+7 against clicks — two meters at once.",h:"His scores: polymeter as political form.",fx:[["gate",{pat:[.25,.25,.25,.25,.25,.35,.35],floor:.2}],["clicks",{n:2,t0:.5,t1:.5,f:900,g:.25}]]},
+{t:"Living in the Heart of the Beast",k:"i",d:"Reverse tape and saturation — fury of form.",h:"«In Praise of Learning» (1975): a 15-minute composition by Hodgkinson.",fx:[["tape",{op:"reverse"}],["shaper",{kind:"fuzz",k:9,g:.5}]]}]},
+{n:"Jerry Hunt",y:"1943–1993",fam:"ch",ps:[
+{t:"Haramand Plane",k:"r",d:"Irregular fast clicks and grains — ritual streaming.",h:"«Haramand Plane» (1970s): ritual performances with electronics.",fx:[["clicks",{n:8,t0:.08,t1:.5,f:2000,g:.4}],["grain",{mode:"rand",d:20,s:.03,g:.4}]]},
+{t:"Streaming",k:"r",d:"Dense jitter-granulate at 40 grains per second — formless stream.",h:"His streaming — music as continuous ritual flow.",fx:[["grain",{mode:"rand",d:40,s:.025,jit:.5,g:.7}]]},
+{t:"Breath of ritual",k:"i",d:"Near silence and tremolo — the performer's body in the sound.",h:"Hunt: Texan shaman of electronics, video, and gesture.",fx:[["silence",{g:.1}],["trem",{f:3,depth:.6}]]}]},
+{n:"Toshi Ichiyanagi",y:"1933–2022",fam:"qt",ps:[
+{t:"Sapporo",k:"r",d:"Long freeze and slow tremolo — sustained tones.",h:"«Sapporo» (1962): long tones with electronics.",fx:[["freeze",{s:.2,jit:.01,g:.7}],["trem",{f:.4,depth:.4}]]},
+{t:"Extended Voices",k:"r",d:"Formant choir and harmonic layers — extended voice.",h:"«Extended Voices» (1967): voices and electronics.",fx:[["formant",{set:"voice",morph:"u",g:.6}],["harm",{r:[1,2],g:.35}]]},
+{t:"Sustained tones",k:"i",d:"Drone oscillator and a quiet dry layer — time as material.",h:"His music: silence, duration, one sound.",fx:[["osc",{type:"sine",f:220,g:.2,env:"drone"}],["dry",{g:.3}]]}]},
+{n:"Charles Ives",y:"1874–1954",fam:"pt",ps:[
+{t:"Two chapels",k:"d",d:"Two layers in different tunings and tempos, hard-panned L/R — collision of marches.",h:"«Putnam's Camp» from «Three Places in New England»: two orchestras play different things at once.",fx:[["canon",{r:[1.03,.97],gran:0,g:.6,spread:1}],["harm",{r:[1,1.414],g:.35}]]},
+{t:"The Unanswered Question",k:"r",d:"Question-oscillator and cloud-answer — an eternal dialogue.",h:"«The Unanswered Question» (1908): trumpet asks, flutes do not answer.",fx:[["osc",{type:"triangle",f:440,g:.2,env:"bell",dec:2.5}],["cloud",{n:6,cents:25,g:.35}],["dry",{g:.3}]]},
+{t:"Central Park in the Dark",k:"i",d:"Nocturnal cloud and distant clicks — urban darkness.",h:"«Central Park in the Dark» (1906): night sounds of the city.",fx:[["cloud",{n:8,cents:20,g:.4}],["clicks",{n:3,t0:.8,t1:1.5,f:800,g:.2}]]}]},
+{n:"Mauricio Kagel",y:"1931–2008",fam:"cn",ps:[
+{t:"Match: duel",k:"r",d:"Panoramic L/R duel and a gate — two cellists compete.",h:"«Match» (1964): two cellists and a percussionist-referee.",fx:[["pan",{f:.8,depth:1}],["gate",{pat:[.3,.3,.6],floor:.15}]]},
+{t:"Absurdist montage",k:"i",d:"Collage and clicks — theater of the absurd in sound.",h:"Kagel: instrumental theater, humor as method.",fx:[["tape",{op:"shuffle",n:20}],["clicks",{n:5,t0:.3,t1:.7,f:1900,g:.3}]]},
+{t:"Gesture theater",k:"i",d:"Formant replies and stutters — sound as stage action.",h:"His mute instruments are prescribed gestures, not notes.",fx:[["formant",{set:"voice",morph:"o",g:.6}],["tape",{op:"stutter",a:.25,b:.1,g:.4}]]}]},
+{n:"Franz Kamin",y:"1941–2010",fam:"cn",ps:[
+{t:"Topology of time",k:"r",d:"Continuous tempo deformation — time as a topological space.",h:"Kamin: structures from topology, prosody, and general systems theory.",fx:[["phase",{drift:.03,spread:.6,g:.8}]]},
+{t:"Prosody",k:"r",d:"Syllable-grains and speech gate — prosodic segmentation.",h:"His oneiric forms: fictional languages and conceptual mythologies.",fx:[["grain",{mode:"seq",d:24,s:.05,g:.6}],["gate",{pat:[.3,.2,.5,.2,.4],floor:.15}]]},
+{t:"Echo to a friend",k:"i",d:"660 Hz bell and long echo — a motif connected to block 015 Brody.",h:"Kamin and Brody died together on April 11, 2010.",fx:[["osc",{type:"sine",f:660,g:.3,env:"bell",dec:4}],["echo",{dt:.5,fb:.6,mix:.6}],["dry",{g:.25}]]}]},
+{n:"William Kraft",y:"1923–2022",fam:"tm",ps:[
+{t:"Encounters",k:"r",d:"Percussive clicks in space — a meeting of percussion.",h:"«Encounters» (1970s): Kraft's percussion theater.",fx:[["clicks",{n:6,t0:.2,t1:.8,f:1200,g:.45}],["space",{n:4,rot:.1}]]},
+{t:"Percussion theater",k:"i",d:"Stream transients and panorama — attacks as characters.",h:"Kraft: percussionist of the Los Angeles Philharmonic, percussionist-composer.",fx:[["tape",{op:"transient",n:24,floor:.06}],["pan",{f:.7,depth:.8}]]},
+{t:"Rhythm mass",k:"i",d:"Dense gate and a cloud — rhythmic mass.",h:"His percussion ensembles: rhythm as architecture.",fx:[["gate",{pat:[.15,.15,.3,.15,.45],floor:.1}],["cloud",{n:6,cents:20,g:.35}]]}]},
+{n:"Johannes Kreidler",y:"b. 1980",fam:"cn",ps:[
+{t:"Fremdarbeit: outsourcing",k:"d",d:"Demonstratively cheap processing: 5-bit and decimation — labor outsourced.",h:"«Fremdarbeit» (2009): composition commissioned from a Chinese composer and an Indian programmer.",fx:[["tape",{op:"crush",bits:5,hold:8}],["dry",{g:.15}]]},
+{t:"Product placements",k:"r",d:"15 ms microsamples, 40 per second — tens of thousands of other people's sounds as a gesture.",h:"«product placements» (2008): 70,261 microsamples of other people's music.",fx:[["grain",{mode:"rand",d:40,s:.015,g:.75}]]},
+{t:"Charts Music",k:"r",d:"Oscillator pitch follows the stream's loudness — curve sonification.",h:"«Charts Music» (2009): stock charts sung through Auto-Tune.",fx:[["osc",{type:"sine",f:"rms",g:.25,env:"drone"}],["dry",{g:.3}]]}]},
+{n:"Helmut Lachenmann",y:"b. 1935",fam:"sp",ps:[
+{t:"Musique concrète instrumentale",k:"d",d:"Tonal is suppressed, attacks, rustles, breath of the stream remain.",h:"«Pression» (1969): sound equals the way it is produced, bow noise matters more than the note.",fx:[["tape",{op:"transient",n:30,floor:.04}],["filt",{type:"highpass",f0:1200,f1:1200}]]},
+{t:"Rustles",k:"r",d:"High grains and a highpass — the noise matter of the instrument.",h:"His instrumental concrete music: the body of the instrument as source.",fx:[["grain",{mode:"rand",d:28,s:.03,g:.6}],["filt",{type:"highpass",f0:2000,f1:2000}]]},
+{t:"Gran Torso",k:"r",d:"Transients and bow resonances — string quartet as noise theater.",h:"«Gran Torso» (1972): quartet No. 1, radical noise writing.",fx:[["tape",{op:"transient",n:20,floor:.05}],["res",{f:[1800,2700,3900],q:30,g:.4}]]}]},
+{n:"John Lennon",y:"1940–1980",fam:"ch",ps:[
+{t:"Revolution 9",k:"d",d:"Collage of loops and reverse — sonic chaos as composition.",h:"«Revolution 9» (1968): eight minutes of tape loops, «number nine».",fx:[["tape",{op:"shuffle",n:40}],["tape",{op:"reverse",g:.4}]]},
+{t:"Number nine",k:"r",d:"One loop repeats with panoramic drift — an obsessive phrase.",h:"The «number nine» voice from a Royal Schools of Music test record.",fx:[["tape",{op:"loop",n:16}],["pan",{f:.4,depth:.8}]]},
+{t:"Tomorrow Never Knows",k:"r",d:"Echo, phase, and resonances — the Revolver tape loops.",h:"«Tomorrow Never Knows» (1966): five tape loops spinning in the studio.",fx:[["echo",{dt:.28,fb:.55,mix:.5}],["phase",{drift:.008,spread:.7,g:.5}],["res",{f:[440,660],q:20,g:.3}]]}]},
+{n:"György Ligeti",y:"1923–2006",fam:"sp",ps:[
+{t:"Micropolyphony",k:"d",d:"48 copies detuned ±15 cents — a dense shimmering cloud.",h:"«Atmosphères» (1961): 87 voices, not one distinguishable line.",fx:[["cloud",{n:48,cents:15,delay:.04,g:.7}]]},
+{t:"Poème symphonique",k:"d",d:"24 metronomes in different tempos winding down one by one (out of 100 original).",h:"«Poème symphonique» (1962): 100 metronomes wound up and left to themselves.",fx:[["clicks",{n:24,t0:.25,t1:1.4,f:1600,g:.5,decay:1}]]},
+{t:"Lux Aeterna",k:"r",d:"16 slow voices and resonances — the light of eternity.",h:"«Lux Aeterna» (1966): 16 voices, canon without rhythm.",fx:[["cloud",{n:16,cents:10,g:.55}],["res",{f:"peaks",q:40,g:.3,ramp:1}]]}]},
+{n:"Annea Lockwood",y:"b. 1939",fam:"sc",ps:[
+{t:"World Rhythms",k:"r",d:"Quiet dry layer and gong-clicks — rivers and a gong.",h:"«World Rhythms» (1975): 10-channel tape, gong and river sounds.",fx:[["dry",{g:.45}],["clicks",{n:2,t0:1.5,t1:2.5,f:300,g:.4}],["osc",{type:"sine",f:98,g:.15,env:"bell",dec:5}]]},
+{t:"Danube",k:"r",d:"Water filter and stream-grains — a sound map of a river.",h:"«A Sound Map of the Danube» (2005): 86 places along the river.",fx:[["filt",{type:"bandpass",f0:300,f1:1800,q:2}],["grain",{mode:"seq",d:18,s:.06,g:.5}]]},
+{t:"Sound geography",k:"i",d:"Slow diffusion — the place sounds itself.",h:"Lockwood: listening as ecology, sound as place.",fx:[["space",{n:4,spread:.8,rot:.03}],["dry",{g:.5}]]}]},
+{n:"Alvin Lucier",y:"1931–2021",fam:"sp",ps:[
+{t:"I Am Sitting in a Room",k:"d",d:"Resonators on the stream's reference frequencies are excited one by one — the room amplifies itself.",h:"«I Am Sitting in a Room» (1969): room re-recorded over itself, resonances defeat speech.",fx:[["res",{f:"peaks",q:120,g:.85,ramp:1}],["dyn",{curve:"fade",to:.3}]]},
+{t:"Vespers",k:"d",d:"Echolocation clicks and echo — sound feels its way through space.",h:"«Vespers» (1961): performers with sondols orient by echo like bats.",fx:[["clicks",{n:3,t0:.5,t1:.9,f:2400,g:.5}],["echo",{dt:.12,fb:.5,mix:.6}],["dry",{g:.2}]]},
+{t:"Music on a Long Thin Wire",k:"r",d:"Drone and slow tremolo — the wire sings itself.",h:"«Music on a Long Thin Wire» (1977): an electromagnet excites a 20-meter wire.",fx:[["osc",{type:"sine",f:220,g:.25,env:"drone"}],["trem",{f:.3,depth:.5}],["dry",{g:.3}]]}]},
+{n:"Ivo Malec",y:"1925–2019",fam:"tm",ps:[
+{t:"Triola",k:"r",d:"Tape speed fluctuates — GRM time jumps.",h:"«Triola» (1978): tape and orchestra, playing with time.",fx:[["phase",{drift:.02,spread:.7,g:.7}],["filt",{type:"lowpass",f0:2500,f1:1200}]]},
+{t:"Zeitsprünge",k:"i",d:"Granular morph with sharp tempo jumps.",h:"His music: montage of time, jumps between states.",fx:[["grain",{mode:"scan",d:26,s:.06,g:.7}],["grain",{mode:"rand",d:10,s:.1,g:.4}]]},
+{t:"Spectral theater",k:"i",d:"Grains and formants — sound as a stage.",h:"Malec: Croatian-French master of musique concrète.",fx:[["grain",{mode:"scan",d:20,s:.08,g:.6}],["formant",{set:"voice",morph:"a",g:.4}]]}]},
+{n:"Toshiro Mayuzumi",y:"1929–1997",fam:"sp",ps:[
+{t:"Nirvana Symphony",k:"r",d:"Bon-shō bell resonances 1 : 2.4 : 4.1 : 6.8 — Buddhist tolling.",h:"«Nirvana Symphony» (1958): bon-shō bells as harmonic model.",fx:[["res",{f:[98,235,402,666],q:60,g:.8}],["dyn",{curve:"swell"}]]},
+{t:"Mandala",k:"r",d:"Freeze and drone — a sound mandala.",h:"«Mandala Symphony» (1960): Buddhist cosmology in sound.",fx:[["freeze",{s:.18,jit:.02,g:.6}],["osc",{type:"sine",f:110,g:.15,env:"drone"}]]},
+{t:"Bon-shō",k:"i",d:"A bell with long decay and echo — the strike and its shadow.",h:"Bon-shō: a Japanese temple bell that sounds for minutes.",fx:[["osc",{type:"sine",f:98,g:.35,env:"bell",dec:6}],["echo",{dt:.7,fb:.6,mix:.6}],["dry",{g:.2}]]}]},
+{n:"Olivier Messiaen",y:"1908–1992",fam:"pt",ps:[
+{t:"Mode 2: octatonic",k:"d",d:"Resonators and harmonization on the octatonic grid — a mode of limited transposition.",h:"«Technique de mon langage musical» (1944): seven modes of limited transposition.",fx:[["res",{f:[262,294,311,349,392,415,466,494],q:35,g:.6}],["harm",{r:[1,1.189,1.414],g:.35}]]},
+{t:"Non-retrogradable rhythms",k:"d",d:"Palindromic gate 3-5-7-5-3 — a rhythm readable in both directions.",h:"His non-retrogradable rhythms: palindromes as a theological symbol.",fx:[["gate",{pat:[.3,.5,.7,.5,.3,1],floor:.08}]]},
+{t:"Birds",k:"r",d:"Chirp-grains and high transposition — a bird catalog.",h:"«Catalogue d'oiseaux» (1958): 13 pieces, 77 bird species.",fx:[["grain",{mode:"rand",d:30,s:.02,g:.6}],["harm",{r:[3,4],g:.35}]]}]},
+{n:"Darius Milhaud",y:"1892–1974",fam:"pt",ps:[
+{t:"Polytonality",k:"d",d:"Two harmonic layers in a tritone relation — two keys at once.",h:"«Le Bœuf sur le toit» (1919), «Saudades do Brasil»: polytonality as a signature.",fx:[["harm",{r:[1,1.414],g:.55}],["dry",{g:.3}]]},
+{t:"Saudades do Brasil",k:"r",d:"Samba gate and harmonization — Brazilian memory.",h:"«Saudades do Brasil» (1920): 12 dances written after Brazil.",fx:[["gate",{pat:[.2,.2,.4,.2,.2,.4],floor:.2}],["harm",{r:[1,1.5],g:.4}]]},
+{t:"Tenderness",k:"i",d:"Dry sound and soft layers — a lyricist inside Les Six.",h:"Milhaud: lyricism and polyphony of keys, La Six.",fx:[["dry",{g:.6}],["harm",{r:[1,1.25],g:.3}]]}]},
+{n:"Minoru Miki",y:"1930–2011",fam:"tm",ps:[
+{t:"Marimba Spiritual",k:"r",d:"Wooden resonances and an accelerating gate — a marimba ritual.",h:"«Marimba Spiritual» (1984): marimba and percussion, a prayer for repose.",fx:[["res",{f:[220,660,1100],q:25,g:.6}],["gate",{pat:[.4,.4,.3,.3,.2,.2,.15,.15],floor:.1}]]},
+{t:"Ritual ostinato",k:"i",d:"Repeating gate and clicks — a growing ritual.",h:"His percussion pieces: ostinato as incantation.",fx:[["gate",{pat:[.25,.25,.5],floor:.1}],["clicks",{n:3,t0:.25,t1:.5,f:800,g:.35}]]},
+{t:"Wood and skin",k:"i",d:"Wooden resonances and transients — the instrument's material.",h:"Miki revived Japanese instruments in contemporary music.",fx:[["res",{f:[180,576,990],q:20,g:.55}],["tape",{op:"transient",n:16,floor:.08,g:.4}]]}]},
+{n:"Ilhan Mimaroglu",y:"1926–2012",fam:"sp",ps:[
+{t:"Songmy",k:"r",d:"Hard saturation and collage — political electronics.",h:"«Sing Me a Song of Songmy» (1971) with Freddie Hubbard: protest on tape.",fx:[["shaper",{kind:"fuzz",k:14,g:.55}],["tape",{op:"shuffle",n:24,g:.5}]]},
+{t:"Aggressive montage",k:"r",d:"Sharp splices and speed jumps — tape as a weapon.",h:"His montage: violence of form as a political statement.",fx:[["tape",{op:"shuffle",n:60}],["tape",{op:"speed",r:1.6,g:.4}]]},
+{t:"Political tape",k:"i",d:"Ring modulation and echo — a voice distorted by the system.",h:"Mimaroglu: Turkish-American pioneer of electronic music.",fx:[["ring",{f:660,depth:.7}],["echo",{dt:.2,fb:.5,mix:.5}]]}]},
+{n:"Charles Mingus",y:"1922–1979",fam:"vc",ps:[
+{t:"Pithecanthropus Erectus",k:"r",d:"Free canon and dynamic waves — collective improvisation.",h:"«Pithecanthropus Erectus» (1956): a suite of the rise and fall of man.",fx:[["canon",{r:[1,1.05,.95],gran:0,g:.55,spread:.7}],["dyn",{curve:"swell"}]]},
+{t:"The Clown",k:"i",d:"Swing gate and formant storytelling — jazz as theater.",h:"«The Clown» (1957): narrator and orchestra, tragicomedy.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.25}],["formant",{set:"voice",morph:"o",g:.5}]]},
+{t:"Double bass growl",k:"i",d:"Low resonances and tremolo — a growling bass.",h:"His bass: from tenderness to fury, always on the cutting edge.",fx:[["res",{f:[82,123,164],q:15,g:.6}],["trem",{f:7,depth:.4}]]}]},
+{n:"Joni Mitchell",y:"b. 1943",fam:"pt",ps:[
+{t:"Open tunings",k:"r",d:"Resonators of the open C-G-C-G-E chord — guitar in her tuning.",h:"Mitchell used about 50 open tunings; «Big Yellow Taxi» is open E.",fx:[["res",{f:[131,196,262,392,330],q:25,g:.65}],["dry",{g:.3}]]},
+{t:"Blue: vocal layers",k:"r",d:"Harmonic layers over the dry voice — her polyphony.",h:"«Blue» (1971): she overdubbed all the vocal parts herself.",fx:[["harm",{r:[1,1.5,2],g:.45}],["dry",{g:.5}]]},
+{t:"Dulcimer",k:"i",d:"String resonances and gate — Appalachian dulcimer.",h:"«All I Want» (Blue): a dulcimer bought in Arkansas.",fx:[["res",{f:[294,440,587,880],q:30,g:.6}],["gate",{pat:[.2,.2,.4],floor:.2}]]}]},
+{n:"Conlon Nancarrow",y:"1912–1997",fam:"tm",ps:[
+{t:"Tempo canon 17:18:19",k:"d",d:"Three granular voices in tempos 17:18:19 — pitch unchanged, only speed.",h:"Studies for player piano: tempo canons, impossible for hands.",fx:[["canon",{r:[1,1.0588,1.1176],gran:1,g:.65,spread:.9}]]},
+{t:"e : π",k:"d",d:"Two voices in the irrational ratio e/π ≈ 0.865 — a canon that never converges.",h:"Study No. 40: canon in the ratio e:π.",fx:[["canon",{r:[1,.8653],gran:1,g:.6,spread:.8}]]},
+{t:"Player piano roll",k:"r",d:"Perforated gate and clicks — a mechanical roll.",h:"Nancarrow punched rolls by hand in Mexico City, for decades.",fx:[["gate",{pat:[.1,.1,.2,.1,.1,.3],floor:.05}],["clicks",{n:4,t0:.1,t1:.3,f:2000,g:.3}]]}]},
+{n:"Luigi Nono",y:"1924–1990",fam:"qt",ps:[
+{t:"…sofferte onde serene…",k:"d",d:"Near silence and long echo — calm waves of memory.",h:"«…sofferte onde serene…» (1976): piano and tape, bells of Venice.",fx:[["dry",{g:.15}],["echo",{dt:.8,fb:.65,mix:.6}],["res",{f:"peaks",q:50,g:.2,ramp:1}]]},
+{t:"Silence of resistance",k:"r",d:"Rare events in near silence — silence as politics.",h:"Nono: a communist, silence as a form of resistance.",fx:[["silence",{g:.07}],["gate",{pat:[3,.4,4,.3],floor:.02}]]},
+{t:"La fabbrica illuminata",k:"r",d:"Factory transients and filter — the illuminated factory.",h:"«La fabbrica illuminata» (1964): workers' voices and factory noise.",fx:[["tape",{op:"transient",n:24,floor:.06}],["filt",{type:"bandpass",f0:400,f1:1600,q:1}]]}]},
+{n:"Maurice Ohana",y:"1913–1992",fam:"pt",ps:[
+{t:"Microtones",k:"r",d:"Quarter-tone layers and a formant melisma — the Andalusian root.",h:"Ohana: microtonality, Lorca, African rhythms.",fx:[["harm",{r:[1.0293,1.0905],g:.5}],["formant",{set:"voice",morph:"a",g:.4}]]},
+{t:"Lorca",k:"i",d:"Dark gate and resonances — lament for Lorca.",h:"«Llanto por Ignacio Sánchez Mejías» (1950) — his requiem for Lorca.",fx:[["gate",{pat:[.8,.4,1.2],floor:.1}],["res",{f:[147,220,294],q:20,g:.5}]]},
+{t:"African roots",k:"i",d:"Polyrhythmic clicks and gate.",h:"Ohana was born in Casablanca; Africa is his rhythmic homeland.",fx:[["clicks",{n:4,t0:.2,t1:.6,f:900,g:.35}],["gate",{pat:[.3,.3,.2],floor:.2}]]}]},
+{n:"Bernard Parmegiani",y:"1927–2013",fam:"sp",ps:[
+{t:"De Natura Sonorum",k:"d",d:"Dialectic of dry and granular — the natural against the formed.",h:"«De Natura Sonorum» (1975): 12 studies on the nature of sound.",fx:[["xf",{a:[["dry",{g:.8}]],b:[["grain",{mode:"rand",d:24,s:.05,g:.8}]]}]]},
+{t:"Violostries",k:"r",d:"Dry instrument and a ring shadow — violin and tape.",h:"«Violostries» (1964): violin and tape in dialogue.",fx:[["dry",{g:.55}],["ring",{f:440,depth:.5,g:.45}]]},
+{t:"Matter / form",k:"r",d:"Freeze morphs into granulation — matter takes form.",h:"GRM: sound as matter, montage as form.",fx:[["xf",{a:[["freeze",{s:.14,jit:.02,g:.7}]],b:[["grain",{mode:"scan",d:22,s:.07,g:.7}]]}]]}]},
+{n:"Harry Partch",y:"1901–1974",fam:"pt",ps:[
+{t:"43 steps",k:"d",d:"Harmonization in just ratios of his 43-step tuning.",h:"«Genesis of a Music» (1949): 43 tones per octave, own instruments.",fx:[["harm",{r:[1,1.0667,1.125,1.1667,1.25,1.333],g:.55}],["dry",{g:.25}]]},
+{t:"Cloud chambers",k:"r",d:"Glass resonances — his cloud chambers made of glass.",h:"Cloud-Chamber Bowls: glass jars tuned by him.",fx:[["res",{f:[523,1412,2667],q:70,g:.7}],["dyn",{curve:"swell"}]]},
+{t:"Bitter Music",k:"r",d:"Dry voice and speech gate — music of speech.",h:"«Bitter Music» (1930s): a hobo's diary, speech as melody.",fx:[["dry",{g:.6}],["gate",{pat:[.3,.2,.5,.2,.4],floor:.15}]]}]},
+{n:"Krzysztof Penderecki",y:"1933–2020",fam:"sp",ps:[
+{t:"Threnody: 52 strings",k:"d",d:"52 micro-copies with diverging glissandi from the spectral center.",h:"«Threnody to the Victims of Hiroshima» (1960): 52 strings, clusters and extended techniques.",fx:[["cloud",{n:52,cents:30,gliss:200,g:.7}]]},
+{t:"Cluster mass",k:"r",d:"Wide semitone cluster and saturation — a sound mass.",h:"His sonorism of the 1960s: sound as mass, not line.",fx:[["cloud",{n:24,cents:600,g:.55}],["shaper",{kind:"soft",k:5,g:.4}]]},
+{t:"Polymorphia",k:"r",d:"The cloud converges back — glissando toward the center.",h:"«Polymorphia» (1961): 48 strings, brain EEG became the score.",fx:[["cloud",{n:24,cents:300,gliss:-150,g:.6}]]}]},
+{n:"Steve Reich",y:"b. 1936",fam:"tm",ps:[
+{t:"Come Out: phase shift",k:"d",d:"A delayed copy of the stream runs ahead — 1% per second divergence.",h:"«Come Out» (1966): Harlem Six voice, two tapes drift out of phase.",fx:[["phase",{drift:.01,spread:.7,g:.75}]]},
+{t:"It's Gonna Rain",k:"d",d:"Faster phase drift and echo — process as music.",h:"«It's Gonna Rain» (1965): Brother Walter's sermon, phase canon.",fx:[["phase",{drift:.02,spread:.8,g:.7}],["echo",{dt:.25,fb:.4,mix:.35}]]},
+{t:"Pendulum Music",k:"r",d:"Feedback sweep and panorama — swinging microphones.",h:"«Pendulum Music» (1968): microphones swing over speakers, feedback whistle.",fx:[["res",{f:[1200],q:90,g:.5,ramp:1}],["pan",{f:.25,depth:1}],["osc",{type:"sine",f:1200,glide:1.8,g:.1,env:"drone"}]]}]},
+{n:"Silvestre Revueltas",y:"1899–1940",fam:"pt",ps:[
+{t:"Sensemayá",k:"r",d:"Ritual seven-beat ostinato gate and dark resonances — a snake incantation.",h:"«Sensemayá» (1938): a song to kill a snake, on a poem by Nicolás Guillén.",fx:[["gate",{pat:[.21,.21,.21,.21,.21,.21,.42],floor:.1}],["res",{f:[110,147,220],q:20,g:.5}]]},
+{t:"Snake chant",k:"i",d:"Minor-second harmonization and tremolo — a hypnotic chant.",h:"His melodics: Mexican archaism and modernism.",fx:[["harm",{r:[1,1.059],g:.5}],["trem",{f:5,depth:.4}]]},
+{t:"Ritual acceleration",k:"i",d:"Gate accelerates, clicks grow — ritual to frenzy.",h:"Revueltas: rhythm as collective trance.",fx:[["gate",{pat:[.5,.5,.4,.4,.3,.3,.2,.2],floor:.1}],["clicks",{n:3,t0:.3,t1:.6,f:700,g:.3}]]}]},
+{n:"Roger Reynolds",y:"b. 1934",fam:"sp",ps:[
+{t:"The Angel of Death",k:"r",d:"Morphing between domains and incidences — memory of a motif.",h:"«The Angel of Death» (2001): studied by IRCAM psychoacousticians and McAdams.",fx:[["xf",{a:[["dry",{g:.7}]],b:[["grain",{mode:"rand",d:20,s:.06,g:.7}]]}],["xf",{a:[["grain",{mode:"rand",d:20,s:.06,g:.5}]],b:[["dry",{g:.7}]],per:5}]]},
+{t:"Whispers Out of Time",k:"r",d:"Whisper-grains and echo — whispers outside time.",h:"«Whispers Out of Time» (1988), Pulitzer: strings and memory.",fx:[["grain",{mode:"rand",d:30,s:.025,g:.6}],["echo",{dt:.45,fb:.55,mix:.5}]]},
+{t:"Memory of a motif",k:"i",d:"Collage with returns — the motif is recognized through distortion.",h:"His studies of musical memory: recognition through transformations.",fx:[["tape",{op:"shuffle",n:18,return:1}],["dry",{g:.3}]]}]},
+{n:"Amadeo Roldán",y:"1900–1939",fam:"tm",ps:[
+{t:"Rítmicas V/VI",k:"d",d:"Stream transients and wooden clicks — pure percussion without pitch.",h:"«Rítmicas» V and VI (1930) — percussion only, earlier than Varèse's «Ionisation».",fx:[["tape",{op:"transient",n:24,floor:.05}],["clicks",{n:4,t0:.2,t1:.5,f:800,g:.4}]]},
+{t:"Afro-Cuban clave",k:"r",d:"Clave gate 3-2 — the key to Afro-Cuban rhythm.",h:"Roldán: Afro-Cuban rhythms in Cuban academic music.",fx:[["gate",{pat:[.3,.3,.4,.3,.3],floor:.1}]]},
+{t:"Percussion without pitch",k:"i",d:"Wooden and metallic resonances with gate.",h:"His percussion ensembles: rhythm and timbre instead of melody.",fx:[["res",{f:[200,520,1300,2600],q:20,g:.6}],["gate",{pat:[.25,.25,.5],floor:.1}]]}]},
+{n:"Frederic Rzewski",y:"1938–2021",fam:"tm",ps:[
+{t:"Coming Together",k:"d",d:"Additive accumulation of fragments: a, a+b, a+b+c… — the process of freedom.",h:"«Coming Together» (1971): an Attica prisoner's text, additive process.",fx:[["tape",{op:"additive",k:6}],["dyn",{curve:"swell"}]]},
+{t:"The People United",k:"r",d:"Loop-variations: the motif repeats with changes — 36 variations in miniature.",h:"«The People United Will Never Be Defeated!» (1975): 36 variations.",fx:[["tape",{op:"loop",n:10}],["harm",{r:[1,1.5],g:.3}]]},
+{t:"Attica",k:"i",d:"Dry voice and gate — speech as music.",h:"«Attica» (1972): political speech, sung and spoken.",fx:[["dry",{g:.65}],["gate",{pat:[.3,.2,.5,.2],floor:.15}]]}]},
+{n:"Erik Satie",y:"1866–1925",fam:"tm",ps:[
+{t:"Vexations: 840 repeats",k:"d",d:"840 micro-repeats of a motif in 10 s = 84 Hz: repetition becomes pitch.",h:"«Vexations» (1893): instruction to repeat 840 times. Greetings to Stockhausen's «…wie die Zeit vergeht…».",fx:[["tape",{op:"loop",n:840}]]},
+{t:"Musique d'ameublement",k:"d",d:"Quiet dry sound in a room echo — furniture music.",h:"«Musique d'ameublement» (1917): music not listened to.",fx:[["dry",{g:.25}],["echo",{dt:.35,fb:.5,mix:.5}],["filt",{type:"lowpass",f0:1800,f1:1800}]]},
+{t:"Relâche",k:"i",d:"Absurd loop and clicks — the entr'acte as a joke.",h:"«Relâche» (1924): a ballet with an entr'acte, cinema, and satire.",fx:[["tape",{op:"loop",n:6}],["clicks",{n:3,t0:.6,t1:1,f:1500,g:.3}]]}]},
+{n:"Giacinto Scelsi",y:"1905–1988",fam:"sp",ps:[
+{t:"One note",k:"d",d:"Resonator on the stream's reference frequency and ±2 cent beats — one note from inside.",h:"«Quattro pezzi su una nota sola» (1959): four pieces on one note.",fx:[["res",{f:"f0",q:150,g:.8}],["cloud",{n:4,cents:2,g:.4}]]},
+{t:"Inside the overtones",k:"r",d:"Resonators on overtones 1..5 slowly open.",h:"His method: sound as a living organism with an inner life.",fx:[["res",{f:"harm5",q:80,g:.7,ramp:1}],["dyn",{curve:"swell"}]]},
+{t:"Unfolding",k:"i",d:"Freeze and a dynamic wave — sound breathes.",h:"Scelsi: sound is not a point but a sphere.",fx:[["freeze",{s:.2,jit:.01,g:.6}],["dyn",{curve:"swell"}]]}]},
+{n:"Arnold Schoenberg",y:"1874–1951",fam:"pt",ps:[
+{t:"12-tone row",k:"d",d:"Resonators on the 12-tone grid and row permutation of fragments.",h:"The 12-tone method (1923): composition with 12 tones related only to each other.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.5}],["tape",{op:"shuffle",n:12,seed:12,g:.5}]]},
+{t:"Sprechstimme",k:"r",d:"Sliding formant and grains — speech between singing and speaking.",h:"«Pierrot lunaire» (1912): Sprechstimme marked with crosses on the notes.",fx:[["formant",{set:"voice",morph:"i",g:.6}],["grain",{mode:"seq",d:20,s:.06,g:.5}]]},
+{t:"Emancipation of dissonance",k:"i",d:"Dissonant cloud and harmonization — dissonance without resolution.",h:"Emancipation of dissonance: dissonance no longer requires resolution.",fx:[["cloud",{n:8,cents:40,g:.45}],["harm",{r:[1,1.414,1.059],g:.4}]]}]},
+{n:"Erwin Schulhoff",y:"1894–1942",fam:"qt",ps:[
+{t:"In futurum: score of rests",k:"d",d:"Near silence: the stream is muted down to the noise floor — sound that is almost not.",h:"«In futurum» (1919): the entire score is rests, 33 years before Cage's 4′33″.",fx:[["silence",{g:.05}]]},
+{t:"Jazz-dance",k:"r",d:"Swing gate and harmonization — 1920s jazz in academic fabric.",h:"His «5 Etudes de Jazz» (1926) and jazz movements of suites.",fx:[["gate",{pat:[.33,.17,.33,.17],floor:.25}],["harm",{r:[1,1.26,1.5],g:.4}]]},
+{t:"Dada collage",k:"i",d:"Collage and clicks — a Dadaist gesture.",h:"Schulhoff: Dadaist, friend of Hausmann, died in the Wülzburg concentration camp.",fx:[["tape",{op:"shuffle",n:22}],["clicks",{n:4,t0:.4,t1:.8,f:1700,g:.3}]]}]},
+{n:"Alexander Scriabin",y:"1872–1915",fam:"pt",ps:[
+{t:"Mystic chord",k:"d",d:"Resonators C–F#–B♭–E–A–D — his six-note sonority.",h:"«Prometheus» (1910): the mystic chord as harmonic foundation.",fx:[["res",{f:[262,370,466,330,440,294],q:50,g:.7}],["dyn",{curve:"swell"}]]},
+{t:"Light-music",k:"r",d:"Spectral tilt slowly brightens — color as harmony.",h:"Clavier à lumières: he saw the colors of keys.",fx:[["filt",{type:"highshelf",f0:800,f1:6000,gain:12}],["res",{f:[262,370,466],q:40,g:.4}]]},
+{t:"Vers la flamme",k:"r",d:"Dynamic wave and cloud — toward the flame.",h:"«Vers la flamme» (1914): growth from darkness to blinding light.",fx:[["dyn",{curve:"swell"}],["cloud",{n:8,cents:20,g:.4}],["filt",{type:"highshelf",f0:1500,f1:5000,gain:8}]]}]},
+{n:"Alice Shields",y:"b. 1943",fam:"vc",ps:[
+{t:"Apocalypse",k:"r",d:"Formant opera and granulation — electronic voice theater.",h:"«Apocalypse» (1990s): Shields's electronic opera.",fx:[["formant",{set:"voice",morph:"a",g:.65}],["grain",{mode:"scan",d:18,s:.08,g:.5}]]},
+{t:"Shaman",k:"i",d:"Ritual resonances and tremolo — a shamanic voice.",h:"Her «Shaman»: ritual and electronics.",fx:[["res",{f:[196,294,392],q:25,g:.6}],["trem",{f:6,depth:.5}]]},
+{t:"Columbia-Princeton",k:"i",d:"Ring modulation and tape montage — her school.",h:"Shields studied with Ussachevsky at the Columbia-Princeton Electronic Music Center.",fx:[["ring",{f:880,depth:.5}],["tape",{op:"shuffle",n:16,g:.5}]]}]},
+{n:"Roger Ruskin Spear",y:"b. 1943",fam:"cn",ps:[
+{t:"Robot saxophone",k:"r",d:"Mechanical stutter and saxophone formant — a robot plays a solo.",h:"Bonzo Dog Doo-Dah Band: his robot saxophonist on stage.",fx:[["tape",{op:"stutter",a:.2,b:.08}],["formant",{set:"sax",g:.6}]]},
+{t:"Trouser Press",k:"i",d:"Mechanical gate and saturation — a trouser press as an instrument.",h:"His trouser press — an absurd mechanical performance.",fx:[["gate",{pat:[.25,.25,.25,.25],floor:.1}],["shaper",{kind:"soft",k:5,g:.5}]]},
+{t:"Vaudeville",k:"i",d:"Panorama and absurd clicks — English vaudeville.",h:"Bonzo Dog Band: Dada, vaudeville, and rock.",fx:[["pan",{f:.7,depth:.9}],["clicks",{n:5,t0:.3,t1:.7,f:1800,g:.3}]]}]},
+{n:"Vivian Stanshall",y:"1943–1995",fam:"vc",ps:[
+{t:"Sir Henry at Rawlinson End",k:"r",d:"Formant characters and dry narration — radio drama.",h:"«Sir Henry at Rawlinson End» (1970s): a surrealist saga.",fx:[["formant",{set:"voice",morph:"o",g:.6}],["dry",{g:.5}]]},
+{t:"Radio drama",k:"i",d:"Collage and echo — radio play montage.",h:"His radio shows: voice as theater of the absurd.",fx:[["tape",{op:"shuffle",n:18}],["echo",{dt:.3,fb:.45,mix:.4}]]},
+{t:"Eccentricity",k:"i",d:"Bells and gate — English eccentricity.",h:"Stanshall: voice of the Bonzo Dog Band, poet and eccentric.",fx:[["osc",{type:"sine",f:1046,g:.2,env:"bell",dec:2}],["gate",{pat:[.4,.2,.8],floor:.2}]]}]},
+{n:"Steven Stapleton",y:"b. 1957",fam:"sp",ps:[
+{t:"Nurse With Wound",k:"r",d:"Surrealist collage and echo — a waking dream.",h:"«Homotopy to Marie» (1982): a surrealist drone collage.",fx:[["tape",{op:"shuffle",n:26}],["echo",{dt:.4,fb:.55,mix:.5}]]},
+{t:"Drone collage",k:"i",d:"Dark cloud and freeze — drone as a dream.",h:"Nurse With Wound: surrealism in sound, collage as method.",fx:[["cloud",{n:8,cents:25,g:.45}],["freeze",{s:.16,jit:.03,g:.5}]]},
+{t:"Vinyl ghost",k:"r",d:"Crushed tape and crackle-clicks — a ghost of vinyl.",h:"His collages: vinyl crackle as a texture of memory.",fx:[["tape",{op:"crush",bits:7,hold:4}],["clicks",{n:6,t0:.1,t1:.6,f:3000,g:.2}]]}]},
+{n:"Karlheinz Stockhausen",y:"1928–2007",fam:"sp",ps:[
+{t:"Mixtur: ring modulation",k:"d",d:"Ring-mod of the live stream with its own carrier — sum and difference frequencies.",h:"«Mixtur» (1964): orchestra, four ring modulators, sine tones.",fx:[["ring",{f:440,depth:.85}],["dry",{g:.15}]]},
+{t:"Kontakte: rotation",k:"d",d:"Ring modulation and spatial rotation — sound flies in a circle.",h:"«Kontakte» (1959–60): electronics, piano, percussion; rotation in four channels.",fx:[["ring",{f:660,depth:.6}],["pan",{f:.5,depth:1}],["echo",{dt:.15,fb:.4,mix:.3}]]},
+{t:"Mantra: two pianos",k:"r",d:"Two ring layers and resonances — a mantra of 13 sounds.",h:"«Mantra» (1970): two pianos with ring modulation, 13-sound formula.",fx:[["ring",{f:440,depth:.5,g:.6}],["ring",{f:660,depth:.4,g:.4}],["res",{f:[262,392],q:30,g:.3}]]}]},
+{n:"Sun Ra",y:"1914–1993",fam:"sc",ps:[
+{t:"Space Echo",k:"r",d:"Tape echo with wow and flutter and a spring resonance — cosmos.",h:"His Arkestra: tape echo, spring reverb, detuned keyboards.",fx:[["echo",{dt:.31,fb:.55,mix:.55,wow:1}],["res",{f:[800,1600,2400],q:15,g:.35}]]},
+{t:"Cosmic tuning",k:"r",d:"Detuned cloud and oscillator — keyboards gone into space.",h:"Sun Ra: «Space is the Place», detuned clavioline and solovox.",fx:[["cloud",{n:8,cents:40,g:.5}],["osc",{type:"sawtooth",f:220,glide:1.5,g:.12,env:"drone"}]]},
+{t:"Call of the horns",k:"i",d:"Brass resonances in space — a call from afar.",h:"His Arkestra: horns as signals between worlds.",fx:[["res",{f:[330,660,990],q:18,g:.55}],["space",{n:4,rot:.06}]]}]},
+{n:"Tōru Takemitsu",y:"1930–1996",fam:"qt",ps:[
+{t:"Ma: the space between",k:"d",d:"Rare resonant events in silence — ma, emptiness as form.",h:"His aesthetic of ma: the silence between sounds matters more than the sounds.",fx:[["gate",{pat:[2,.5,3,.4],floor:.03}],["res",{f:"peaks",q:40,g:.4,ramp:1}]]},
+{t:"Sky, Horse and Death",k:"r",d:"Concrete collage — sky, horse, death on tape.",h:"«Sky, Horse and Death» (1958): his first concrete piece.",fx:[["tape",{op:"shuffle",n:20}],["filt",{type:"lowpass",f0:2500,f1:800}]]},
+{t:"Garden",k:"i",d:"Garden echo and a quiet dry layer — sound as a garden.",h:"Takemitsu: garden as compositional model, «Water Ways».",fx:[["echo",{dt:.5,fb:.5,mix:.5}],["dry",{g:.45}],["space",{n:3,rot:.02}]]}]},
+{n:"tENTATIVELY, a cONVENIENCE",y:"b. 1957",fam:"cn",ps:[
+{t:"D.I.Y. circuit bending",k:"r",d:"Crushed tape and stutters — home-made electronics.",h:"Baltimore conceptualist: lo-fi, d.i.y., absurdity as method.",fx:[["tape",{op:"crush",bits:4,hold:10}],["tape",{op:"stutter",a:.3,b:.1,g:.5}]]},
+{t:"Self-interruption",k:"i",d:"Collage interrupted by silence — the work argues with itself.",h:"His performances: intentional glitches and self-destruction of form.",fx:[["tape",{op:"shuffle",n:16}],["gate",{pat:[.8,.6,.4,.8],floor:.02}]]},
+{t:"Low fidelity",k:"i",d:"Cassette crush and echo — fidelity of low precision.",h:"Lo-fi as an aesthetic position, not a deficiency.",fx:[["tape",{op:"crush",bits:6,hold:5}],["echo",{dt:.28,fb:.5,mix:.5}]]}]},
+{n:"Edgard Varèse",y:"1883–1965",fam:"sc",ps:[
+{t:"Poème électronique",k:"d",d:"Spatial sweeps and siren glissando — the Philips Pavilion.",h:"«Poème électronique» (1958): 425 loudspeakers of the Philips Pavilion, Brussels.",fx:[["space",{n:6,spread:1,rot:.2}],["osc",{type:"sine",f:400,glide:3,g:.15,env:"siren"}],["shaper",{kind:"soft",k:4,g:.4}]]},
+{t:"Déserts: blocks",k:"d",d:"Alternation of dry instrumental and electronic blocks.",h:"«Déserts» (1954): instrumental blocks and tape interpolations.",fx:[["alt",{a:[["dry",{g:.7}]],b:[["grain",{mode:"rand",d:22,s:.05,g:.7}],["ring",{f:880,depth:.5,g:.4}]],per:2.5}]]},
+{t:"Sirens",k:"r",d:"Siren glissandi and saturation — organized sound.",h:"«Ionisation» (1931) and «Amériques»: sirens as instruments.",fx:[["osc",{type:"sine",f:600,glide:2,g:.2,env:"siren"}],["osc",{type:"sine",f:800,glide:.5,g:.15,env:"siren"}],["dry",{g:.35}]]}]},
+{n:"Robin Williamson",y:"b. 1943",fam:"vc",ps:[
+{t:"Modal folk",k:"r",d:"Dorian resonances and drone harmonization — the Celtic root.",h:"Incredible String Band: Celtic folk, ethnicity, and psychedelia.",fx:[["res",{f:[294,330,349,392,440],q:15,g:.55}],["harm",{r:[1,1.5],g:.4}]]},
+{t:"Multi-instrumental",k:"i",d:"Different resonator banks with gate — one person, many instruments.",h:"Williamson: harp, guitar, flute, jaw harp — all himself.",fx:[["res",{f:[220,520,1100],q:20,g:.5}],["gate",{pat:[.4,.3,.5],floor:.2}],["res",{f:[880,1760],q:30,g:.3}]]},
+{t:"Drone tanpura",k:"i",d:"Drone oscillator and dry layer — the Indian root of ISB.",h:"ISB brought tanpura and raga into psychedelic folk.",fx:[["osc",{type:"sawtooth",f:147,g:.12,env:"drone"}],["dry",{g:.5}]]}]},
+{n:"Olly Wilson",y:"1937–2018",fam:"vc",ps:[
+{t:"Sometimes",k:"r",d:"Spiritual resonances and ring modulation — voice and tape.",h:"«Sometimes» (1976): tenor and tape, transformation of the spiritual «Sometimes I Feel Like a Motherless Child».",fx:[["res",{f:[220,262,330,392],q:20,g:.55}],["ring",{f:440,depth:.4,g:.4}],["dry",{g:.35}]]},
+{t:"Heterogeneous sound principle",k:"d",d:"Grains, clicks, and resonances at once — the heterogeneous sound ideal.",h:"His term (1983): African-American music as heterogeneity of timbres.",fx:[["grain",{mode:"rand",d:16,s:.04,g:.45}],["clicks",{n:3,t0:.3,t1:.6,f:1200,g:.3}],["res",{f:[330,660],q:15,g:.4}]]},
+{t:"Call-response",k:"r",d:"Dry call and echo-answer — antiphony.",h:"Call-and-response: structure of African-American musical speech.",fx:[["dry",{g:.6}],["echo",{dt:.35,fb:.5,mix:.55}]]}]},
+{n:"Trevor Wishart",y:"b. 1946",fam:"sp",ps:[
+{t:"Red Bird: voice → bird",k:"d",d:"Granular morph from speech grains to bird ones — sonic metamorphosis.",h:"«Red Bird» (1977): voice, birds, machines — a political allegory of transformations.",fx:[["xf",{a:[["grain",{mode:"seq",d:26,s:.04,g:.7}]],b:[["grain",{mode:"rand",d:34,s:.02,g:.7}],["harm",{r:[3],g:.3}]]}]]},
+{t:"Audible Design: taxonomy",k:"d",d:"Dry → freeze → granulation: three transformations from his book.",h:"«Audible Design» (1994) — a theory of sonic transformations, the methodological basis of this project.",fx:[["alt",{a:[["dry",{g:.7}]],b:[["freeze",{s:.14,jit:.02,g:.7}]],per:3.3}],["grain",{mode:"scan",d:16,s:.07,g:.4}]]},
+{t:"CDP spectrum",k:"r",d:"Freeze morphs into a resonator spectrum — his Composers Desktop Project.",h:"Wishart co-founded CDP (1986): spectral tools for everyone.",fx:[["xf",{a:[["freeze",{s:.18,jit:.015,g:.7}]],b:[["res",{f:"peaks",q:90,g:.7,ramp:1}]]}]]}]},
+{n:"Christian Wolff",y:"b. 1934",fam:"ch",ps:[
+{t:"Duo for Pianists: cues",k:"r",d:"Gate reacts to the previous event — a cybernetic score.",h:"«Duo for Pianists» (1957): the performer chooses by cue signals.",fx:[["gate",{pat:[.5,.3,.8,.2,.6],floor:.1}],["dry",{g:.5}]]},
+{t:"Burdocks",k:"r",d:"Free cloud and clicks — an anarchic ensemble.",h:"«Burdocks» (1971): for any number of performers, anarchist form.",fx:[["cloud",{n:6,cents:20,g:.45}],["clicks",{n:4,t0:.4,t1:.9,f:1400,g:.3}]]},
+{t:"Agreement",k:"i",d:"Free canon and a dry layer — coordination without a conductor.",h:"Wolff: music as social agreement among free people.",fx:[["canon",{r:[1,1.02,.98],gran:0,g:.5,spread:.6}],["dry",{g:.4}]]}]},
+{n:"Stefan Wolpe",y:"1902–1972",fam:"cn",ps:[
+{t:"Montage of contrasts",k:"r",d:"Sharp splices of opposing characters — dialectical montage.",h:"Wolpe: montage of contrasts, Brecht and Eisler in New York.",fx:[["tape",{op:"shuffle",n:14}],["gate",{pat:[.2,.8,.2,.8],floor:.1}]]},
+{t:"Battle Piece",k:"r",d:"Saturation and gate — a piano battle.",h:"«Battle Piece» (1943–47): fury of form, a political gesture.",fx:[["shaper",{kind:"fuzz",k:10,g:.55}],["gate",{pat:[.15,.15,.3,.15,.45],floor:.1}]]},
+{t:"Form IV: broken sequences",k:"i",d:"Grains tear the sequence apart — broken sequences.",h:"«Form IV: Broken Sequences» (1978): late, free form.",fx:[["grain",{mode:"seq",d:20,s:.06,jump:.4,g:.65}]]}]},
+{n:"Charles Wuorinen",y:"1938–2020",fam:"pt",ps:[
+{t:"Time's Encomium",k:"d",d:"Serial oscillator and ring modulation — the RCA Mark II.",h:"«Time's Encomium» (1969), Pulitzer: the RCA Mark II synthesizer, time as material.",fx:[["osc",{type:"square",f:220,glide:2,g:.12,env:"drone"}],["ring",{f:880,depth:.6}],["grain",{mode:"seq",d:14,s:.07,g:.4}]]},
+{t:"Fractal slicing",k:"r",d:"Self-similar splice: fragments of fragments — fractal form.",h:"Wuorinen: fractals and self-similarity in musical structure.",fx:[["tape",{op:"shuffle",n:32}],["tape",{op:"shuffle",n:8,g:.5}]]},
+{t:"12-tone grid + phase",k:"r",d:"12-tone grid resonators and phase drift.",h:"His serialism: 12 tones, strict organization of time.",fx:[["res",{f:[262,277,294,311,330,349,370,392,415,440,466,494],q:40,g:.45}],["phase",{drift:.015,spread:.6,g:.5}]]}]}
 ];
 const BEDS="202520151015302520152515354020101570151015402525101530301520251530252510053515202525152530401520052000202510302030251540302020101520152025051530402535102570201520203025452010352535101005252030101015154030152025853080903030153045304055152020302025153020102030052010101520552540403525101520202510250510202550204535202025252030302025100525051010051020050515503570102535251520152025301515303060202525100510253020354530151520300515252525004500301555051010504520202520002035152020102055057020101020252020003020153025152015102025502030151515151015202525251545101515200035353050252545000000453040151010201025";
 function bedOf(patIdx){const i=((patIdx%300)+300)%300;return parseInt(BEDS.substr(i*2,2),10)/100;}
@@ -722,7 +925,8 @@ let busIn=null,tone=null,drive=null,SwNode=null,master=null,limiter=null,post=nu
 const buses={A:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpecs:[],patIdx:-1,bedPattern:.5,bedOverride:undefined,bedAuto:false,rmsOscs:null},
 B:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpecs:[],patIdx:-1,bedPattern:.5,bedOverride:undefined,bedAuto:false,rmsOscs:null}};
 const VB={gain:null,an:null,nodes:[],srcs:[]};
-const AC={on:false,latch:false,held:false,voices:2,duck:.65,persona:"auto",breath:.5,nextAt:0,count:0,cur:null,noiseBuf:null,timer:null,pressTimer:null,resume:false,level:0};
+const AC={on:false,latch:false,held:false,voices:2,duck:.65,persona:"auto",breath:.5,nextAt:0,count:0,cur:null,noiseBuf:null,timer:null,pressTimer:null,resume:false,level:0,
+phrase:"auto",litany:false,unison:true,phT0:0,phDur:0,phPlan:null,phIdx:0,phPersona:null,phCount:0};
 window.__AC={on:false,color:"#ff8c5a",prog:0,name:"",col:"#ff8c5a",level:0};
 let activeBus="A",currentPatIdx=-1,currentPatIdxTarget=-1,switchTimer=null,state="empty",muted=false,loopBlock=false,loopAnchor=-1;
 let objURL=null,srcName="",srcDur=0,scoreBlocks=100,seed=20261117,wakeLock=null,recorder=null,recChunks=[],recURL=null;
@@ -1423,6 +1627,7 @@ function seekTo(t){
 if(!srcDur)return;
 t=clamp(t,0,Math.max(0,srcDur-.1));
 audio.currentTime=t;currentPatIdx=-1;
+acResetPhrase();
 if(loopBlock)loopAnchor=Math.floor(t/30)*30;
 if(state==="playing")patternTick();else{updatePanel(Math.floor(t/10));updateCastLine();}
 updateUI();
@@ -1509,7 +1714,7 @@ $("pDesc").textContent=pat.d;$("pHist").textContent=pat.h;
 const body=$("pBody");body.classList.remove("fadein");void body.offsetWidth;body.classList.add("fadein");
 document.querySelectorAll(".slot").forEach((s,i)=>s.classList.toggle("on",i===si));
 document.querySelectorAll(".crow").forEach(r=>r.classList.toggle("cur",+r.dataset.i===ci));
-addJournal(fmt(patIdx*10),String(ci+1).padStart(3,"0")+" · "+c.n+" — "+pat.t,pat.d,pat.h,FAMS[c.fam].c);
+addJournal(fmt(patIdx*10),c.n+" — "+pat.t,pat.d,pat.h,FAMS[c.fam].c);
 updateCastLine();tickerKey="";
 }
 function addJournal(time,name,d,h,color){
@@ -1563,7 +1768,7 @@ parts.push(cbItem("✦",g.name.split("· ").pop(),g.col));
 parts.push(cbItem("⌁",g.phon||"—","#ffd08a"));
 parts.push(cbItem("∿",Math.round(A.f0)+" hz","#39e6ef"));
 parts.push(cbItem("◈",d.n,fc));
-parts.push(cbItem("▣",["","solo","duo","trio","choir"][AC.voices]||AC.voices,"#b9f56a"));
+parts.push(cbItem("▣",["","solo","duo","trio","choir","quintet","sextet"][AC.voices]||AC.voices,"#b9f56a"));
 }else{
 parts.push(cbItem("◉","standby",breath));
 parts.push(cbItem("✦","press voice",breath));
@@ -1684,10 +1889,33 @@ applyMix();saveMix();});
 $("mAcV").addEventListener("change",()=>{AC.voices=parseInt($("mAcV").value,10);$("vAcV").textContent=AC.voices;tickerKey="";updateCastLine();renderDiag();});
 $("mAcD").addEventListener("input",()=>{AC.duck=parseFloat($("mAcD").value);$("vAcD").textContent=Math.round(AC.duck*100)+"%";
 if(ctx){applyMix();applyBed(buses.A);applyBed(buses.B);}});
-$("mAcP").addEventListener("change",()=>{AC.persona=$("mAcP").value;tickerKey="";updateCastLine();renderDiag();
+$("mAcP").addEventListener("change",()=>{AC.persona=$("mAcP").value;tickerKey="";acResetPhrase();updateCastLine();renderDiag();
 addJournal(fmt(audio.currentTime||0),"VOICE · CAST → "+(AC.persona==="auto"?"auto · score":AC.persona),
 AC.persona==="auto"?"The dialect of each composer family chooses the persona again.":"Persona pool locked until you return to auto.","auto = commentary on the reduction · manual = one throat for the whole score.",FAMS.vc.c);});
 $("mAcB").addEventListener("input",()=>{AC.breath=parseFloat($("mAcB").value);$("vAcB").textContent=Math.round(AC.breath*100)+"%";});
+$("mAcPh").value=AC.phrase;
+$("mAcPh").addEventListener("change",()=>{AC.phrase=$("mAcPh").value;acResetPhrase();tickerKey="";renderDiag();
+addJournal(fmt(audio.currentTime||0),"VOICE · PHRASE → "+(AC.phrase==="auto"?"auto · 30/50 s":AC.phrase+" s"),
+AC.phrase==="auto"?"Seeded phrase length; blocks 015 (Brody) and 054 (Kamin) force 50 s.":"Fixed phrase length over the stream clock.",
+"The phrase rebuilds on expiry, never on 10 s pattern boundaries.",FAMS.vc.c);});
+$("litBtn").classList.toggle("on",AC.litany);
+$("litBtn").textContent=AC.litany?"litany on":"litany off";
+$("litBtn").setAttribute("aria-pressed",String(AC.litany));
+$("litBtn").addEventListener("click",()=>{AC.litany=!AC.litany;
+const b=$("litBtn");b.classList.toggle("on",AC.litany);b.textContent=AC.litany?"litany on":"litany off";
+b.setAttribute("aria-pressed",String(AC.litany));acResetPhrase();renderDiag();
+addJournal(fmt(audio.currentTime||0),"VOICE · LITANY "+(AC.litany?"ON":"OFF"),
+AC.litany?"Baudelaire, «Les Litanies de Satan» — French phoneme syllables, monotone recitative escalating to Schrei. Active when the persona is Galás.":"Litany released; the lexicon resumes.",
+"Text: 1857, public domain.","#ff4d79");});
+$("uniBtn").classList.toggle("on",AC.unison);
+$("uniBtn").textContent=AC.unison?"unison on":"unison off";
+$("uniBtn").setAttribute("aria-pressed",String(AC.unison));
+$("uniBtn").addEventListener("click",()=>{AC.unison=!AC.unison;
+const b=$("uniBtn");b.classList.toggle("on",AC.unison);b.textContent=AC.unison?"unison on":"unison off";
+b.setAttribute("aria-pressed",String(AC.unison));acResetPhrase();renderDiag();
+addJournal(fmt(audio.currentTime||0),"VOICE · UNISON "+(AC.unison?"ON":"OFF"),
+AC.unison?"Choir unison: detune per voice + panorama spread.":"Single throat; choir gestures still stack.",
+"applies from the next phrase.","#ff4fd8");});
 }
 function freezeOn(){
 if(!srcDur||!ensureCtx()||!RING.L)return;
@@ -1715,97 +1943,429 @@ $("freezeBtn").classList.remove("on");
 $("freezeBtn").addEventListener("click",()=>{freezeTimer?freezeOff():freezeOn();});
 /* ═════════ VOICE · reduction to voice ═════════
 Third bus VB: glottal source → formant tract → breath.
-Lineage: Berio/Berberian (Sequenza III, Thema), Cage Aria
-(color = style; black squares = mechanical/electronic voice),
-Galás (multiphonic, scream), Björk Medúlla (throat, beatbox, choir),
-Hiller (computer speech).
-PRESS ONCE = the choir sings NON-STOP together with the stream.
-PRESS AGAIN (or key A) = release. Pause keeps the mode, play resumes it.
-Casting is driven by the FAMILY of the current block (eight dialects),
-with documented composer overrides on top. One 25 ms scheduler,
-0.15 s lookahead; a failed gesture never stops the flow. */
-const AC_VOWELS=[[700,1200,2600],[400,1800,2700],[300,2200,3000],[500,900,2400],[350,700,2500]];
-const AC_SYL=[["a",""],["e","f"],["i","p"],["o","n"],["u",""],["a","p"],["e",""],["i","f"],["o",""],["u","n"],["a","n"],["e","p"],["i",""],["o","f"],["u","p"]];
-const AC_PERS={berberian:"Berberian",cage:"Aria / Cage",galas:"Galás",bjork:"Björk",hiller:"Hiller"};
+Lexicon: 256 gesture recipes across 8 personas — Berberian, La Barbara,
+Cage (Aria / Song Books), Galás, Björk, children, creature, Hiller.
+Registers modal/fry/loft/whistle/ingressive via cached PeriodicWave;
+biphonation = f0/2 sub + f0×1.5 intermodulation; cached waveshaper curves;
+rolled-r = 27 Hz AM inserted ONCE per voice; Icelandic ll = [tl];
+articulation p/t/k, f/s/ð, n/m, r/l, h; register-break crack on yodel.
+Phrase composer: 30 s / 50 s arcs on audio.currentTime, seeded in auto,
+forced 50 s on echo blocks 015 (Brody, ci 14) / 054 (Kamin, ci 53).
+Gestures are sub-units with breaths, pauses and rubato; the phrase is NOT
+rebuilt on 10 s pattern boundaries. One 25 ms scheduler (AC.timer from
+acSet), 0.15 s lookahead, adaptive voice cap 6→4→3 by VB.srcs load.
+Litany: Baudelaire, «Les Litanies de Satan» (1857, public domain),
+French phoneme syllables, monotone recitative escalating to Schrei —
+active when litany is on AND the persona is galas (auto or manual). */
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+const AC_VOWELS={a:[730,1090,2440],e:[530,1840,2480],i:[270,2290,3010],o:[570,840,2410],u:[300,870,2240],
+"ø":[400,1700,2600],y:[270,1900,2700],"œ":[500,1500,2500],"ə":[500,1500,2500],"ɔ":[500,900,2400],"ɛ":[610,1720,2410]};
+AC_VOWELS[0]=AC_VOWELS.a;AC_VOWELS[1]=AC_VOWELS.e;AC_VOWELS[2]=AC_VOWELS.i;AC_VOWELS[3]=AC_VOWELS.o;AC_VOWELS[4]=AC_VOWELS.u;
+const AC_SYL={p:{t:"stop",f:1200},t:{t:"stop",f:4000},k:{t:"stop",f:2500},b:{t:"stop",f:900},d:{t:"stop",f:3000},g:{t:"stop",f:2000},
+f:{t:"fric",f:5000},s:{t:"fric",f:6000},"ʃ":{t:"fric",f:3500},z:{t:"fric",f:5500},"ð":{t:"vfric",f:1500},"ʁ":{t:"vfric",f:1800},v:{t:"vfric",f:1200},"r̥":{t:"fric",f:2200},
+n:{t:"nasal",f:500},m:{t:"nasal",f:300},r:{t:"roll"},l:{t:"lat"},tl:{t:"tl"},h:{t:"breath"}};
+const AC_PERS={berberian:"Berberian",labarbara:"La Barbara",cage:"Aria / Cage",galas:"Galás",bjork:"Björk",children:"children",creature:"creature",hiller:"Hiller"};
 const AC_DIALECT={
-sp:{n:"spectral",d:"throat, choir, sigh — slow motion inside the tone",w:{bjork:3,berberian:2,galas:1},pref:["throat","choir","sigh","intimate"]},
-tm:{n:"process",d:"beatbox, markov, laughter — rhythm as machinery",w:{bjork:3,hiller:2,berberian:2},pref:["beatbox","markov","laughter","sprech"]},
-pt:{n:"pitch",d:"coloratura, folk, gliss — the line leads",w:{berberian:3,cage:2,galas:2},pref:["coloratura","folk","gliss","baby"]},
-sc:{n:"space",d:"choir, whisper — the voice dispersed in the field",w:{bjork:3,berberian:2,cage:1},pref:["choir","whisper","intimate"]},
-ch:{n:"chance",d:"Aria: black squares, baby, silence",w:{cage:4,hiller:2,berberian:1},pref:["squares","baby","silence","nasal"]},
-cn:{n:"speech",d:"Sprechstimme, robot — language as material",w:{hiller:3,berberian:2,cage:1},pref:["sprech","robot","markov","nasal"]},
-vc:{n:"pop-avant",d:"the full range: Berberian, Galás, Björk",w:{berberian:3,galas:3,bjork:3,cage:1},pref:["coloratura","scream","throat","choir"]},
-qt:{n:"silence",d:"breath, silence, intimate — almost nothing",w:{bjork:3,berberian:2,cage:2},pref:["intimate","silence","whisper","sigh"]}
+sp:{n:"spectral",d:"timbral catalog: creaks, meows, static — motion inside the tone",w:{berberian:3,labarbara:2,galas:1},pref:["cat-meow","door-creak","radio-static","microtonal-bend","overtone-focus"]},
+tm:{n:"process",d:"machine pulse: binary, markov, beatbox — rhythm as machinery",w:{hiller:3,cage:2,bjork:2},pref:["mechanical","binary","pulse-code","markov","beatbox-pulse","sq-tsk"]},
+pt:{n:"pitch",d:"the line leads: leaps, melisma, micro-bends, straight children",w:{bjork:3,berberian:2,children:1},pref:["wide-leap","rubato-hook","micro-bend","vowel-break","bel-canto","strange-melisma"]},
+sc:{n:"space",d:"drones and whispers dispersed: circular breathing, breath pillars",w:{labarbara:3,berberian:1,children:1},pref:["circular-drone","breath-pillar","sound-paint-wash","steady-tone","whisper-secret"]},
+ch:{n:"chance",d:"creature noises and Aria black squares — the unmusical voice",w:{creature:3,cage:3,hiller:1},pref:["black-square","any-noise","meow","cough-creature","hiccup","laugh-creature"]},
+cn:{n:"speech",d:"words as material: five languages, Sprechstimme, robot cadence",w:{cage:3,hiller:2,berberian:1},pref:["aria-sprechstimme","french-word","russian-word","armenian-word","english-word","songbook-theater"]},
+vc:{n:"pop-avant",d:"La Barbara dominanta: multiphonics, ululation, kulning, Schrei",w:{labarbara:3,galas:3,bjork:2,berberian:1},pref:["fry-multiphonic","ululation-laugh","kulning-call","schrei-controlled","glossolalia","medulla-choir"]},
+qt:{n:"silence",d:"children straight tone, hush, lullaby — almost nothing",w:{children:3,bjork:2,cage:1},pref:["hush","straight-tone","soft-choir","lullaby","silent-breath","whisper-child"]}
 };
 const AC_OVERRIDE={
-"Luciano Berio":{w:{berberian:6,cage:1,bjork:1},pref:["coloratura","sprech","laughter"]},
-"John Cage":{w:{cage:6,berberian:1,hiller:1},pref:["squares","silence","baby","dietrich"]},
-"Björk":{w:{bjork:6,berberian:1},pref:["throat","beatbox","choir","intimate"]},
-"Lejaren Hiller":{w:{hiller:6,cage:1},pref:["robot","markov","squares"]}
+"Luciano Berio":{w:{berberian:6,labarbara:1,cage:1},pref:["bel-canto","salvo-laughter","tongue-trill-lip","cat-meow","style-switch"]},
+"John Cage":{w:{cage:6,creature:1,hiller:1},pref:["black-square","aria-baby","aria-dietrich","silent-breath","sq-hoot","fontana-free"]},
+"Björk":{w:{bjork:6,children:1},pref:["medulla-choir","self-choir","beatbox-pulse","breathy-intimate","icelandic-ll","katajjaq-inhale"]},
+"Lejaren Hiller":{w:{hiller:6,cage:1},pref:["computer-speech","markov","illiac-suite","robot-cadence","binary"]}
 };
-const AC_G=[
-{id:"coloratura",pers:"berberian",n:"Berberian · coloratura",d:"Fast melisma over the material's own pitch, vibrato 6 Hz — the virtuoso female voice.",h:"Sequenza III (1965): 15 vocal techniques, 44 agogic expressions.",col:"#ffe066",r:[220,1046],fs:1.12,vib:.012,leg:1,step:4,g:.62},
-{id:"laughter",pers:"berberian",n:"Berberian · salvoes of laughter",d:"Seven to nine short bursts with pitch jitter — laughter as rhythm.",h:"Sequenza III: «salvoes of laughter» among the 15 techniques.",col:"#ffe066",r:[260,880],fs:1.1,burst:8,g:.6},
-{id:"sprech",pers:"berberian",n:"Berberian · Sprechstimme",d:"Pitch slides between speech and song — neither one nor the other.",h:"Cage Aria: black with parallel dotted line = Sprechstimme.",col:"#f1f4f6",r:[140,330],fs:1.05,vib:.004,leg:1,step:5,g:.6},
-{id:"whisper",pers:"berberian",n:"Berberian · whisper",d:"No glottal pitch: breath shaped by the vowel tract alone.",h:"Sequenza III: whispering and breathing combined with song.",col:"#f1f4f6",r:[180,520],fs:1.1,whisper:1,g:.5},
-{id:"trill",pers:"berberian",n:"Berberian · tongue-trill",d:"28 Hz tremolo against the upper lip — the body as articulator.",h:"Sequenza III: «tongue-trill against the upper lip».",col:"#ffe066",r:[220,660],fs:1.1,trem:28,g:.58},
-{id:"sigh",pers:"berberian",n:"Berberian · sigh / breath",d:"Inhale noise rises, exhale vowel falls — the voice as lungs.",h:"Sequenza III: breathing exercises contrasted like a vocal comic.",col:"#f1f4f6",r:[160,420],fs:1.05,sigh:1,g:.55},
-{id:"baby",pers:"cage",n:"Aria · baby (light blue)",d:"High f0, formants +25%: the child voice of Aria's light blue line.",h:"Aria (1958), Berberian's mapping: LIGHT BLUE = BABY.",col:"#7fd4ff",r:[300,1000],fs:1.25,vib:.01,step:2,g:.6},
-{id:"dietrich",pers:"cage",n:"Aria · Dietrich (purple)",d:"Low register, slow wide vibrato — a cabaret shadow.",h:"Aria: PURPLE = MARLENE DIETRICH.",col:"#b58aff",r:[146,392],fs:1,vib:.02,vibF:4.5,leg:1,step:3,g:.6},
-{id:"nasal",pers:"cage",n:"Aria · nasal (brown)",d:"Narrow high-Q tract — the voice pinched to a point.",h:"Aria: BROWN = NASAL.",col:"#b08050",r:[180,520],fs:1.05,q:18,step:3,g:.55},
-{id:"folk",pers:"cage",n:"Aria · folk (green)",d:"Pentatonic steps over the stream — a folk line inside chance.",h:"Aria: GREEN = FOLK.",col:"#b9f56a",r:[196,660],fs:1,penta:1,step:2,g:.6},
-{id:"squares",pers:"cage",n:"Aria · black squares",d:"Tsk, stomp, bird roll, snap, bark, inhalation, hoot, click — the unmusical voice.",h:"Aria: black squares = any noses, auxiliary percussion, mechanical or electronic devices.",col:"#9aa4b0",squares:1,g:.6},
-{id:"silence",pers:"cage",n:"Aria · 4′33″ breath",d:"Near-silence: only the breath floor and one rare vowel.",h:"4′33″ (1952): not silence, but everything that sounds around.",col:"#e8eef4",silence:1,g:.4},
-{id:"scream",pers:"galas",n:"Galás · scream",d:"High f0 driven through saturation, breath at the limit.",h:"Diamanda Galás: multiphonics and extreme range, F2–C#8.",col:"#ff4fd8",r:[900,2200],fs:1.15,dist:8,breath:.5,gliss:1,g:.6},
-{id:"multi",pers:"galas",n:"Galás · multiphonic",d:"Two or three simultaneous pitches from one throat.",h:"Galás: multiphonic singing, several fundamentals at once.",col:"#ff4fd8",r:[110,880],fs:1.05,ratios:[1,1.5,2.02],dist:3,g:.55},
-{id:"gliss",pers:"galas",n:"Galás · extreme gliss",d:"One continuous glide across the whole register.",h:"Galás: extreme glissandi spanning octaves.",col:"#ff4fd8",r:[150,1800],fs:1.1,vib:.01,gliss:1,g:.6},
-{id:"growl",pers:"galas",n:"Galás · growl / subharmonic",d:"f0/2 subharmonic under distortion — the throat below the throat.",h:"Galás: growl and subharmonic registers.",col:"#ff4fd8",r:[82,160],fs:.95,sub:.5,dist:6,trem:12,g:.55},
-{id:"throat",pers:"bjork",n:"Björk · throat (Tagaq)",d:"Low f0, strong tract, subharmonic and breath — Inuit throat singing.",h:"Medúlla (2004): Tanya Tagaq's throat singing.",col:"#2ee6a8",r:[82,220],fs:.9,sub:.4,breath:.35,g:.6},
-{id:"beatbox",pers:"bjork",n:"Björk · beatbox (Rahzel)",d:"Percussive noise bursts alternating with short vowel stabs.",h:"Medúlla: Rahzel's beatbox; Vespertine's microbeats.",col:"#2ee6a8",r:[160,420],fs:1,beat:1,g:.6},
-{id:"choir",pers:"bjork",n:"Björk · choir",d:"Detuned unison stack, slow vowel morph — a choir of one material.",h:"Medúlla: the Icelandic choir; an album assembled entirely from voices.",col:"#2ee6a8",r:[165,660],fs:1.05,vib:.008,leg:1,unison:1,step:2,g:.55},
-{id:"intimate",pers:"bjork",n:"Björk · intimate micro",d:"Tiny syllables at low gain, breath close to the microphone.",h:"Vespertine (2001): whispers, cards, footsteps as beats.",col:"#2ee6a8",r:[196,523],fs:1.1,micro:1,breath:.3,g:.45},
-{id:"robot",pers:"hiller",n:"Hiller · computer speech",d:"Quantized 12-EDO steps, no vibrato, square glottis — the machine voice.",h:"Hiller: synthesized speech; Aria's black squares sanction electronic devices.",col:"#e8eef4",r:[110,440],fs:1,quant:1,square:1,g:.55},
-{id:"markov",pers:"hiller",n:"Hiller · Markov syllables",d:"Syllable order jumps probabilistically — a chain that forgets.",h:"Hiller: Markov chains as compositional method (Illiac Suite).",col:"#e8eef4",r:[165,660],fs:1.05,jump:.3,step:5,g:.55}
+const AC_PCOL={berberian:"#ffe066",labarbara:"#39e6ef",cage:"#b58aff",galas:"#ff4d79",bjork:"#2ee6a8",children:"#ff4fd8",creature:"#ff7052",hiller:"#e8eef4"};
+const AC_PREF={
+berberian:{d0:"Documented vocal gesture:",h:"Cathy Berberian: «Stripsody» (1966) and Berio's «Sequenza III» (1965) — 15 vocal techniques, 44 agogic expressions."},
+labarbara:{d0:"Extended-technique recipe:",h:"Joan La Barbara: circular and ingressive singing, multiphonics, ululation, kulning — «Voice Is the Original Instrument» (1976), «Twelvesong» (1977)."},
+cage:{d0:"Aria / Song Books material:",h:"John Cage: «Aria» (1958) — color-styles, five languages, black squares for any noises or mechanical/electronic devices; «Song Books» (1970)."},
+galas:{d0:"Extreme-register recipe:",h:"Diamanda Galás: controlled Schrei, glossolalia, multiphonics, liturgical recitation — «Plague Mass» (1990), range F2–C#8."},
+bjork:{d0:"Pop-avant recipe:",h:"Björk: «Medúlla» (2004), «Vespertine» (2001) — growl, fry onsets, Icelandic diction, throat singing, self-choirs."},
+children:{d0:"Children's choir material:",h:"Straight-tone children's choir: minor-third calls, counting songs, playground chants — loft register, formants ×1.35."},
+creature:{d0:"Creature onomatopoeia:",h:"Creature dialect: cough, meow, purr, hiss, hiccup — onomatopoeia at the edge of the human, the zoo of Stripsody."},
+hiller:{d0:"Machine-speech recipe:",h:"Lejaren Hiller: computer speech, «Illiac Suite» (1957), Markov chains — the machine voice; Aria's black squares sanction electronic devices."}
+};
+/* rows: [id, syllables, register, midi-center, contour, dur, breath, drive, biphonation, vibrato, glide, art] */
+const AC_ROWS={
+berberian:[
+["tarzan-yell","a a a","modal",57,"arc",2.2,.2,.3,0,4],
+["dog-bark","k ɔ","modal",50,"fall",.3,.1,.5],
+["baby-talk","m a b a","loft",76,"leap",1.2,.3],
+["door-creak","i i","fry",40,"siren",1.4,.2,.4],
+["phone-ring","r i r i","modal",72,"stutter",1,.1],
+["sob","ə h ə","ingressive",60,"fall",1.2,.7],
+["salvo-laughter","h a h a h a","modal",67,"stutter",1.6,.3,.1],
+["tongue-click","k k","modal",60,"flat",.2,.1],
+["mutter","ə n ə m","fry",45,"flat",1.4,.3],
+["sigh","h ɔ","ingressive",62,"fall",.9,.8],
+["bel-canto","a e i o u","modal",69,"melisma",2.4,.1,0,0,5],
+["jazz-scat","d u b a d a","modal",62,"leap",1.6,.1,.1],
+["dietrich","ɔ ʃ ɔ","modal",55,"fall",1.6,.2,.1],
+["folk-nasal","e n a","modal",64,"flat",1.4,.2],
+["bird-roll","r i r i r","whistle",84,"stutter",1,.1],
+["cough","k h","modal",48,"fall",.4,.4,.4],
+["whisper-secret","s ə s","ingressive",60,"flat",1.2,.9],
+["scream-mouse","i i","whistle",88,"rise",.8,.2,.6],
+["hoot-disdain","h u","modal",58,"fall",.6,.4,.2],
+["foot-stomp","p p","modal",40,"flat",.3,.1,.5],
+["snap-clap","k p","modal",55,"flat",.3,.1,.4],
+["pained-inhale","h i","ingressive",70,"rise",.7,.9],
+["peaceful-exhale","h ɔ","ingressive",60,"fall",1,.9],
+["sexual-pleasure","a ə a","loft",72,"arc",1.4,.4,.1],
+["uga","u g a","modal",52,"flat",.6,.2,.3],
+["visage-gibber","d a t e k o","fry",50,"stutter",2,.3,.2],
+["dental-tremolo","r r r","modal",60,"stutter",1,.1],
+["rolled-r","r a","modal",62,"flat",.8,.1],
+["style-switch","a i u e","modal",66,"leap",2,.2,.1],
+["ecstatic","a a","modal",74,"rise",1.6,.2,.2,0,6],
+["dreamy","u o","loft",67,"fall",2,.4,0,0,3],
+["agitated","t k t k","modal",58,"stutter",1.2,.2,.3],
+["tender","m a","modal",64,"arc",1.8,.3,0,0,4],
+["ironic","ɔ e","modal",57,"leap",1.2,.2,.1],
+["furious","k a k","modal",60,"rise",1,.2,.6],
+["tongue-trill-lip","r r","modal",63,"stutter",.9,.2],
+["whistle-call","u i","whistle",86,"siren",1,.1],
+["cat-meow","m i a u","modal",70,"arc",1,.2,.1,0,3,"m i a u"],
+["baby-cry","a a","loft",80,"rise",1,.4,.2],
+["radio-static","s ʃ s","fry",45,"flat",.8,.6,.5]],
+labarbara:[
+["circular-drone","u","modal",50,"flat",6,.3,0,0,2],
+["inhaled-click","k","ingressive",55,"flat",.2,.5],
+["exhaled-fry","ə","fry",42,"flat",1.6,.3],
+["fry-multiphonic","ə a","fry",45,"rise",2.4,.3,.2,1],
+["octave-fifth-multi","a o","modal",52,"flat",2.6,.2,.2,1],
+["ululation-laugh","u l u l","modal",74,"stutter",1.8,.2,.1,0,5],
+["yodel-flutter","a i a i","modal",67,"yodel",1.6,.2,.1],
+["inhaled-sing","i e","ingressive",70,"arc",2,.7],
+["kulning-call","y i","whistle",88,"siren",2,.1,0,0,2],
+["kulning-long","y","whistle",90,"flat",3,.1,0,0,1],
+["microtonal-bend","o","modal",60,"siren",2.4,.2,0,0,3],
+["glottal-click-series","k k k","ingressive",58,"stutter",.9,.4],
+["overtone-focus","u i","modal",50,"flat",3,.2,0,1,1],
+["three-voices-beat","u o","modal",57,"flat",4,.1],
+["alien-newborn","a i","ingressive",76,"siren",3,.6,.5,1],
+["chibok-ululation","u l u","loft",80,"stutter",2,.2,.1,0,5],
+["sound-paint-wash","ʃ u","ingressive",55,"flat",3,.8],
+["shadow-song","o ə","fry",48,"fall",2.4,.4,.1],
+["twelvesong","e i","modal",64,"leap",2,.2,.1],
+["klee-alee","a e","loft",72,"leap",1.8,.2],
+["wind-made","h ʃ","ingressive",50,"flat",2.5,.9],
+["sigh-branch","h ə","ingressive",62,"fall",1,.8],
+["steady-tone","u","modal",55,"flat",3,.1,0,0,1],
+["subtone-speak","ə n","ingressive",52,"flat",1.6,.6],
+["multiphonic-drop","a","modal",60,"fall",2.2,.2,.2,1],
+["relaxed-octave","o","modal",50,"flat",2.6,.2,.1,1],
+["inuit-breath","h k","ingressive",55,"stutter",1.2,.8,.1],
+["swedish-cow","y e","whistle",86,"siren",1.8,.1],
+["tibetan-low","u","fry",38,"flat",3,.2,.2,1],
+["kecak-chatter","k a k a","modal",60,"stutter",1.6,.2,.2],
+["click-language","k t k","modal",58,"stutter",1,.2,.1],
+["pure-vowel-ooo","u","modal",60,"flat",3.5,.1],
+["vowel-blend-aw","ɔ u","modal",60,"flat",3,.1,0,0,1],
+["difference-tone","u i","modal",62,"flat",3.5,.1],
+["leap-gesture","a i","modal",60,"leap",1.4,.2,.1],
+["language-not-language","l u l","loft",76,"stutter",1.8,.2,.1],
+["siren-descend","i u","whistle",88,"fall",2,.1,.1],
+["breath-pillar","h","ingressive",50,"flat",2,.9],
+["flutter-joy","u l u l u","loft",82,"stutter",2,.2,.1,0,5],
+["rothko-layer","o u","modal",52,"flat",4,.2,.1,1,1]],
+cage:[
+["aria-jazz","d u b a","modal",60,"leap",1.6,.1,.1],
+["aria-contralto","a o","modal",55,"melisma",2,.1,0,0,4],
+["aria-sprechstimme","ə t ə","modal",60,"flat",1.4,.2,.1],
+["aria-dramatic","a a","modal",64,"rise",1.6,.2,.3],
+["aria-dietrich","ɔ ʃ","modal",54,"fall",1.6,.2,.1],
+["aria-coloratura","i a i","whistle",84,"leap",1.6,.1,0,0,4],
+["aria-folk","e a","modal",62,"flat",1.4,.2],
+["aria-oriental","ø y","modal",60,"siren",1.8,.2,.1,0,4],
+["aria-baby","m a b","loft",78,"leap",1.2,.3],
+["aria-nasal","e n a","modal",62,"flat",1.4,.2],
+["sq-tsk","t s t s","modal",60,"stutter",.6,.2,.2],
+["sq-birdroll","r i r","whistle",84,"stutter",.8,.1],
+["sq-bark","k ɔ","modal",50,"fall",.3,.1,.5],
+["sq-pained-inhale","h i","ingressive",70,"rise",.7,.9],
+["sq-peaceful-exhale","h ɔ","ingressive",60,"fall",1,.9],
+["sq-hoot","h u","modal",58,"fall",.6,.4,.2],
+["sq-tongueclick","k","modal",60,"flat",.2,.1],
+["sq-disgust","ə k","fry",48,"fall",.5,.3,.3],
+["sq-anger","k a","modal",60,"rise",.6,.2,.6],
+["sq-scream-mouse","i","whistle",88,"rise",.8,.2,.6],
+["sq-uga","u a","modal",52,"flat",.6,.2,.3],
+["sq-haha","h a h a","modal",66,"stutter",1,.3,.1],
+["sq-pleasure","a ə","loft",72,"arc",1.2,.4,.1],
+["armenian-word","h a m","modal",60,"flat",1,.2],
+["russian-word","n y e","modal",58,"flat",1,.2],
+["italian-word","k o n","modal",62,"flat",1,.2],
+["french-word","k ɔ ʃ","modal",60,"flat",1,.2],
+["english-word","h a r","modal",60,"flat",1,.2],
+["songbook-theater","ə m ə","fry",50,"flat",1.6,.3,.1],
+["songbook-whistle","u","whistle",86,"flat",1.4,.1],
+["songbook-hum","m","modal",55,"flat",2,.2,0,0,1],
+["songbook-slow","a","modal",57,"flat",3,.2,0,0,1],
+["color-switch","a i u e o","modal",64,"leap",2.4,.2,.1],
+["fontana-free","ə a i","modal",60,"siren",2,.3,.1],
+["vowel-consonant","k a t e","modal",60,"stutter",1.4,.2,.1],
+["any-noise","ʃ k s","fry",48,"flat",.8,.5,.4],
+["black-square","k p t","modal",55,"stutter",.7,.2,.4],
+["page-30s","a o u","modal",60,"arc",3,.2,.1],
+["indeterminacy","ə i ə","modal",60,"leap",1.6,.3,.1],
+["silent-breath","h","ingressive",50,"flat",1.5,.9]],
+galas:[
+["schrei-controlled","a a","modal",76,"rise",2,.2,.7,1,6],
+["schrei-peak","i","whistle",90,"rise",1.4,.2,.8,1],
+["multiphonic-sternum","u o","modal",45,"flat",2.6,.2,.3,1],
+["multiphonic-three","a o u","modal",50,"flat",3,.2,.3,1],
+["glossolalia","d a l a ʃ a","fry",55,"stutter",2.4,.3,.3],
+["litany-recite","p ʁ ɛ s","modal",55,"chant",3,.2,.1],
+["litany-escalate","a a a","modal",64,"rise",3,.3,.5,1],
+["litany-climax","i a","whistle",88,"rise",2,.3,.8,1],
+["near-baritone","u ɔ","modal",40,"fall",2.4,.2,.2],
+["vibrato-howl","a o","modal",78,"arc",2.4,.2,.3,0,7],
+["stutter-babble","b ʁ i d","fry",52,"stutter",1.8,.3,.2],
+["anti-melodic","ə t ə k","modal",58,"flat",1.6,.3,.2],
+["ter-vogormia","t e r v","modal",60,"chant",2.4,.2,.2],
+["plague-intone","ɔ m","modal",48,"chant",2.6,.2,.1],
+["plague-interrupt","a i","whistle",88,"rise",1,.2,.8,1],
+["wild-women","a a a","modal",72,"rise",2.6,.3,.8,1],
+["solo-scream","i","whistle",92,"rise",2,.2,.9,1],
+["keening","ɔ ɔ","modal",66,"siren",2.4,.3,.2,0,6],
+["moiroloi","e a e","modal",64,"siren",2.6,.3,.2,0,6],
+["whisper-to-scream","s a","modal",60,"rise",2.4,.5,.6,1],
+["fado-dark","ɔ u","modal",55,"fall",2.4,.2,.1,0,5],
+["gospel-growl","a","modal",58,"flat",1.8,.2,.6,1],
+["trance-repeat","a a a a","modal",62,"stutter",2.4,.2,.2],
+["sternum-nose","u i","modal",48,"rise",2.6,.2,.3,1],
+["gliss-cluster","i u i","whistle",86,"siren",2,.2,.4,1],
+["babble-cadence","b ə b ə","fry",50,"stutter",1.8,.3,.2],
+["scripture","ɔ m n","modal",46,"chant",2.6,.2,.1],
+["funeral-tickets","a ɔ","modal",60,"fall",2.4,.3,.3],
+["homicidal-love","a i a","modal",70,"leap",2.4,.3,.6,1],
+["steak-knives","k a k","modal",62,"stutter",1.6,.2,.6],
+["monomania","ə ə ə","fry",48,"flat",2.4,.3,.2],
+["devoration","d e v","modal",56,"flat",1.8,.3,.3],
+["abject-shriek","i i","whistle",92,"rise",1.6,.2,.9,1],
+["controlled-diaphragm","a","modal",72,"arc",2.4,.2,.4,0,5],
+["expressionist-schrei","a e","modal",78,"rise",2,.2,.7,1],
+["low-coffer","u","modal",38,"flat",2.6,.2,.2],
+["high-crest","i","whistle",90,"arc",2,.2,.4,0,6],
+["litany-baudelaire","p ʁ ɛ s d e","modal",55,"chant",4,.2,.2],
+["satan-prince","s a t a","modal",58,"chant",3,.2,.3],
+["exil-dieu","e g z i","modal",56,"chant",3,.2,.2]],
+bjork:[
+["growl-army","a a","modal",50,"flat",1.6,.2,.7,1],
+["fry-onset","ə a","fry",55,"rise",1.2,.3,.2],
+["glottal-catch","a a","modal",64,"stutter",1,.1,.1],
+["breathy-intimate","u o","loft",67,"fall",2,.7,0,0,2],
+["hyperballad-crack","a i","modal",72,"yodel",1.4,.2,.2],
+["wide-leap","a i","modal",60,"leap",1.4,.2,.1],
+["rubato-hook","e a o","modal",66,"melisma",2.4,.3,0,0,3],
+["icelandic-ll","a tl a","modal",64,"flat",1.2,.2,.1],
+["icelandic-oe","œ y","modal",66,"flat",1.4,.3,0,0,3],
+["rolled-r-ice","r a","modal",62,"flat",1,.2,.1],
+["devoiced-r","r̥ a","ingressive",62,"flat",1,.5,.1],
+["eth-voiced","ð a","modal",60,"flat",1.2,.3,.1],
+["self-choir","u o a","modal",64,"flat",3,.3,0,0,2],
+["oll-birtan","o l i","loft",72,"stutter",2,.3,.1],
+["vokuro-lull","u o","loft",69,"fall",2.6,.4,0,0,2],
+["katajjaq-inhale","h k","ingressive",58,"stutter",1.2,.7,.2],
+["katajjaq-exhale","k h","modal",58,"stutter",1.2,.4,.2],
+["tagaq-layer","u a","modal",55,"flat",2.6,.3,.2,1],
+["beatbox-pulse","p k p k","modal",50,"stutter",1.2,.1,.3],
+["mouths-cradle","m a ð","modal",62,"flat",2,.3,.1],
+["triumph-heart","a e a","modal",68,"leap",1.8,.2,.2],
+["animal-shriek","i","whistle",86,"rise",1,.2,.5,1],
+["strange-melisma","a e i o","modal",66,"melisma",2.4,.2,.1,0,4],
+["sonnet-choir","o u","loft",70,"flat",3,.4,0,0,2],
+["desired-const","e ə","loft",68,"fall",2,.5],
+["oceania-swell","o a","modal",64,"arc",2.6,.3,.1,0,4],
+["submarine-low","u","modal",48,"flat",2.4,.3,.1],
+["who-is-it","u i","modal",62,"leap",1.6,.2,.2],
+["where-line","e a","modal",60,"rise",1.6,.2,.4],
+["pleasure-all","e u","loft",70,"arc",2,.4,0,0,3],
+["show-forgive","o u","loft",68,"fall",2.4,.5],
+["midvikudags","i a","modal",64,"stutter",1.6,.2,.1],
+["ancestors-breath","h a","ingressive",56,"flat",2.4,.7,.2],
+["dolphin-note","i","whistle",92,"rise",.8,.1,.2],
+["chest-belt","a","modal",66,"rise",1.6,.2,.5],
+["whisper-sing","s u","ingressive",64,"flat",1.8,.8],
+["vowel-break","a e","modal",66,"yodel",1.2,.2,.1],
+["aspirate-k","k a","modal",60,"flat",.8,.3,.1],
+["micro-bend","o","modal",62,"siren",1.6,.2,.1,0,3],
+["medulla-choir","u o a e","modal",64,"flat",3.5,.3,0,0,2]],
+children:[
+["cuckoo","u u","loft",79,"fall",.8,.2],
+["minor-third","o u","loft",79,"fall",.9,.2],
+["la-la-taunt","l a l a","loft",81,"stutter",1.2,.2],
+["counting","e n e","loft",79,"flat",1.4,.2],
+["pure-a","a","loft",81,"flat",1.6,.2],
+["pure-u","u","loft",81,"flat",1.6,.2],
+["pure-i","i","loft",84,"flat",1.4,.2],
+["straight-tone","u","loft",79,"flat",2.4,.1],
+["unison-spread","a","loft",81,"flat",2.4,.2],
+["playground","e a e","loft",81,"leap",1.4,.2],
+["lullaby","o u","loft",79,"fall",2.4,.3],
+["bell-tone","i","loft",86,"flat",1.2,.1],
+["chant-round","a o a","loft",79,"flat",2,.2],
+["innocent-rise","a i","loft",81,"rise",1.4,.2],
+["innocent-fall","i a","loft",84,"fall",1.4,.2],
+["whisper-child","s a","ingressive",81,"flat",1.2,.6],
+["giggle","h i h i","loft",86,"stutter",1,.2],
+["school-yard","e a e a","loft",81,"stutter",1.6,.2],
+["soft-choir","u o","loft",79,"flat",3,.3],
+["bright-choir","i e","loft",84,"flat",2.6,.2],
+["hush","u","loft",79,"fall",1.8,.4],
+["wake","a","loft",81,"rise",1.2,.2],
+["round-song","o a o","loft",79,"melisma",2.4,.2],
+["pure-choir","a u i","loft",81,"flat",3,.2]],
+creature:[
+["cough-creature","k h","modal",48,"fall",.4,.4,.4],
+["meow","m i a u","modal",70,"arc",1,.2,.1,0,3,"m i a u"],
+["purr","r r","fry",42,"flat",1.6,.3,.2],
+["hiss","s s","fry",50,"flat",1,.5,.3],
+["ululate-zag","u l u","modal",74,"stutter",1.4,.2,.1,0,5],
+["yodel","a i a","modal",64,"yodel",1.2,.2,.1],
+["hiccup","h k","modal",55,"stutter",.5,.3,.1],
+["sob-creature","ə h","ingressive",58,"fall",1,.7],
+["laugh-creature","h a h a","modal",64,"stutter",1.2,.3,.1],
+["whistle-human","u","whistle",86,"siren",1.2,.1],
+["teeth-click","k k","modal",60,"stutter",.4,.1,.2],
+["tongue-trill","r r","modal",60,"stutter",.8,.2],
+["lip-trill","p r","modal",55,"stutter",.8,.3],
+["raspberry","p r r","fry",48,"flat",.7,.3,.3],
+["growl-creature","a","modal",45,"flat",1.2,.2,.7,1],
+["sigh-creature","h ɔ","ingressive",60,"fall",.9,.8]],
+hiller:[
+["computer-speech","d a t a","modal",55,"flat",1.4,.1,.1],
+["phoneme-text","k ə n","modal",55,"flat",1.4,.1,.1],
+["illiac-suite","e i o","modal",58,"leap",1.6,.1,.1],
+["mechanical","t k t","modal",52,"stutter",1,.1,.3],
+["synthetic-vowel","a e i o u","modal",57,"flat",2,.1,.1],
+["binary","p t p t","modal",50,"stutter",1,.1,.3],
+["algorithmic","ə k ə","modal",55,"flat",1.6,.1,.2],
+["stochastic","s t ə","modal",55,"leap",1.4,.2,.2],
+["markov","m a k","modal",55,"flat",1.4,.1,.1],
+["tape-voice","ɔ ʃ","fry",50,"flat",1.4,.3,.3],
+["formant-speech","a e","modal",56,"flat",1.6,.1,.1],
+["robot-cadence","d ə t","modal",52,"stutter",1.4,.1,.2],
+["data-read","n ə m","modal",55,"flat",1.6,.1,.1],
+["pulse-code","p k","modal",50,"stutter",.8,.1,.3],
+["vocoder","o u","modal",54,"flat",1.8,.2,.3],
+["synthetic-choir","a o","modal",57,"flat",2.4,.2,.2]]
+};
+function acRow(pers,a){
+const id=a[0],syl=a[1],reg=a[2],mi=a[3],c=a[4],dur=a[5];
+const b=a[6]||0,x=a[7]||0,m=a[8]||0,vib=a[9]||0,gl=a[10]||null,art=a[11]||null;
+const span=reg==="whistle"?[-5,7]:reg==="fry"?[-5,5]:reg==="loft"?[-4,8]:[-7,7];
+const r=[clamp(mtof(mi+span[0]),30,5800),clamp(mtof(mi+span[1]),40,6000)];
+const choir=pers==="children"||/choir|unison|round/.test(id);
+const P=AC_PREF[pers];
+return {id,pers,n:AC_PERS[pers]+" · "+id.replace(/-/g," "),
+d:P.d0+" "+reg+" register, "+c+" contour, "+dur+" s"+(b?", breath "+b:"")+(x?", drive "+x:"")+(m?", biphonation f0/2 + f0×1.5":"")+(vib?", vibrato "+vib:"")+(gl?", formant glide "+gl:"")+".",
+h:P.h,col:choir?"#ff4fd8":AC_PCOL[pers],r,reg,c,dur,b,x,m,vib,
+glide:gl?String(gl).split(" "):null,art,syl:syl.split(" "),
+fs:pers==="children"?1.35:1,q:/nasal/.test(id)?18:9,
+unison:/choir|unison|round/.test(id)?1:0,
+squares:(id==="black-square"||id==="any-noise")?1:0,
+silence:id==="silent-breath"?1:0,
+whisper:/whisper|subtone/.test(id)?1:0,
+gv:reg==="whistle"?.5:pers==="children"?.5:.6};
+}
+const AC_G=[].concat.apply([],Object.keys(AC_ROWS).map(p=>AC_ROWS[p].map(a=>acRow(p,a))));
+/* Baudelaire, «Les Litanies de Satan» (1857) — public domain, French phoneme syllables */
+const AC_LITANY=[
+"pʁɛ̃s də lɛgzil","djø vɛ̃ky","twa ki vɛ̃ky","tuʁuʁ tə ʁəlɛv","plu fɔʁ",
+"twa ki sɛ tu","gʁɑ̃ ʁwa de ʃoz","sutɛʁɛn","geʁisœʁ familje","dɛz ɑ̃gwas ymɛn",
+"twa ki mɛm o lepʁø","o paʁja modi","ɑ̃sɛɲ paʁ lamuʁ","lə gu du paʁadi",
+"twa ki dɑ̃ la dulœʁ","sɛt vjɛj mɛtʁɛs","fɛ nɛtʁ lə pleziʁ","e la vigœʁ sɑ̃ sɛs"
 ];
-function acPick(){
-const pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,c=C[ci];
-let pool;
-if(AC.persona!=="auto")pool=AC_G.filter(g=>g.pers===AC.persona);
-else{
-const d=AC_DIALECT[c.fam]||AC_DIALECT.vc;
-const ov=AC_OVERRIDE[c.n];
+function acVowelOf(w){
+const map={"ɛ":"e","ɑ":"a","ã":"a","ɔ̃":"o","œ̃":"œ","ɑ̃":"a"};
+for(const ch of String(w)){if(AC_VOWELS[ch])return ch;if(map[ch])return map[ch];}
+return "a";
+}
+/* register waves — cached PeriodicWave per register */
+const AC_WAVES={};
+function acWave(regName){
+if(AC_WAVES[regName])return AC_WAVES[regName];
+const n=32,re=new Float32Array(n),im=new Float32Array(n);
+for(let i=1;i<n;i++){
+let amp=1/i;
+if(regName==="loft")amp=1/(i*i);
+else if(regName==="whistle")amp=i===1?1:.02/i;
+else if(regName==="fry")amp=(i%2?1:.4)/i;
+else if(regName==="ingressive")amp=(i%2?.7:1)/(i*1.2);
+im[i]=amp;
+}
+return AC_WAVES[regName]=ctx.createPeriodicWave(re,im);
+}
+/* waveshaper curves — cached by quantized drive */
+const AC_CURVES={};
+function acCurve(k){
+k=Math.round((k||0)*10)/10;
+if(AC_CURVES[k])return AC_CURVES[k];
+const n=512,c=new Float32Array(n);
+for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=k>0?Math.tanh(x*(1+k*4))/Math.tanh(1+k*4):x;}
+return AC_CURVES[k]=c;
+}
+function acPick(ci){
+const c=C[ci],d=AC_DIALECT[c.fam]||AC_DIALECT.vc,ov=AC_OVERRIDE[c.n];
 const w={};
 Object.keys(d.w).forEach(p=>{w[p]=d.w[p];});
 if(ov)Object.keys(ov.w).forEach(p=>{w[p]=(w[p]||0)+ov.w[p];});
-const pref=new Set(d.pref.concat(ov&&ov.pref?ov.pref:[]));
 const list=[];
-AC_G.forEach(g=>{
-const base=w[g.pers]||0;
-if(base<=0)return;
-const n=base*(pref.has(g.id)?2:1);
-for(let i=0;i<n;i++)list.push(g);
-});
-pool=list;
+Object.keys(w).forEach(p=>{for(let i=0;i<w[p];i++)list.push(p);});
+const rng=mulberry32(seed+ci*131+AC.phCount*7);
+return list.length?list[Math.floor(rng()*list.length)]:"labarbara";
 }
-if(!pool.length)pool=AC_G;
-const rng=mulberry32(seed+pi*131+AC.count*7);
-return pool[Math.floor(rng()*pool.length)];
+function acPickGesture(pool,pref,rng){
+const list=[];
+pool.forEach(g=>{const n=pref.has(g.id)?2:1;for(let i=0;i<n;i++)list.push(g);});
+return list[Math.floor(rng()*list.length)];
 }
 function acBase(g){let f=A.f0||220;const r=g.r||[180,660],lo=r[0],hi=r[1];let guard=0;
 while(f<lo&&guard++<8)f*=2;while(f>hi&&guard++<16)f/=2;return clamp(f,lo,hi);}
-function acSyls(g,rng){
-const pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,si=pi%3;
-const fx=(C[ci].ps[si]||{}).fx||[];
-const gate=fx.find(x=>x[0]==="gate");
-let ds=gate&&gate[1].pat?gate[1].pat.map(v=>clamp(v*.8,.09,.8)):[.22,.16,.3,.14,.26];
-const n=g.burst?g.burst:clamp(Math.round(3+rng()*4),3,7);
-const out=[];
-for(let i=0;i<n;i++){
-const s=AC_SYL[Math.floor(rng()*AC_SYL.length)];
-out.push({d:g.micro?clamp(ds[i%ds.length]*.5,.06,.14):(g.burst?.07:ds[i%ds.length]),
-v:s[0]==="a"?0:s[0]==="e"?1:s[0]==="i"?2:s[0]==="o"?3:4,c:s[1],
-st:Math.round((rng()*2-1)*(g.step||3))});
+function acSyls(g,rng,dur){
+if(g.litany){
+const n=g.syl.length;
+return g.syl.map((w,i)=>({t:i*.5,d:.44,v:acVowelOf(w),syl:w,st:g.c==="rise"?7*(i/Math.max(1,n-1)):0}));
 }
+const src=(g.syl&&g.syl.length?g.syl:["a"]).slice();
+const n=src.length;
+const per=clamp((dur||g.dur||1)/Math.max(1,n),.07,.9);
+const out=[];let t=0,pend=null,vi=0;
+const nv=src.filter(s=>AC_VOWELS[s]).length||1;
+for(let i=0;i<n;i++){
+const s=src[i],def=AC_SYL[s];
+const prog=nv>1?vi/(nv-1):0;
+if(AC_VOWELS[s]){
+let st=0;const c=g.c||"flat";
+if(c==="rise")st=7*prog;
+else if(c==="fall")st=-5*prog;
+else if(c==="arc")st=5*Math.sin(Math.PI*prog);
+else if(c==="leap")st=(vi%2?7:0);
+else if(c==="yodel")st=(vi%2?12:0);
+else if(c==="siren")st=6*Math.sin(prog*Math.PI*2);
+else if(c==="melisma")st=Math.round((rng()*2-1)*5);
+const d=g.c==="stutter"?per*.55:per*.82;
+out.push({t,d,v:s,syl:(pend?pend:"")+s,st,art:pend});pend=null;vi++;
+}else if(def&&(def.t==="nasal"||def.t==="roll"||def.t==="lat")){
+out.push({t,d:per*.82,v:"u",syl:s,st:0,art:s});vi++;
+}else if(def){
+if(i<n-1&&AC_VOWELS[src[i+1]]){pend=s;}
+else{out.push({t,d:per*.6,art:s});}
+}else{
+out.push({t,d:per*.82,v:"a",syl:s,st:0});
+}
+t+=per;
+}
+if(!out.length)out.push({t:0,d:.4,v:"a",syl:"a",st:0});
 return out;
 }
 function acNoiseBuf(){
@@ -1814,70 +2374,169 @@ const b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
 const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 AC.noiseBuf=b;return b;
 }
-function acVoice(g,t0,vi,syls,base,rng){
+function acResetPhrase(){
+AC.phPlan=null;AC.phIdx=0;AC.cur=null;
+if(AC.on&&ctx)acDispose();
+}
+function acBuildPhrase(at){
+const ci=Math.floor(Math.max(0,currentPatIdx)/3)%100;
+const persona=AC.persona!=="auto"?AC.persona:acPick(ci);
+const rng=mulberry32(seed+ci*131+AC.phCount*7+Math.floor(at)*3);
+AC.phCount++;
+const dur=AC.phrase==="30"?30:AC.phrase==="50"?50:((ci===14||ci===53)?50:(rng()<.3?50:30));
+AC.phT0=at;AC.phDur=dur;AC.phIdx=0;AC.phPersona=persona;
+const plan=[];
+if(AC.litany&&persona==="galas"){
+let t=0;
+AC_LITANY.forEach((ln,i)=>{
+const words=ln.split(" ");
+const esc=i/(AC_LITANY.length-1);
+const ld=words.length*.5+.2;
+plan.push({t,g:{id:"litany-"+(i+1),pers:"galas",n:"Galás · litany "+String(i+1).padStart(2,"0")+"/18",
+d:"Monotone recitative on the stream's folded pitch, syllabic chant — escalation toward the Schrei.",
+h:"Baudelaire, «Les Litanies de Satan» (1857, public domain); Galás's liturgical recitation.",
+col:"#ff4d79",r:esc>.8?[600,1800]:[146,392],reg:esc>.8?"whistle":"modal",c:esc>.66?"rise":"chant",
+dur:ld,b:.2+esc*.3,x:esc*.7,m:esc>.5?1:0,vib:esc*4,glide:null,art:null,syl:words,
+fs:1,q:9,unison:0,squares:0,silence:0,whisper:0,gv:.55+esc*.15,litany:1,esc},dur:ld});
+t+=ld+.25;
+});
+const schrei=AC_G.find(g=>g.id==="schrei-peak")||AC_G[0];
+plan.push({t,g:schrei,dur:2.4});
+AC.phDur=Math.max(dur,t+3);
+}else{
+const pool=AC_G.filter(g=>g.pers===persona);
+const d=AC_DIALECT[C[ci].fam]||AC_DIALECT.vc,ov=AC_OVERRIDE[C[ci].n];
+const pref=new Set((d?d.pref:[]).concat(ov&&ov.pref?ov.pref:[]));
+let t=0,guard=0;
+while(t<dur-1&&guard++<64){
+const g=acPickGesture(pool.length?pool:AC_G,pref,rng);
+const gd=clamp(g.dur*(.8+rng()*.5),.25,6);
+plan.push({t,g,dur:gd});
+t+=gd+(rng()<.3?.4+rng()*.6:.08+rng()*.14);
+}
+}
+AC.phPlan=plan;
+addJournal(fmt(at),"VOICE · PHRASE "+Math.round(AC.phDur)+" s · "+(AC_PERS[persona]||persona),
+plan.length+" gestures as sub-units — breaths, pauses, rubato between them.",
+AC.phrase==="auto"?"auto length · seeded · forced 50 s on blocks 015 (Brody) / 054 (Kamin).":"fixed length · the phrase spans pattern boundaries.",
+AC_PCOL[persona]||"#ff8c5a");
+}
+function acVoice(g,t0,vi,nv,syls,base,rng){
 const nodes=[],srcs=[];
 const R=n=>{nodes.push(n);return n;},S=n=>{srcs.push(n);nodes.push(n);return n;};
-const dur=syls.reduce((a,s)=>a+s.d,0)+(g.sigh?.6:.12);
+const last=syls[syls.length-1];
+const dur=(last?last.t+last.d:.5)+.12;
 const tEnd=t0+dur;
-const rr=g.r||[180,660];
+const fs=g.fs||1;
 const out=R(ctx.createGain());
 const dyn=clamp(.4+(A.rms||0)*1.4,.25,1.3);
-out.gain.value=((g.g??.6)/Math.sqrt(Math.max(1,AC.voices)))*dyn*1.5;
+out.gain.value=((g.gv??.6)/Math.sqrt(Math.max(1,nv)))*dyn*1.5;
 const pn=R(ctx.createStereoPanner());
-pn.pan.value=AC.voices>1?clamp((vi/(AC.voices-1)*2-1)*.7,-1,1):0;
+pn.pan.value=nv>1?clamp((vi/(nv-1)*2-1)*.7,-1,1):0;
 out.connect(pn);pn.connect(VB.gain);
 const glot=R(ctx.createGain());glot.gain.value=0;
+const shaper=R(ctx.createWaveShaper());shaper.curve=acCurve(g.x||0);shaper.oversample=isMobile?"none":"2x";
+glot.connect(shaper);
+const formIn=R(ctx.createGain());formIn.gain.value=1;shaper.connect(formIn);
 const tract=R(ctx.createGain());tract.gain.value=1;
-let head=glot;
-if(g.dist){const ws=R(ctx.createWaveShaper());const n=512,cur=new Float32Array(n);
-for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cur[i]=Math.tanh(g.dist*x)/Math.tanh(g.dist);}
-ws.curve=cur;ws.oversample=isMobile?"none":"2x";glot.connect(ws);head=ws;}
 const q=g.q||9;
 const fms=[0,1,2].map(i=>{const bp=R(ctx.createBiquadFilter());bp.type="bandpass";bp.Q.value=q;
-bp.frequency.value=clamp(AC_VOWELS[0][i]*(g.fs||1),60,9000);
+bp.frequency.value=clamp(AC_VOWELS.a[i]*fs,60,9000);
 const fg=R(ctx.createGain());fg.gain.value=[1,.55,.3][i];
-head.connect(bp);bp.connect(fg);fg.connect(tract);return bp;});
-tract.connect(out);
-const fscale=g.fs||1;
-const setVowel=(v,t)=>{const V=AC_VOWELS[v]||AC_VOWELS[0];fms.forEach((bp,i)=>bp.frequency.setTargetAtTime(clamp(V[i]*fscale,60,9000),t,.045));};
-let osc=null,osc2=null,sub=null;
-const ratios=g.ratios||null;
-const mkOsc=(f,type)=>{const o=S(ctx.createOscillator());o.type=type||"sawtooth";o.frequency.setValueAtTime(clamp(f,30,6000),t0);return o;};
-if(!g.whisper&&!g.squares&&!g.silence){
-const f0=ratios?base*ratios[vi%ratios.length]:base*(g.unison?Math.pow(2,((vi-1.5)*6)/1200):1);
-osc=mkOsc(f0,g.square?"square":"sawtooth");
-osc.connect(glot);osc.start(t0);osc.stop(tEnd+.1);
-if(g.unison&&AC.voices>1){osc2=mkOsc(f0*Math.pow(2,7/1200),"sawtooth");const g2=R(ctx.createGain());g2.gain.value=.5;osc2.connect(g2);g2.connect(glot);osc2.start(t0);osc2.stop(tEnd+.1);}
-if(g.vib){const l=S(ctx.createOscillator());l.frequency.value=g.vibF||5.6;const lg=R(ctx.createGain());lg.gain.value=Math.max(1,f0*g.vib);
-l.connect(lg);lg.connect(osc.frequency);if(osc2)lg.connect(osc2.frequency);l.start(t0);l.stop(tEnd+.1);}
-if(g.sub){sub=mkOsc(Math.max(30,f0/2),"sine");const sg=R(ctx.createGain());sg.gain.value=g.sub;sub.connect(sg);sg.connect(out);sub.start(t0);sub.stop(tEnd+.1);}
-if(g.gliss){const hi=rr[1];osc.frequency.setValueAtTime(Math.max(30,base),t0);osc.frequency.exponentialRampToValueAtTime(clamp(hi,40,6000),Math.max(t0+.1,tEnd-.05));}
+formIn.connect(bp);bp.connect(fg);fg.connect(tract);return bp;});
+/* AM node inserted ONCE — rolled-r / trills modulate its depth, never re-wire the tract */
+const am=R(ctx.createGain());am.gain.value=1;
+tract.connect(am);am.connect(out);
+const hasRoll=syls.some(s=>s.art==="r")||/purr|raspberry|trill|roll/.test(g.id);
+let amLg=null;
+if(hasRoll){
+const l=S(ctx.createOscillator());l.type="sine";l.frequency.value=27;
+amLg=R(ctx.createGain());amLg.gain.value=/purr|raspberry/.test(g.id)?.3:0;
+l.connect(amLg);amLg.connect(am.gain);l.start(t0);l.stop(tEnd+.1);
 }
-if(g.trem){const l=S(ctx.createOscillator());l.frequency.value=g.trem;const lg=R(ctx.createGain());lg.gain.value=.4;
-const tg=R(ctx.createGain());tg.gain.value=.6;l.connect(lg);lg.connect(tg.gain);l.start(t0);l.stop(tEnd+.1);
-tract.disconnect();tract.connect(tg);tg.connect(out);}
+const setVowel=(v,t)=>{const V=AC_VOWELS[v]||AC_VOWELS.a;
+fms.forEach((bp,i)=>{bp.frequency.setTargetAtTime(clamp(V[i]*fs,60,9000),t,g.glide?.06:.045);});};
+const hasV=syls.some(s=>s.v);
+let osc=null;const pT=[];
+if(hasV&&!g.whisper&&!g.silence){
+const det=nv>1?Math.pow(2,((vi-(nv-1)/2)*6)/1200):1;
+const f0=clamp(base*det,30,6000);
+osc=S(ctx.createOscillator());
+osc.setPeriodicWave(acWave(g.reg||"modal"));
+osc.frequency.setValueAtTime(f0,t0);
+osc.connect(glot);osc.start(t0);osc.stop(tEnd+.1);
+pT.push({p:osc.frequency,k:1});
+if(g.m){
+const sub=S(ctx.createOscillator());sub.setPeriodicWave(acWave("modal"));
+sub.frequency.setValueAtTime(Math.max(30,f0/2),t0);
+const sg=R(ctx.createGain());sg.gain.value=.5;sub.connect(sg);sg.connect(glot);
+sub.start(t0);sub.stop(tEnd+.1);pT.push({p:sub.frequency,k:.5});
+const mod=S(ctx.createOscillator());mod.type="sine";
+mod.frequency.setValueAtTime(clamp(f0*1.5,30,8000),t0);
+const mg=R(ctx.createGain());mg.gain.value=.3;mod.connect(mg);mg.connect(glot);
+mod.start(t0);mod.stop(tEnd+.1);pT.push({p:mod.frequency,k:1.5});
+}
+if(g.vib){
+const l=S(ctx.createOscillator());l.frequency.value=5.6;
+const lg=R(ctx.createGain());lg.gain.value=Math.max(1,f0*.006*g.vib);
+l.connect(lg);lg.connect(osc.frequency);l.start(t0);l.stop(tEnd+.1);
+}
+}
+const setPitch=(f,t,leg)=>{pT.forEach(x=>{const v=clamp(f*x.k,30,8000);
+if(leg)x.p.linearRampToValueAtTime(v,t+.06);else x.p.setValueAtTime(v,t);});};
 const nb=acNoiseBuf();
-const breathSrc=S(ctx.createBufferSource());breathSrc.buffer=nb;breathSrc.loop=true;
+const breath=S(ctx.createBufferSource());breath.buffer=nb;breath.loop=true;
 const bp=R(ctx.createBiquadFilter());bp.type="bandpass";bp.frequency.value=2600;bp.Q.value=.8;
 const bg=R(ctx.createGain());bg.gain.value=0;
-breathSrc.connect(bp);bp.connect(bg);
-if(g.whisper){bg.connect(glot);}else{bg.connect(out);}
-breathSrc.start(t0);breathSrc.stop(tEnd+.1);
-const breathAmt=(g.breath!==undefined?g.breath:.18)*AC.breath*2;
-let t=t0;
-const cons=(c,ts,amt)=>{
-if(c==="p"){const s=S(ctx.createBufferSource());s.buffer=nb;const hp=R(ctx.createBiquadFilter());hp.type="highpass";hp.frequency.value=1500;
-const cg=R(ctx.createGain());cg.gain.setValueAtTime(0,ts);cg.gain.linearRampToValueAtTime(.35*amt,ts+.004);cg.gain.linearRampToValueAtTime(0,ts+.03);
-s.connect(hp);hp.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.05);}
-else if(c==="f"){bg.gain.setTargetAtTime(.3*amt,ts,.01);bg.gain.setTargetAtTime(breathAmt*.4,ts+.05,.03);}
-else if(c==="n"){const s=S(ctx.createBufferSource());s.buffer=nb;const lp=R(ctx.createBiquadFilter());lp.type="lowpass";lp.frequency.value=250;
-const cg=R(ctx.createGain());cg.gain.setValueAtTime(0,ts);cg.gain.linearRampToValueAtTime(.15*amt,ts+.01);cg.gain.linearRampToValueAtTime(0,ts+.08);
-s.connect(lp);lp.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.1);}
+breath.connect(bp);bp.connect(bg);
+if(g.whisper||g.reg==="ingressive"){bg.connect(formIn);}else{bg.connect(out);}
+breath.start(t0);breath.stop(tEnd+.1);
+const breathAmt=((g.b??.2)+(g.reg==="ingressive"?.25:0))*AC.breath*2;
+/* register-break crack — one noise burst at the yodel switch */
+if(g.c==="yodel"){
+const s=S(ctx.createBufferSource());s.buffer=nb;
+const hp=R(ctx.createBiquadFilter());hp.type="highpass";hp.frequency.value=1500;
+const cg=R(ctx.createGain());const tc=t0+dur*.5;
+cg.gain.setValueAtTime(.0001,tc);cg.gain.linearRampToValueAtTime(.5,tc+.006);cg.gain.exponentialRampToValueAtTime(.001,tc+.06);
+s.connect(hp);hp.connect(cg);cg.connect(out);s.start(tc);s.stop(tc+.09);
+}
+const cons=(c,ts,amt,cd)=>{
+const def=AC_SYL[c];if(!def)return;
+if(def.t==="stop"){
+const s=S(ctx.createBufferSource());s.buffer=nb;
+const f=R(ctx.createBiquadFilter());f.type="bandpass";f.frequency.value=def.f;f.Q.value=1.2;
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(.0001,ts);cg.gain.linearRampToValueAtTime(.4*amt,ts+.004);cg.gain.exponentialRampToValueAtTime(.001,ts+.035);
+s.connect(f);f.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.05);
+}else if(def.t==="fric"||def.t==="vfric"){
+const s=S(ctx.createBufferSource());s.buffer=nb;
+const f=R(ctx.createBiquadFilter());f.type="bandpass";f.frequency.value=def.f;f.Q.value=def.t==="vfric"?1.5:2;
+const hold=clamp(cd||.12,.05,.45);
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(.0001,ts);cg.gain.linearRampToValueAtTime((def.t==="vfric"?.16:.24)*amt,ts+.015);
+cg.gain.setValueAtTime((def.t==="vfric"?.16:.24)*amt,ts+hold*.7);cg.gain.linearRampToValueAtTime(.0001,ts+hold);
+s.connect(f);f.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+hold+.02);
+}else if(def.t==="nasal"){
+const s=S(ctx.createBufferSource());s.buffer=nb;
+const f=R(ctx.createBiquadFilter());f.type="lowpass";f.frequency.value=def.f;
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(.0001,ts);cg.gain.linearRampToValueAtTime(.12*amt,ts+.012);cg.gain.linearRampToValueAtTime(.0001,ts+.09);
+s.connect(f);f.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.11);
+}else if(def.t==="roll"){
+if(amLg){amLg.gain.setValueAtTime(.45,ts);amLg.gain.setTargetAtTime(/purr|raspberry/.test(g.id)?.3:0,ts+.22,.07);}
+}else if(def.t==="lat"){
+const s=S(ctx.createBufferSource());s.buffer=nb;
+const f=R(ctx.createBiquadFilter());f.type="bandpass";f.frequency.value=1200;f.Q.value=3;
+const cg=R(ctx.createGain());cg.gain.setValueAtTime(.0001,ts);cg.gain.linearRampToValueAtTime(.14*amt,ts+.01);cg.gain.linearRampToValueAtTime(.0001,ts+.07);
+s.connect(f);f.connect(cg);cg.connect(out);s.start(ts);s.stop(ts+.09);
+}else if(def.t==="tl"){
+cons("t",ts,amt,.04);cons("l",ts+.045,amt,.06);
+}else if(def.t==="breath"){
+bg.gain.setValueAtTime(Math.max(.0001,.35*amt*AC.breath*2),ts);bg.gain.setTargetAtTime(breathAmt*.4,ts+.08,.05);
+}
 };
 if(g.squares){
 const kinds=["tsk","stomp","bird","snap","bark","inhale","exhale","hoot","click","laugh"];
 let tt=t0;const n=5+Math.floor(rng()*3);
-for(let i=0;i<n;i++){const k=kinds[Math.floor(rng()*kinds.length)];const d=.06+rng()*.1;
+for(let i=0;i<n&&tt<tEnd-.05;i++){
+const k=kinds[Math.floor(rng()*kinds.length)];const d=.06+rng()*.1;
 const s=S(ctx.createBufferSource());s.buffer=nb;
 const f=R(ctx.createBiquadFilter());
 const cg=R(ctx.createGain());
@@ -1890,39 +2549,36 @@ else if(k==="exhale"){f.type="bandpass";f.frequency.setValueAtTime(2600,tt);f.fr
 else if(k==="hoot"){f.type="bandpass";f.frequency.value=520;f.Q.value=8;cg.gain.setValueAtTime(.4,tt);cg.gain.linearRampToValueAtTime(0,tt+d);}
 else{f.type="bandpass";f.frequency.value=1400;f.Q.value=2;cg.gain.setValueAtTime(.35,tt);cg.gain.linearRampToValueAtTime(0,tt+.05);}
 s.connect(f);f.connect(cg);cg.connect(out);s.start(tt);s.stop(tt+d+.05);
-tt+=d+.05+rng()*.12;}
-}else if(g.silence){
-const bAmt=.05*AC.breath*2;
-bg.gain.setValueAtTime(0,t0);bg.gain.linearRampToValueAtTime(bAmt,t0+.4);
-bg.gain.setValueAtTime(bAmt,Math.max(t0+.41,tEnd-.4));bg.gain.linearRampToValueAtTime(0,tEnd);
-if(osc){glot.gain.setValueAtTime(0,t0);glot.gain.setValueAtTime(0,t0+dur*.5);glot.gain.linearRampToValueAtTime(.12,t0+dur*.5+.05);glot.gain.linearRampToValueAtTime(0,t0+dur*.5+.4);setVowel(4,t0+dur*.5);}
-}else if(g.sigh){
-bg.gain.setValueAtTime(0,t0);bg.gain.linearRampToValueAtTime(.4*AC.breath*2,t0+.5);bg.gain.linearRampToValueAtTime(.1*AC.breath*2,t0+.7);bg.gain.linearRampToValueAtTime(0,tEnd);
-if(osc){glot.gain.setValueAtTime(0,t0+.6);glot.gain.linearRampToValueAtTime(.5,t0+.75);glot.gain.linearRampToValueAtTime(0,tEnd-.05);
-setVowel(4,t0+.6);setVowel(0,t0+1.1);osc.frequency.setValueAtTime(Math.max(30,base*1.2),t0+.6);osc.frequency.exponentialRampToValueAtTime(Math.max(30,base*.7),Math.max(t0+.7,tEnd-.05));}
-}else{
-syls.forEach((s,i)=>{
-const ts=t,te=t+s.d;
-const amp=g.micro?.5:(g.burst?.8:1);
-if(osc&&!g.gliss){
-let f=base*Math.pow(2,s.st/12);
-if(g.penta){const p=[0,2,4,7,9];f=base*Math.pow(2,p[Math.floor(rng()*5)]/12);}
-if(g.quant){const lo=rr[0];f=lo*Math.pow(2,Math.round(12*Math.log2(Math.max(1,f/lo)))/12);}
-f=clamp(f,rr[0],rr[1]);
-if(g.leg)osc.frequency.linearRampToValueAtTime(Math.max(30,f),ts+.06);else osc.frequency.setValueAtTime(Math.max(30,f),ts);
+tt+=d+.05+rng()*.12;
 }
+}else if(g.silence){
+const bAmt=.06*AC.breath*2;
+bg.gain.setValueAtTime(.0001,t0);bg.gain.linearRampToValueAtTime(bAmt,t0+.4);
+bg.gain.setValueAtTime(bAmt,Math.max(t0+.41,tEnd-.4));bg.gain.linearRampToValueAtTime(.0001,tEnd);
+}else{
+const leg=["siren","arc","rise","fall","melisma","chant"].indexOf(g.c)>=0;
+syls.forEach(s=>{
+const ts=t0+s.t,te=ts+s.d;
+if(s.art)cons(s.art,ts,s.v?.7:1,s.v?.05:s.d);
+if(s.v){
+const f=clamp(base*Math.pow(2,(s.st||0)/12),g.r[0],g.r[1]);
+if(osc)setPitch(f,ts,leg&&!g.litany);
+if(osc){
+const amp=g.reg==="ingressive"?.55:.9;
 glot.gain.setValueAtTime(.0001,ts);
-glot.gain.linearRampToValueAtTime(amp,ts+(g.burst?.012:.03));
-glot.gain.setValueAtTime(amp,Math.max(ts+.03,te-.05));
-glot.gain.linearRampToValueAtTime(.0001,te+.04);
+glot.gain.linearRampToValueAtTime(amp,ts+.03);
+glot.gain.setValueAtTime(amp,Math.max(ts+.031,te-.04));
+glot.gain.linearRampToValueAtTime(.0001,te+.03);
+}
 setVowel(s.v,ts);
-if(g.whisper){bg.gain.setValueAtTime(.0001,ts);bg.gain.linearRampToValueAtTime(.35*AC.breath*2,ts+.03);bg.gain.linearRampToValueAtTime(.0001,te+.04);}
-else{bg.gain.setTargetAtTime(breathAmt*.4,ts,.02);cons(s.c,ts,amp);}
-if(g.beat&&i%2===0){const s2=S(ctx.createBufferSource());s2.buffer=nb;const hp=R(ctx.createBiquadFilter());hp.type="highpass";hp.frequency.value=2000;
-const cg=R(ctx.createGain());cg.gain.setValueAtTime(.5,ts);cg.gain.exponentialRampToValueAtTime(.001,ts+.05);
-s2.connect(hp);hp.connect(cg);cg.connect(out);s2.start(ts);s2.stop(ts+.07);}
-t=te+(g.burst?.06:.05);
+if(g.whisper){
+bg.gain.setValueAtTime(.0001,ts);
+bg.gain.linearRampToValueAtTime(.35*AC.breath*2,ts+.03);
+bg.gain.linearRampToValueAtTime(.0001,te+.03);
+}
+}
 });
+if(!g.whisper)bg.gain.setTargetAtTime(breathAmt*.35,t0,.05);
 }
 VB.nodes.push(...nodes);VB.srcs.push(...srcs);
 setTimeout(()=>{
@@ -1934,21 +2590,23 @@ VB.srcs=VB.srcs.filter(s=>!ss.has(s));
 },Math.max(0,(tEnd-ctx.currentTime+.5)*1000));
 return tEnd;
 }
-function acGesture(g,t0){
-if(VB.srcs.length>260)return t0+.4;
+function acGesture(g,t0,subDur){
+if(VB.srcs.length>320)return t0+.4;
 const rng=mulberry32(seed+Math.max(0,currentPatIdx)*131+AC.count*7);
-const syls=acSyls(g,rng);
 const base=acBase(g);
-let voices=Math.max(1,Math.min(4,Math.round(AC.voices*clamp(Q,.5,1))));
-if(g.ratios)voices=Math.max(voices,Math.min(4,g.ratios.length));
+const cap=VB.srcs.length>200?3:VB.srcs.length>120?4:6;
+let voices=Math.max(1,Math.min(AC.voices,cap,Math.round(AC.voices*clamp(Q,.5,1))));
+if(!(AC.unison||g.unison))voices=1;
+const syls=acSyls(g,rng,subDur||g.dur);
 let tEnd=t0;
 for(let vi=0;vi<voices;vi++){
-try{tEnd=Math.max(tEnd,acVoice(g,t0,vi,syls,base,rng));}
+try{tEnd=Math.max(tEnd,acVoice(g,t0,vi,voices,syls,base,rng));}
 catch(e){logErr("VOICE: "+(e&&e.message||e));}
 }
-const phon=g.squares?"tsk·stomp·snap·bark":(g.silence?"breath only":syls.map(s=>"aeiou"[s.v]).join("·"));
+const phon=g.squares?"noise bursts":g.silence?"breath only":syls.filter(s=>s.syl).map(s=>s.syl).join("·");
 AC.cur={t0,t1:tEnd,name:g.n,col:g.col,pers:g.pers,persName:AC_PERS[g.pers]||g.pers,
-phon,range:g.r||null,d:g.d,h:g.h};
+phon,range:g.r||null,d:g.d,h:g.h,
+sylT:g.litany?syls.map(s=>[t0+s.t,s.syl]):null};
 AC.count++;
 addJournal(fmt(audio.currentTime||0),"VOICE · "+g.n,g.d,g.h,g.col);
 updateCastLine();
@@ -1956,15 +2614,22 @@ return tEnd;
 }
 function acTick(){
 if(!AC.on||!ctx||state!=="playing"||audio.paused)return;
-const now=ctx.currentTime;
-if(AC.nextAt<now-.4)AC.nextAt=now+.03;
+const at=audio.currentTime,now=ctx.currentTime;
+if(!AC.phPlan||at>=AC.phT0+AC.phDur||at<AC.phT0-.5)acBuildPhrase(at);
+if(AC.cur&&AC.cur.sylT){
+let ph=AC.cur.phon;
+for(let i=0;i<AC.cur.sylT.length;i++){if(AC.cur.sylT[i][0]<=now)ph=AC.cur.sylT[i][1];else break;}
+AC.cur.phon=ph;
+}
 let guard=0;
-while(AC.nextAt<now+.15&&guard++<4){
-const g=acPick();
-const t0=Math.max(AC.nextAt,now+.02);
-let tEnd=t0+.6;
-try{tEnd=acGesture(g,t0);}catch(e){AC.count++;logErr("VOICE spawn: "+(e&&e.message||e));}
-AC.nextAt=Math.max(tEnd,t0+.25)+(g.silence?.3:.08);
+while(AC.phIdx<AC.phPlan.length&&guard++<4){
+const ev=AC.phPlan[AC.phIdx];
+const evAt=AC.phT0+ev.t;
+if(evAt>at+.15)break;
+AC.phIdx++;
+if(evAt<at-.3)continue;
+const t0=Math.max(now+.02,now+(evAt-at));
+try{acGesture(ev.g,t0,ev.dur);}catch(e){AC.count++;logErr("VOICE spawn: "+(e&&e.message||e));}
 }
 }
 function acDispose(){
@@ -1991,6 +2656,7 @@ if(AC.on){if(!AC.timer)AC.timer=setInterval(acTick,25);updateAcBtn();return true
 VB.gain.gain.cancelScheduledValues(ctx.currentTime);
 VB.gain.gain.setTargetAtTime(1,ctx.currentTime,.06);
 AC.on=true;AC.latch=true;AC.nextAt=ctx.currentTime+.03;AC.count++;
+acResetPhrase();
 if(state!=="playing"){play();}
 if(!AC.timer)AC.timer=setInterval(acTick,25);
 acTick();
@@ -2033,10 +2699,14 @@ audio.addEventListener("pause",()=>{if(AC.on){AC.resume=true;acSet(false);}});
 audio.addEventListener("ended",()=>{AC.resume=false;acFullOff();});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#resetBtn")){
 AC.voices=2;AC.duck=.65;AC.persona="auto";AC.breath=.5;
+AC.litany=false;AC.phrase="auto";AC.unison=true;
 $("mAcV").value="2";$("vAcV").textContent="2";
 $("mAcD").value="0.65";$("vAcD").textContent="65%";
 $("mAcP").value="auto";$("mAcB").value="0.5";$("vAcB").textContent="50%";
-acFullOff();tickerKey="";updateCastLine();}});
+$("mAcPh").value="auto";
+const lb=$("litBtn");lb.classList.remove("on");lb.textContent="litany off";lb.setAttribute("aria-pressed","false");
+const ub=$("uniBtn");ub.classList.add("on");ub.textContent="unison on";ub.setAttribute("aria-pressed","true");
+acFullOff();acResetPhrase();tickerKey="";updateCastLine();renderDiag();}});
 })();
 function toggleRec(){
 if(!srcDur||!ensureCtx())return;
@@ -2083,19 +2753,27 @@ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(u),4000);
 }
 function manifest(){
-return JSON.stringify({project:"REDUCTIONS · continuous stream",version:8,
+return JSON.stringify({project:"REDUCTIONS · continuous stream",version:9,
 structure:"100 composers × 3 patterns × 10 s over a continuous stream",
 source:srcName,duration:srcDur,
 architecture:"<audio> + createMediaElementSource + 4 s ring buffer + two crossfade buses with per-slot bed + third voice bus",
 taxonomy:"Trevor Wishart, Audible Design (1994)",fidelity:FID,families:FAMS,mixer:mix,quality:Q,
-voice:{engine:"source–filter glottal synthesis: glottal source → formant tract → breath, on a third bus; single 25 ms scheduler with 0.15 s lookahead",
-lineage:["Berio / Berberian · Sequenza III, Thema","Cage · Aria (color = style; black squares = mechanical/electronic voice), 4'33\"","Diamanda Galás · multiphonics, scream, gliss","Björk · Medúlla (throat, beatbox, choir), Vespertine","Lejaren Hiller · computer speech, Markov"],
+voice:{engine:"source–filter glottal synthesis: glottal source → formant tract → breath, on a third bus; one 25 ms scheduler (AC.timer) with 0.15 s lookahead; phrase composer on audio.currentTime",
+lexiconCount:AC_G.length,personas:AC_PERS,
+registers:["modal","fry","loft","whistle","ingressive"],
+biphonation:"f0/2 sub-oscillator + f0×1.5 intermodulation through a cached waveshaper",
+articulation:"p/t/k stops, f/s/ð fricatives, n/m nasals, r rolled (27 Hz AM, inserted once), l lateral, tl = Icelandic ll, h breath; register-break crack on yodel",
+children:"formant scale ×1.35, loft-dominant straight tone; choir gestures render magenta #ff4fd8",
+phrase:{mode:AC.phrase,lengths:[30,50],auto:"seeded-random; forced 50 s on echo blocks 015 (Brody, ci 14) and 054 (Kamin, ci 53)",clock:"audio.currentTime; rebuilt on expiry / casting / phrase / litany change / VOICE on / seek — never on 10 s pattern boundaries"},
+litany:{enabled:AC.litany,activeWhen:"litany on AND persona galas (auto-cast or manual)",text:"Baudelaire, «Les Litanies de Satan» (1857, public domain)",form:"French phoneme syllables, monotone recitative escalating to Schrei",lines:AC_LITANY},
+lineage:["Berio / Berberian · Sequenza III, Thema, Stripsody","Joan La Barbara · circular & ingressive singing, multiphonics, ululation, kulning","Cage · Aria (color = style; black squares = mechanical/electronic voice), Song Books, 4'33\"","Diamanda Galás · controlled Schrei, glossolalia, litany","Björk · Medúlla (throat, beatbox, self-choirs), Vespertine","children · straight-tone choir, minor-third calls","creature · cough, meow, purr, hiss — onomatopoeia","Lejaren Hiller · computer speech, Markov"],
 button:"VOICE · press once = non-stop choir with the stream (VOICE) · press again or key A = release · pause keeps the mode, play resumes it",
 casting:"auto = dialect of the current composer family (8 dialects) with documented composer overrides; manual = one locked persona",
 dialects:AC_DIALECT,overrides:AC_OVERRIDE,
 signalStrip:"neon cyber band under the ring: one running line with logical markers — ◉ persona, ✦ gesture, ⌁ phonemes, ∿ f0, ◈ dialect, ▣ voices. No chronometry. The hairline rail below it scrubs the stream.",
-controls:{voices:AC.voices,duck:AC.duck,persona:AC.persona,breath:AC.breath},
-gestures:AC_G.map(g=>({id:g.id,persona:g.pers,name:g.n,principle:g.d,reference:g.h,range:g.r||null}))},
+controls:{voices:AC.voices,duck:AC.duck,persona:AC.persona,breath:AC.breath,phrase:AC.phrase,litany:AC.litany,unison:AC.unison},
+adaptiveCap:"6→4→3 voices by VB.srcs load (>120 → 4, >200 → 3)",
+gestures:AC_G.map(g=>({id:g.id,persona:g.pers,name:g.n,principle:g.d,reference:g.h,range:g.r,register:g.reg,contour:g.c,duration:g.dur}))},
 composers:C.map((c,i)=>({no:i+1,name:c.n,years:c.y,family:c.fam,voiceDialect:(AC_DIALECT[c.fam]||{}).n,
 patterns:c.ps.map((p,j)=>({slot:j+1,title:p.t,fidelity:p.k,principle:p.d,reference:p.h,bed:bedOf(i*3+j),fx:p.fx}))}))},null,1);
 }
@@ -2119,12 +2797,24 @@ var s=["# REDUCTIONS · continuous stream",
 "",
 "## Voice · reduction to voice",
 "- A third bus carries a synthetic choir: glottal source → formant tract → breath.",
+"- Lexicon: "+AC_G.length+" gesture recipes across 8 personas — Berberian, La Barbara, Cage (Aria / Song Books),",
+"  Galás, Björk, children, creature, Hiller.",
+"- Registers modal / fry / loft / whistle / ingressive are cached PeriodicWave tables;",
+"  biphonation = f0/2 sub + f0×1.5 intermodulation; waveshaper curves are cached.",
+"- Rolled-r = 27 Hz AM inserted once per voice; Icelandic ll = [tl]; register-break crack on yodel;",
+"  articulation p/t/k, f/s/ð, n/m, r/l, h; formant glides (meow m→i→a→u).",
+"- Children: formant scale ×1.35, loft-dominant straight tone. Choir gestures render magenta #ff4fd8.",
 "- Press VOICE once: the choir sings NON-STOP together with the stream (label VOICE).",
 "- Press again (or key A) to release it. Pause keeps the mode; play resumes it.",
-"- One button, one casting select, three sliders — no switchboard.",
+"- Phrase composer: 30 s or 50 s arcs on audio.currentTime; auto is seeded-random,",
+"  forced 50 s on echo blocks 015 (Brody) and 054 (Kamin). Gestures are sub-units",
+"  with breaths, pauses and rubato; the phrase is NOT rebuilt on 10 s pattern boundaries.",
+"- Litany toggle: Baudelaire, «Les Litanies de Satan» (1857, public domain) as French phoneme",
+"  syllables — monotone recitative escalating to Schrei; active when the persona is Galás.",
+"- Choir unison toggle: detune per voice + panorama spread; adaptive voice cap 6→4→3 by load.",
 "- Casting auto = the dialect of the current composer FAMILY, with documented overrides",
 "  for Berio, Cage, Björk and Hiller. The voice comments on the reduction instead of covering it.",
-"- One 25 ms scheduler casts gestures with 0.15 s lookahead; a failed gesture never stops the flow.",
+"- One 25 ms scheduler with 0.15 s lookahead; a failed gesture never stops the flow.",
 "- Rhythm and phonemes come from the code and the stream's attacks; pitch and dynamics from your file.",
 "- The electronics duck underneath (duck slider) — never to full zero.",
 "",
@@ -2139,8 +2829,8 @@ s+="- The hairline rail underneath still scrubs, with keyboard and ARIA."+NL;
 s+=NL+"## Manifest"+NL;
 C.forEach((c,i)=>{s+="### "+String(i+1).padStart(3,"0")+". "+c.n+" ("+c.y+") · "+FAMS[c.fam].n+" → "+(AC_DIALECT[c.fam]||{}).n+NL;
 c.ps.forEach((p,j)=>{s+="- **"+(j+1)+"/3 "+p.t+"** ["+p.k+"] bed "+bedOf(i*3+j)+" — "+p.d+" _"+p.h+"_"+NL;});s+=NL;});
-s+="## Voice gesture pool"+NL;
-AC_G.forEach(g=>{s+="- **"+g.n+"** — "+g.d+" _"+g.h+"_"+NL;});
+s+="## Voice gesture lexicon · "+AC_G.length+" recipes"+NL;
+AC_G.forEach(g=>{s+="- **"+g.n+"** ["+g.reg+" · "+g.c+" · "+g.dur+" s] — "+g.d+" _"+g.h+"_"+NL;});
 return s;
 }
 function renderDiag(){
@@ -2159,6 +2849,10 @@ const rows=[
 ["voice",AC.on?"singing":(AC.resume?"paused · will resume":"off")],
 ["voice bus nodes",VB.nodes.length],
 ["voices / casting",AC.voices+" · "+AC.persona],
+["phrase",AC.phrase+(AC.phPlan?" · "+Math.round(AC.phDur)+" s · "+AC.phIdx+"/"+AC.phPlan.length:"")],
+["litany",AC.litany?(AC.on&&AC.phPersona==="galas"?"active · Baudelaire":"armed · waits for galas"):"off"],
+["unison",AC.unison?"on":"off"],
+["lexicon",AC_G.length+" gestures · "+Object.keys(AC_PERS).length+" personas"],
 ["dialect",AC.persona==="auto"?d.n:"manual override"],
 ["gesture",AC.cur?AC.cur.name:"—"],
 ["phonemes",AC.cur?AC.cur.phon:"—"],
@@ -2426,7 +3120,7 @@ g.strokeStyle="rgba(255,184,77,.75)"; g.lineWidth=2; g.stroke();
 var ACw=window.__AC;
 if(ACw&&ACw.on){
 g.beginPath(); g.arc(cx,cy,R-26,-Math.PI/2,-Math.PI/2+(ACw.prog||0)*TAU);
-g.strokeStyle="#ff8c5a"; g.lineWidth=2.5+(ACw.level||0)*3.5; g.globalAlpha=.9; g.stroke(); g.globalAlpha=1;
+g.strokeStyle=ACw.col||"#ff8c5a"; g.lineWidth=2.5+(ACw.level||0)*3.5; g.globalAlpha=.9; g.stroke(); g.globalAlpha=1;
 g.beginPath(); g.arc(cx+Math.cos(-Math.PI/2+(ACw.prog||0)*TAU)*(R-26),cy+Math.sin(-Math.PI/2+(ACw.prog||0)*TAU)*(R-26),3.5,0,TAU);
 g.fillStyle=ACw.col||"#ff8c5a"; g.fill();
 }
@@ -2589,7 +3283,7 @@ applyMix();saveMix();
 .cb-item .vl,.cb-item .mk,.cb-sep{text-shadow:none!important}
 .cb-sep{animation:none!important}
 </style>
-  <style>
+<style>
 #vticker{opacity:.15;transition:opacity .5s ease,border-color .4s ease}
 #vticker.awake{opacity:1}
 #vticker .cb-view{opacity:0;transition:opacity .5s ease}
@@ -2598,59 +3292,59 @@ applyMix();saveMix();
 <script>
 (function(){
 var band=document.getElementById("vticker"),
-    runA=document.getElementById("vtRunA"),
-    runB=document.getElementById("vtRunB"),
-    track=document.getElementById("vtTrack");
+runA=document.getElementById("vtRunA"),
+runB=document.getElementById("vtRunB"),
+track=document.getElementById("vtTrack");
 if(!band||!runA||!runB||!track)return;
 var off=0,w=0,last="";
 function it(m,v,c){return '<span class="cb-item"><span class="mk" style="color:'+c+'">'+m+'</span><span class="vl" style="color:'+c+'">'+v+'</span></span>';}
 function build(){
-  var pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,si=pi%3;
-  var c=C[ci]||{n:"—",fam:"sp",ps:[{}]},pat=(c.ps&&c.ps[si])||{};
-  var fc=(FAMS[c.fam]||FAMS.sp).c,p=[];
-  if(AC.on&&AC.cur){
-    var g=AC.cur,d=(typeof AC_DIALECT!=="undefined"&&AC_DIALECT[c.fam])||{n:"voice"};
-    p.push(it("◉",g.persName||g.pers,g.col));
-    p.push(it("✦",(g.name||"").split("· ").pop(),g.col));
-    p.push(it("⌁",g.phon||"—","#ffd08a"));
-    p.push(it("∿",Math.round(A.f0)+" hz","#39e6ef"));
-    p.push(it("◈",d.n,fc));
-  }else{
-    p.push(it("№",String(ci+1).padStart(3,"0")+" / 100",fc));
-    p.push(it("✦",c.n,"#f1f4f6"));
-    p.push(it("◈",(FAMS[c.fam]||FAMS.sp).n,fc));
-    p.push(it("▤",pat.t||"—","#ffb84d"));
-  }
-  return p.join('<span class="cb-sep">◆</span>');
+var pi=Math.max(0,currentPatIdx),ci=Math.floor(pi/3)%100,si=pi%3;
+var c=C[ci]||{n:"—",fam:"sp",ps:[{}]},pat=(c.ps&&c.ps[si])||{};
+var fc=(FAMS[c.fam]||FAMS.sp).c,p=[];
+if(AC.on&&AC.cur){
+var g=AC.cur,d=(typeof AC_DIALECT!=="undefined"&&AC_DIALECT[c.fam])||{n:"voice"};
+p.push(it("◉",g.persName||g.pers,g.col));
+p.push(it("✦",(g.name||"").split("· ").pop(),g.col));
+p.push(it("⌁",g.phon||"—","#ffd08a"));
+p.push(it("∿",Math.round(A.f0)+" hz","#39e6ef"));
+p.push(it("◈",d.n,fc));
+}else{
+p.push(it("№",String(ci+1).padStart(3,"0")+" / 100",fc));
+p.push(it("✦",c.n,"#f1f4f6"));
+p.push(it("◈",(FAMS[c.fam]||FAMS.sp).n,fc));
+p.push(it("▤",pat.t||"—","#ffb84d"));
+}
+return p.join('<span class="cb-sep">◆</span>');
 }
 function sync(){
-  var awake=(state==="playing")||AC.on;
-  band.classList.toggle("awake",awake);
-  band.classList.toggle("voice",AC.on);
-  var k=[awake?1:0,AC.on?1:0,AC.cur?AC.cur.t0:0,currentPatIdx,AC.voices].join("|");
-  if(k===last)return;
-  last=k;
-  var h=awake?build():"";
-  runA.innerHTML=h;runB.innerHTML=h;
-  w=awake?(runA.getBoundingClientRect().width||0):0;
-  if(w>0&&off>w)off%=w;
+var awake=(state==="playing")||AC.on;
+band.classList.toggle("awake",awake);
+band.classList.toggle("voice",AC.on);
+var k=[awake?1:0,AC.on?1:0,AC.cur?AC.cur.t0:0,currentPatIdx,AC.voices].join("|");
+if(k===last)return;
+last=k;
+var h=awake?build():"";
+runA.innerHTML=h;runB.innerHTML=h;
+w=awake?(runA.getBoundingClientRect().width||0):0;
+if(w>0&&off>w)off%=w;
 }
 function tick(dt){
-  if(!((state==="playing")||AC.on)||!w)return;
-  off+=dt*(AC.on?70:48);
-  if(off>=w)off-=w;
-  track.style.transform="translate3d("+(-off).toFixed(2)+"px,0,0)";
+if(!((state==="playing")||AC.on)||!w)return;
+off+=dt*(AC.on?70:48);
+if(off>=w)off-=w;
+track.style.transform="translate3d("+(-off).toFixed(2)+"px,0,0)";
 }
 window.tickerSync=sync;window.tickerTick=tick;window.tickerHTML=build;
 })();
 </script>
-  <style>#vticker,.cyberband{display:none!important}</style>
+<style>#vticker,.cyberband{display:none!important}</style>
 <script>
 window.tickerSync=function(){};
 window.tickerTick=function(){};
 window.tickerHTML=function(){return "";};
 </script>
-  <style>
+<style>
 .transport,.legend{display:none!important}
 .hint{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .hint .hl{display:block;line-height:1.5}
@@ -2668,7 +3362,7 @@ var lines=[
 h.innerHTML=lines.map(function(l){return '<span class="hl">'+l+'</span>';}).join("");
 })();
 </script>
-  <style>
+<style>
 .hint{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .hint .hl{display:flex;align-items:baseline;line-height:1.5}
 .hint .hb{flex:none;width:10px}
@@ -2689,7 +3383,7 @@ return '<span class="hl"><span class="hb">·</span><span class="ht">'+l+"</span>
 }).join("");
 })();
 </script>
-  <style>
+<style>
 #hypno-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:1500px}
 #hypno-bg canvas{position:absolute;inset:0;width:100%;height:100%}
 #hypno-bg .mobius-wrap{position:absolute;top:50%;left:50%;width:600px;height:200px;margin-top:-100px;margin-left:-300px;transform-style:preserve-3d;animation:hmob 25s infinite linear;opacity:.6}
@@ -2709,50 +3403,51 @@ var c=cv.getContext("2d"),W,H,t=0;
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
 addEventListener("resize",rs);rs();
 function draw(){
- requestAnimationFrame(draw);
- if(document.hidden)return;
- t+=0.02;
- c.fillStyle="rgba(5,5,15,0.08)";c.fillRect(0,0,W,H);
- var md=Math.max(W,H);
- c.save();c.translate(W/2,H/2);
- for(var i=80;i>0;i--){var f=i/80,r=md*f*0.8;
-  c.strokeStyle="hsla("+((t*40+i*4)%360)+",90%,40%,0.15)";c.lineWidth=2;
-  c.beginPath();
-  for(var j=0;j<=8;j++){var a=j/8*Math.PI*2,wv=Math.sin(a*4+t+i*0.2)*40,rr=r+wv;
-   var x=Math.cos(a)*rr,y=Math.sin(a)*rr;j?c.lineTo(x,y):c.moveTo(x,y);}
-  c.closePath();c.rotate(0.02+Math.sin(t*0.1)*0.005);c.stroke();}
- c.restore();
- c.save();c.translate(W/2,H/2);
- for(var k=0;k<55;k++){
-  c.strokeStyle="hsl("+((t*150+k*6)%360)+",100%,65%)";c.lineWidth=2.5;
-  var rad=(Math.sin(t*1.5+k*0.1)*90+140);
-  c.beginPath();c.ellipse(0,0,rad,rad*0.45,0,0,Math.PI*2);c.stroke();
-  c.rotate(0.05);}
- c.restore();
+requestAnimationFrame(draw);
+if(document.hidden)return;
+t+=0.02;
+c.fillStyle="rgba(5,5,15,0.08)";c.fillRect(0,0,W,H);
+var md=Math.max(W,H);
+c.save();c.translate(W/2,H/2);
+for(var i=80;i>0;i--){var f=i/80,r=md*f*0.8;
+c.strokeStyle="hsla("+((t*40+i*4)%360)+",90%,40%,0.15)";c.lineWidth=2;
+c.beginPath();
+for(var j=0;j<=8;j++){var a=j/8*Math.PI*2,wv=Math.sin(a*4+t+i*0.2)*40,rr=r+wv;
+var x=Math.cos(a)*rr,y=Math.sin(a)*rr;j?c.lineTo(x,y):c.moveTo(x,y);}
+c.closePath();c.rotate(0.02+Math.sin(t*0.1)*0.005);c.stroke();}
+c.restore();
+c.save();c.translate(W/2,H/2);
+for(var k=0;k<55;k++){
+c.strokeStyle="hsl("+((t*150+k*6)%360)+",100%,65%)";c.lineWidth=2.5;
+var rad=(Math.sin(t*1.5+k*0.1)*90+140);
+c.beginPath();c.ellipse(0,0,rad,rad*0.45,0,0,Math.PI*2);c.stroke();
+c.rotate(0.05);}
+c.restore();
 }
 draw();
 })();
 </script>
-  <style>
+<style>
 /* ── glass: the Möbius breathes through the panels ──
-   tint keeps the small mono text legible; blur softens the swarm into fog.
-   degrades gracefully: no backdrop-filter support → tint alone still glows. */
+tint keeps the small mono text legible; blur softens the swarm into fog.
+degrades gracefully: no backdrop-filter support → tint alone still glows. */
 .panel{
-  background:rgba(9,11,14,.40);
-  box-shadow:0 16px 44px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.05) inset
+background:rgba(9,11,14,.40);
+box-shadow:0 16px 44px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.05) inset
 }
 footer .fbox{
-  background:rgba(13,15,18,.42)
+background:rgba(13,15,18,.42)
 }
 @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
-  .panel{
-    -webkit-backdrop-filter:blur(16px) saturate(1.45);
-    backdrop-filter:blur(16px) saturate(1.45)
-  }
-  footer .fbox{
-    -webkit-backdrop-filter:blur(12px) saturate(1.3);
-    backdrop-filter:blur(12px) saturate(1.3)
-  }
+.panel{
+-webkit-backdrop-filter:blur(16px) saturate(1.45);
+backdrop-filter:blur(16px) saturate(1.45)
+}
+footer .fbox{
+-webkit-backdrop-filter:blur(12px) saturate(1.3);
+backdrop-filter:blur(12px) saturate(1.3)
+}
 }
 </style>
 </html>
+```
