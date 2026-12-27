@@ -314,8 +314,8 @@ footer .fbox{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!im
 #acapBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
 #acapBtn.latched{animation:acpulse 1.6s ease-in-out infinite}
 @keyframes acpulse{50%{box-shadow:0 0 32px var(--acgl),inset 0 0 30px var(--acgl)}}
-#litBtn,#uniBtn{width:100%;min-height:30px;background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
-#litBtn.on,#uniBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
+#uniBtn{width:100%;min-height:30px;background:transparent;border-color:var(--line2);color:var(--mut);box-shadow:none}
+#uniBtn.on{background:var(--acbg2);border-color:var(--ac);color:#fff;box-shadow:0 0 18px var(--acgl),inset 0 0 20px var(--acgl)}
 #demoBtn.demo-on{
 background:var(--acbg2);
 border-color:var(--ac);
@@ -359,7 +359,7 @@ return r;
 .ri-title{font:700 1.1em var(--disp);color:var(--amber);line-height:1.2}
 .ri-desc{color:var(--ink);font-size:.95em}
 .ri-hist{color:var(--ink);font-size:.85em;font-style:italic;border-top:1px solid var(--line2);padding-top:.45em}
-.ri-time{font-family:var(--mono);color:var(--dim);font-size:.78em}
+.ri-time{font-family:var(--mono);color:#e8eef4;font-size:.78em}
 .ri-ac{font-family:var(--mono);font-size:.72em;letter-spacing:.08em;color:#ff8c5a;display:none;text-transform:uppercase}
 </style>
 </head>
@@ -452,7 +452,6 @@ return r;
 <div class="ctl ac-blue"><label>casting</label><select id="mAcP"><option value="auto">auto · score</option><option value="berberian">Berberian</option><option value="labarbara">La Barbara</option><option value="cage">Cage / Aria</option><option value="galas">Galás</option><option value="bjork">Björk</option><option value="children">children</option><option value="creature">creature</option><option value="hiller">Hiller robot</option></select></div>
 <div class="ctl ac-breath"><label>breath <b id="vAcB">50%</b></label><input type="range" id="mAcB" min="0" max="1" step="0.01" value="0.5"></div>
 <div class="ctl ac-lime"><label>phrase length</label><select id="mAcPh"><option value="auto">auto · 30/50 s</option><option value="30">30 s</option><option value="50">50 s</option></select></div>
-<div class="ctl ac-pink"><label>litany · baudelaire</label><button id="litBtn" aria-pressed="false">litany off</button></div>
 <div class="ctl ac-magenta"><label>choir unison</label><button id="uniBtn" class="on" aria-pressed="true">unison on</button></div>
 </div>
 <div class="castline" id="castLine">
@@ -508,7 +507,7 @@ The ring buffer (the last ~4 s of live signal) serves the granulator, clouds, re
 <b>Voice · reduction to voice.</b> The third bus is a lexicon-driven choir: <b>256 gesture recipes across 8 personas</b> — Berberian (Stripsody / Sequenza III), La Barbara (circular and ingressive singing, multiphonics, ululation, kulning), Cage (Aria's color-styles, five languages, black squares, Song Books), Galás (controlled Schrei, glossolalia), Björk (growl, fry onsets, Icelandic diction, Medúlla self-choirs), a straight-tone <b>children</b> choir, a <b>creature</b> dialect (cough, meow, purr, hiss) and Hiller's machine speech.
 Registers <code>modal / fry / loft / whistle / ingressive</code> are cached PeriodicWave tables; biphonation adds an f0/2 sub-oscillator and f0×1.5 intermodulation; waveshaper curves are cached; rolled-r is 27 Hz AM inserted once per voice; Icelandic ll = [tl]; articulation p/t/k, f/s/ð, n/m, r/l, h.
 The phrase composer builds <b>30 s or 50 s</b> arcs on the stream clock — auto is seeded, blocks 015 (Brody) and 054 (Kamin) force 50 s. Gestures are sub-units with breaths, pauses and rubato; the phrase is not rebuilt on 10 s pattern boundaries. Casting follows the family of the current block (8 dialects); manual casting locks one persona.
-Litany toggle: Baudelaire, «Les Litanies de Satan» (1857, public domain) as French phoneme syllables — monotone recitative escalating to Schrei, active only when the persona is Galás. Children scale formants ×1.35 and stay in loft. Choir gestures render <b>magenta #ff4fd8</b> against the white limiter, including the ring's inner voice arc. One 25 ms scheduler, 0.15 s lookahead, adaptive voice cap 6→4→3. Free software, CC0.
+Litany is woven into the Galás casting: Baudelaire, «Les Litanies de Satan» (1857, public domain) as French phoneme syllables — monotone recitative escalating to Schrei on a seeded share of her phrases. Children scale formants ×1.35 and stay in loft. Choir gestures render <b>magenta #ff4fd8</b> against the white limiter, including the ring's inner voice arc. One 25 ms scheduler, 0.15 s lookahead, adaptive voice cap 6→4→3. Free software, CC0.
 </div>
 <div class="fbox">
 <b>Method.</b> Levels: <b>d</b> — documented technique, <b>r</b> — reconstruction, <b>i</b> — free interpretation. Transformation taxonomy — Trevor Wishart, "Audible Design" (1994).
@@ -926,7 +925,7 @@ const buses={A:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpe
 B:{gain:null,input:null,bed:null,wet:null,nodes:[],srcs:[],grainSpecs:[],patIdx:-1,bedPattern:.5,bedOverride:undefined,bedAuto:false,rmsOscs:null}};
 const VB={gain:null,an:null,nodes:[],srcs:[]};
 const AC={on:false,latch:false,held:false,voices:2,duck:.65,persona:"auto",breath:.5,nextAt:0,count:0,cur:null,noiseBuf:null,timer:null,pressTimer:null,resume:false,level:0,
-phrase:"auto",litany:false,unison:true,phT0:0,phDur:0,phPlan:null,phIdx:0,phPersona:null,phCount:0};
+phrase:"auto",unison:true,phT0:0,phDur:0,phPlan:null,phIdx:0,phPersona:null,phCount:0};
 window.__AC={on:false,color:"#ff8c5a",prog:0,name:"",col:"#ff8c5a",level:0};
 let activeBus="A",currentPatIdx=-1,currentPatIdxTarget=-1,switchTimer=null,state="empty",muted=false,loopBlock=false,loopAnchor=-1;
 let objURL=null,srcName="",srcDur=0,scoreBlocks=100,seed=20261117,wakeLock=null,recorder=null,recChunks=[],recURL=null;
@@ -1898,15 +1897,6 @@ $("mAcPh").addEventListener("change",()=>{AC.phrase=$("mAcPh").value;acResetPhra
 addJournal(fmt(audio.currentTime||0),"VOICE · PHRASE → "+(AC.phrase==="auto"?"auto · 30/50 s":AC.phrase+" s"),
 AC.phrase==="auto"?"Seeded phrase length; blocks 015 (Brody) and 054 (Kamin) force 50 s.":"Fixed phrase length over the stream clock.",
 "The phrase rebuilds on expiry, never on 10 s pattern boundaries.",FAMS.vc.c);});
-$("litBtn").classList.toggle("on",AC.litany);
-$("litBtn").textContent=AC.litany?"litany on":"litany off";
-$("litBtn").setAttribute("aria-pressed",String(AC.litany));
-$("litBtn").addEventListener("click",()=>{AC.litany=!AC.litany;
-const b=$("litBtn");b.classList.toggle("on",AC.litany);b.textContent=AC.litany?"litany on":"litany off";
-b.setAttribute("aria-pressed",String(AC.litany));acResetPhrase();renderDiag();
-addJournal(fmt(audio.currentTime||0),"VOICE · LITANY "+(AC.litany?"ON":"OFF"),
-AC.litany?"Baudelaire, «Les Litanies de Satan» — French phoneme syllables, monotone recitative escalating to Schrei. Active when the persona is Galás.":"Litany released; the lexicon resumes.",
-"Text: 1857, public domain.","#ff4d79");});
 $("uniBtn").classList.toggle("on",AC.unison);
 $("uniBtn").textContent=AC.unison?"unison on":"unison off";
 $("uniBtn").setAttribute("aria-pressed",String(AC.unison));
@@ -1956,7 +1946,8 @@ rebuilt on 10 s pattern boundaries. One 25 ms scheduler (AC.timer from
 acSet), 0.15 s lookahead, adaptive voice cap 6→4→3 by VB.srcs load.
 Litany: Baudelaire, «Les Litanies de Satan» (1857, public domain),
 French phoneme syllables, monotone recitative escalating to Schrei —
-active when litany is on AND the persona is galas (auto or manual). */
+woven into the Galás casting: when the persona is galas (auto or manual),
+a seeded share of phrases becomes the full 18-line recitative. */
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 const AC_VOWELS={a:[730,1090,2440],e:[530,1840,2480],i:[270,2290,3010],o:[570,840,2410],u:[300,870,2240],
 "ø":[400,1700,2600],y:[270,1900,2700],"œ":[500,1500,2500],"ə":[500,1500,2500],"ɔ":[500,900,2400],"ɛ":[610,1720,2410]};
@@ -2386,7 +2377,7 @@ AC.phCount++;
 const dur=AC.phrase==="30"?30:AC.phrase==="50"?50:((ci===14||ci===53)?50:(rng()<.3?50:30));
 AC.phT0=at;AC.phDur=dur;AC.phIdx=0;AC.phPersona=persona;
 const plan=[];
-if(AC.litany&&persona==="galas"){
+if(persona==="galas"&&rng()<.4){
 let t=0;
 AC_LITANY.forEach((ln,i)=>{
 const words=ln.split(" ");
@@ -2416,8 +2407,9 @@ t+=gd+(rng()<.3?.4+rng()*.6:.08+rng()*.14);
 }
 }
 AC.phPlan=plan;
-addJournal(fmt(at),"VOICE · PHRASE "+Math.round(AC.phDur)+" s · "+(AC_PERS[persona]||persona),
-plan.length+" gestures as sub-units — breaths, pauses, rubato between them.",
+const isLit=!!(plan[0]&&plan[0].g&&plan[0].g.litany);
+addJournal(fmt(at),"VOICE · PHRASE "+Math.round(AC.phDur)+" s · "+(AC_PERS[persona]||persona)+(isLit?" · litany":""),
+isLit?"Baudelaire, «Les Litanies de Satan» — 18 lines of French recitative escalating to the Schrei.":plan.length+" gestures as sub-units — breaths, pauses, rubato between them.",
 AC.phrase==="auto"?"auto length · seeded · forced 50 s on blocks 015 (Brody) / 054 (Kamin).":"fixed length · the phrase spans pattern boundaries.",
 AC_PCOL[persona]||"#ff8c5a");
 }
@@ -2699,12 +2691,11 @@ audio.addEventListener("pause",()=>{if(AC.on){AC.resume=true;acSet(false);}});
 audio.addEventListener("ended",()=>{AC.resume=false;acFullOff();});
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#resetBtn")){
 AC.voices=2;AC.duck=.65;AC.persona="auto";AC.breath=.5;
-AC.litany=false;AC.phrase="auto";AC.unison=true;
+AC.phrase="auto";AC.unison=true;
 $("mAcV").value="2";$("vAcV").textContent="2";
 $("mAcD").value="0.65";$("vAcD").textContent="65%";
 $("mAcP").value="auto";$("mAcB").value="0.5";$("vAcB").textContent="50%";
 $("mAcPh").value="auto";
-const lb=$("litBtn");lb.classList.remove("on");lb.textContent="litany off";lb.setAttribute("aria-pressed","false");
 const ub=$("uniBtn");ub.classList.add("on");ub.textContent="unison on";ub.setAttribute("aria-pressed","true");
 acFullOff();acResetPhrase();tickerKey="";updateCastLine();renderDiag();}});
 })();
@@ -2764,14 +2755,14 @@ registers:["modal","fry","loft","whistle","ingressive"],
 biphonation:"f0/2 sub-oscillator + f0×1.5 intermodulation through a cached waveshaper",
 articulation:"p/t/k stops, f/s/ð fricatives, n/m nasals, r rolled (27 Hz AM, inserted once), l lateral, tl = Icelandic ll, h breath; register-break crack on yodel",
 children:"formant scale ×1.35, loft-dominant straight tone; choir gestures render magenta #ff4fd8",
-phrase:{mode:AC.phrase,lengths:[30,50],auto:"seeded-random; forced 50 s on echo blocks 015 (Brody, ci 14) and 054 (Kamin, ci 53)",clock:"audio.currentTime; rebuilt on expiry / casting / phrase / litany change / VOICE on / seek — never on 10 s pattern boundaries"},
-litany:{enabled:AC.litany,activeWhen:"litany on AND persona galas (auto-cast or manual)",text:"Baudelaire, «Les Litanies de Satan» (1857, public domain)",form:"French phoneme syllables, monotone recitative escalating to Schrei",lines:AC_LITANY},
+phrase:{mode:AC.phrase,lengths:[30,50],auto:"seeded-random; forced 50 s on echo blocks 015 (Brody, ci 14) and 054 (Kamin, ci 53)",clock:"audio.currentTime; rebuilt on expiry / casting / phrase change / VOICE on / seek — never on 10 s pattern boundaries"},
+litany:{mode:"woven into the Galás casting — no separate toggle",activeWhen:"persona galas (auto-cast or manual); a seeded share of phrases becomes the full recitative",text:"Baudelaire, «Les Litanies de Satan» (1857, public domain)",form:"French phoneme syllables, monotone recitative escalating to Schrei",lines:AC_LITANY},
 lineage:["Berio / Berberian · Sequenza III, Thema, Stripsody","Joan La Barbara · circular & ingressive singing, multiphonics, ululation, kulning","Cage · Aria (color = style; black squares = mechanical/electronic voice), Song Books, 4'33\"","Diamanda Galás · controlled Schrei, glossolalia, litany","Björk · Medúlla (throat, beatbox, self-choirs), Vespertine","children · straight-tone choir, minor-third calls","creature · cough, meow, purr, hiss — onomatopoeia","Lejaren Hiller · computer speech, Markov"],
 button:"VOICE · press once = non-stop choir with the stream (VOICE) · press again or key A = release · pause keeps the mode, play resumes it",
 casting:"auto = dialect of the current composer family (8 dialects) with documented composer overrides; manual = one locked persona",
 dialects:AC_DIALECT,overrides:AC_OVERRIDE,
 signalStrip:"neon cyber band under the ring: one running line with logical markers — ◉ persona, ✦ gesture, ⌁ phonemes, ∿ f0, ◈ dialect, ▣ voices. No chronometry. The hairline rail below it scrubs the stream.",
-controls:{voices:AC.voices,duck:AC.duck,persona:AC.persona,breath:AC.breath,phrase:AC.phrase,litany:AC.litany,unison:AC.unison},
+controls:{voices:AC.voices,duck:AC.duck,persona:AC.persona,breath:AC.breath,phrase:AC.phrase,unison:AC.unison},
 adaptiveCap:"6→4→3 voices by VB.srcs load (>120 → 4, >200 → 3)",
 gestures:AC_G.map(g=>({id:g.id,persona:g.pers,name:g.n,principle:g.d,reference:g.h,range:g.r,register:g.reg,contour:g.c,duration:g.dur}))},
 composers:C.map((c,i)=>({no:i+1,name:c.n,years:c.y,family:c.fam,voiceDialect:(AC_DIALECT[c.fam]||{}).n,
@@ -2809,8 +2800,8 @@ var s=["# REDUCTIONS · continuous stream",
 "- Phrase composer: 30 s or 50 s arcs on audio.currentTime; auto is seeded-random,",
 "  forced 50 s on echo blocks 015 (Brody) and 054 (Kamin). Gestures are sub-units",
 "  with breaths, pauses and rubato; the phrase is NOT rebuilt on 10 s pattern boundaries.",
-"- Litany toggle: Baudelaire, «Les Litanies de Satan» (1857, public domain) as French phoneme",
-"  syllables — monotone recitative escalating to Schrei; active when the persona is Galás.",
+"- Litany is woven into the Galás casting: Baudelaire, «Les Litanies de Satan» (1857, public domain)",
+"  as French phoneme syllables — monotone recitative escalating to Schrei, on a seeded share of her phrases.",
 "- Choir unison toggle: detune per voice + panorama spread; adaptive voice cap 6→4→3 by load.",
 "- Casting auto = the dialect of the current composer FAMILY, with documented overrides",
 "  for Berio, Cage, Björk and Hiller. The voice comments on the reduction instead of covering it.",
@@ -2850,7 +2841,7 @@ const rows=[
 ["voice bus nodes",VB.nodes.length],
 ["voices / casting",AC.voices+" · "+AC.persona],
 ["phrase",AC.phrase+(AC.phPlan?" · "+Math.round(AC.phDur)+" s · "+AC.phIdx+"/"+AC.phPlan.length:"")],
-["litany",AC.litany?(AC.on&&AC.phPersona==="galas"?"active · Baudelaire":"armed · waits for galas"):"off"],
+["litany",AC.on&&AC.phPlan&&AC.phPlan[0]&&AC.phPlan[0].g.litany?"active · Baudelaire":(AC.persona==="galas"||(AC.on&&AC.phPersona==="galas")?"in the galas casting · seeded":"—")],
 ["unison",AC.unison?"on":"off"],
 ["lexicon",AC_G.length+" gestures · "+Object.keys(AC_PERS).length+" personas"],
 ["dialect",AC.persona==="auto"?d.n:"manual override"],
@@ -3450,4 +3441,3 @@ backdrop-filter:blur(12px) saturate(1.3)
 }
 </style>
 </html>
-```
